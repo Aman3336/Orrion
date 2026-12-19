@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#682a25">
+<base href="/">
+<!-- SEO -->
+<!-- OPENING_HEAD -->
+<link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
+<link rel="modulepreload" href="/src/app.js?v=<!-- REVISION -->">
+<script>
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.loadCatalogue({url:new URL('/data/products.json?v=<!-- REVISION -->',location.origin)})).catch(()=>null);
+</script>
+<link rel="icon" href="/assets/orrion-icon.svg">
+<link rel="stylesheet" href="./src/styles.css?v=motion-228">
+<link rel="stylesheet" href="./src/cart.css">
+<link rel="stylesheet" href="./src/checkout.css">
+</head>
+<body>
+<!-- OPENING -->
+<div id="app"><!-- STOREFRONT --></div>
+<dialog id="overlay" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script defer src="./vendor/gsap.min.js"></script>
+<script type="module" src="./src/intro.js?v=opening-227"></script>
+<script type="module" src="./src/app.js?v=<!-- REVISION -->"></script>
+</body>
+</html>

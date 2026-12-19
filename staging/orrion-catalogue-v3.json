@@ -1,0 +1,609 @@
+{
+  "status": "draft",
+  "source": {
+    "catalogue": "ORRION_Store_Product_Catalogue_V3.pdf (earlier Library copy)",
+    "mediaManifest": "ORRION_Product_Media_Manifest.json"
+  },
+  "products": [
+    {
+      "id": "OR-001",
+      "name": "Super Mario Question Block Lamp",
+      "price": 999,
+      "description": "Bring a little gaming nostalgia to your desk with this iconic yellow question-block light. The compact cube illuminates with a touch and the referenced mini model plays a familiar coin sound. Display it beside your gaming setup or gift it to a Mario fan.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Paladone PP3428NN: 7.5 cm cube",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Super+Mario+Question+Block+Lamp",
+        "video_reference": "https://www.youtube.com/watch?v=DdkTXV2qWv4",
+        "video_reference_type": "watch_page",
+        "source_page": "https://fliphtml5.com/nmmq/paladone-int-catalogue-ss26/",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-002",
+      "name": "Dancing Jellyfish Lamp",
+      "price": 1299,
+      "description": "Add an underwater-inspired accent to your room with a softly illuminated jellyfish. Its hanging tentacles move mechanically to create a floating effect, while colored LEDs add atmosphere. Display it on a bedside table or gaming desk.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Xergy example: 22 cm",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Dancing+Jellyfish+Lamp",
+        "video_reference": "https://www.youtube.com/results?search_query=Dancing+Jellyfish+Lamp+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://xergy.in/products/led-cute-jellyfish-night-light-voice-control-light-rechargeable-hanging-base-night-lamp-22-cm",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-003",
+      "name": "Astronaut Galaxy Projector",
+      "price": 999,
+      "description": "Turn a plain ceiling into a space-inspired light display with this astronaut-shaped projector. Colored nebula patterns and stars create a dramatic backdrop for relaxed evenings. Position the projector toward a suitable wall or ceiling for the best effect.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Astronaut+Galaxy+Projector",
+        "video_reference": "https://www.youtube.com/watch?v=EYJKToCwrGo",
+        "video_reference_type": "watch_page",
+        "source_page": "https://www.lifelongindiaonline.com/products/astronaut-galaxy-projector-light-for-bedroom-with-remote-star-nebula-space-night-lamp-with-timer",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-004",
+      "name": "Levitating Iron Man Arc Reactor",
+      "price": 8499,
+      "description": "Bring a science-fiction centerpiece to your display shelf with an illuminated arc reactor. The magnetic levitation design suspends the centerpiece above its powered base. It is intended as a decorative collectible rather than a functional energy device.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Exact diameter not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Levitating+Iron+Man+Arc+Reactor",
+        "video_reference": "https://www.youtube.com/results?search_query=Levitating+Iron+Man+Arc+Reactor+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.9spacex.com/products/iron-man-arc-reactor-by-nikolatoy-led-light-vibration-sensor-floating-design",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-005",
+      "name": "Ocean Wave Projector Lamp",
+      "price": 699,
+      "description": "Create a calming water-inspired atmosphere with shifting light reflections. The rotating optical effect projects rippling patterns onto surrounding surfaces. Its compact decorative form fits neatly into a bedroom, lounge or desk setup.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Meesho example marketed as 15 cm; verify axes",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Ocean+Wave+Projector+Lamp",
+        "video_reference": "https://www.youtube.com/results?search_query=Ocean+Wave+Projector+Lamp+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://deodap.in/products/13478-ocean-wave-projector-lamp",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-006",
+      "name": "Rain Cloud Humidifier",
+      "price": 1199,
+      "description": "Enjoy a miniature rainfall effect with a cloud-shaped tabletop humidifier. Water droplets and ambient lighting create a playful decorative display. Use it with the recommended water level and maintain the reservoir according to the supplied instructions.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Rain+Cloud+Humidifier",
+        "video_reference": "https://www.youtube.com/results?search_query=Rain+Cloud+Humidifier+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Rain+Cloud+Humidifier+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-007",
+      "name": "Magnetic Floating Moon Lamp",
+      "price": 5499,
+      "description": "A glowing moon appears to float above its base in this magnetic display lamp. The spherical design adds a space-inspired accent to a shelf or bedside table. The powered base maintains levitation when correctly aligned.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "FLANQ AerLune example: 15 cm moon",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Magnetic+Floating+Moon+Lamp",
+        "video_reference": "https://www.youtube.com/results?search_query=Magnetic+Floating+Moon+Lamp+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://flanq.in/products/aerlune",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-008",
+      "name": "Mini 3D Hologram Fan",
+      "price": 2799,
+      "description": "Give your display a futuristic twist with a rotating LED hologram fan. Rapidly moving lights create the appearance of images floating in mid-air. Install it securely with a protective enclosure and use compatible animation files.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "TONZO example: 42 cm diameter, 234 LEDs",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Mini+3D+Hologram+Fan",
+        "video_reference": "https://www.youtube.com/results?search_query=Mini+3D+Hologram+Fan+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://tonzo.in/products/tonzo-42cm-3d-hologram-fan",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-009",
+      "name": "Realistic Fire Flame Humidifier",
+      "price": 1149,
+      "description": "Enjoy the visual warmth of a miniature fireplace without an open flame. Illuminated mist creates a flickering flame-like effect above the reservoir. The compact design suits ambient desk or room decor; follow the water and cleaning instructions.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Realistic+Fire+Flame+Humidifier",
+        "video_reference": "https://www.youtube.com/results?search_query=Realistic+Fire+Flame+Humidifier+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Realistic+Fire+Flame+Humidifier+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-010",
+      "name": "Infinity Mirror Cube Lamp",
+      "price": 1499,
+      "description": "Explore a seemingly endless tunnel of light inside a compact decorative cube. Reflective surfaces and LEDs create an optical depth effect when illuminated. It makes a striking accent for a gaming desk or modern display shelf.",
+      "currency": "INR",
+      "catalogueCategory": "AMBIENT & DECOR",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Infinity+Mirror+Cube+Lamp",
+        "video_reference": "https://www.youtube.com/results?search_query=Infinity+Mirror+Cube+Lamp+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Infinity+Mirror+Cube+Lamp+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-011",
+      "name": "Naruto Rasengan LED Figure",
+      "price": 1149,
+      "description": "Bring an anime-inspired action pose to your collection with this illuminated Naruto figure. A glowing Rasengan-style effect highlights the character’s signature technique. Display it on a stable shelf as a decorative accent for an anime-themed room.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Naruto+Rasengan+LED+Figure",
+        "video_reference": "https://www.youtube.com/results?search_query=Naruto+Rasengan+LED+Figure+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Naruto+Rasengan+LED+Figure+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-012",
+      "name": "Luffy Gear 5 Lightning Figure",
+      "price": 1499,
+      "description": "Celebrate the energetic Gear 5 look with an illuminated Luffy display figure. The sculpted pose and lightning-style lighting are designed to stand out on a collector’s shelf. Pair it with other anime memorabilia for a themed display.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Luffy+Gear+5+Lightning+Figure",
+        "video_reference": "https://www.youtube.com/results?search_query=Luffy+Gear+5+Lightning+Figure+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.nekoo.in/products/luffy-gear-5-lighting-action-figure-17cm",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-013",
+      "name": "Gojo Hollow Purple LED Lamp",
+      "price": 1349,
+      "description": "Add a dramatic purple glow to an anime collection with this Gojo-inspired display lamp. The sculpted figure recreates an energy-attack pose with an illuminated effect. It is designed for decorative display on a desk or shelf.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Gojo+Hollow+Purple+LED+Lamp",
+        "video_reference": "https://www.youtube.com/results?search_query=Gojo+Hollow+Purple+LED+Lamp+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Gojo+Hollow+Purple+LED+Lamp+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-014",
+      "name": "Fugglers MOJIS Squishy Toys",
+      "price": 599,
+      "description": "Meet a quirky collectible with exaggerated monster features and a squeezable design. MOJIS squishy toys combine playful character styling with a tactile experience. Collect different characters or use one as a fun desk companion.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Size varies by pack; not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Fugglers+MOJIS+Squishy+Toys",
+        "video_reference": "https://www.youtube.com/results?search_query=Fugglers+MOJIS+Squishy+Toys+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://mojistoys.com/products/8pk-fugglers-mojis-official-licensed-squishy",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-015",
+      "name": "Labubu Collectible Blind Boxes",
+      "price": 2499,
+      "description": "Discover a surprise character with a Labubu collectible blind box. Each sealed box contains a design from its specified series, making the unboxing part of the experience. Source authentic POP MART merchandise and check the series before ordering.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Big into Energy pendant: 17 cm excluding loop",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Labubu+Collectible+Blind+Boxes",
+        "video_reference": "https://www.youtube.com/results?search_query=Labubu+Collectible+Blind+Boxes+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.popmart.com/en-US/products/2155/the-monsters-big-into-energy-series-vinyl-plush-pendant-blind-box",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-016",
+      "name": "3D-Printed Mechanical Fidget Toy",
+      "price": 449,
+      "description": "Keep your hands occupied with a compact mechanical fidget featuring interlocking printed parts. Moving gears create a satisfying visual and tactile experience without electronics. Its small format is ideal for a desk or pocket.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact diameter not verified; Unique3D example INR 249",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=3D-Printed+Mechanical+Fidget+Toy",
+        "video_reference": "https://www.youtube.com/results?search_query=3D-Printed+Mechanical+Fidget+Toy+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://unique3d.in/shop/print-in-place-planetary-gear-fidget-toy-508388/",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-017",
+      "name": "Articulated Dragon Mystery Egg",
+      "price": 599,
+      "description": "Open a decorative egg to discover a flexible articulated dragon inside. Linked printed segments allow the body to bend into different poses. The textured design makes it an engaging collectible and display piece.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Articulated+Dragon+Mystery+Egg",
+        "video_reference": "https://www.youtube.com/results?search_query=Articulated+Dragon+Mystery+Egg+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://dropy.in/products/syefkjsa-3d-printed-dragon-egg-glow-in-the-dark-12-inch",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-018",
+      "name": "Moving Sandscape Art",
+      "price": 749,
+      "description": "Watch a miniature landscape form as colored sand slowly settles inside a framed glass panel. Turn the frame to create a new arrangement of dunes and mountains. It offers a changing visual accent for a desk or shelf.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "DeoDap light-changing example: 18 x 18 x 6 cm",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Moving+Sandscape+Art",
+        "video_reference": "https://www.youtube.com/results?search_query=Moving+Sandscape+Art+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://deodap.in/products/5-color-light-changing-sand-art-table-gift-decor",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-019",
+      "name": "Kinetic Optical Illusion Spinner",
+      "price": 649,
+      "description": "Create an engaging optical illusion with a rotating kinetic desk sculpture. The patterned or spiral surface appears to move in an unexpected way as it spins. It is a compact decorative object for curious minds and satisfying visual displays.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Kinetic+Optical+Illusion+Spinner",
+        "video_reference": "https://www.youtube.com/results?search_query=Kinetic+Optical+Illusion+Spinner+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Kinetic+Optical+Illusion+Spinner+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-020",
+      "name": "RGB Mechanical Keyboard Keychain",
+      "price": 299,
+      "description": "Take the tactile feel of a mechanical keyboard wherever you go with this miniature keychain. Press its small keys for a clicky fidget experience, with illuminated effects on RGB-equipped versions. Attach it to a bag or keys.",
+      "currency": "INR",
+      "catalogueCategory": "COLLECTIBLES & FIDGETS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=RGB+Mechanical+Keyboard+Keychain",
+        "video_reference": "https://www.youtube.com/results?search_query=RGB+Mechanical+Keyboard+Keychain+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=RGB+Mechanical+Keyboard+Keychain+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-021",
+      "name": "R36S Retro Gaming Console",
+      "price": 3299,
+      "description": "Rediscover classic-style portable gaming with the R36S handheld console. Its compact screen, dual sticks and physical buttons provide a familiar gaming layout. Use compatible, legally obtained game files and verify the hardware revision before purchase.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "3.5-inch IPS screen; seller variants differ in battery",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=R36S+Retro+Gaming+Console",
+        "video_reference": "https://www.youtube.com/results?search_query=R36S+Retro+Gaming+Console+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.flipkart.com/rushita-r36s-retro-handheld-game-console-64-gb-20-000-classic-games-portable-pocket-video-player-3-5-inch-hd-screen/p/itm95a4dcadaee9f",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-022",
+      "name": "Mini Portable Cinema Projector",
+      "price": 3999,
+      "description": "Create a cinema-style setup at home with a compact portable projector. Aim it toward a flat wall or screen and connect a compatible media source. A dark room helps improve the viewing experience; native resolution varies by model.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Exact dimensions and native resolution not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Mini+Portable+Cinema+Projector",
+        "video_reference": "https://www.youtube.com/results?search_query=Mini+Portable+Cinema+Projector+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.flipkart.com/createck-hy300-1800-lm-lcd-corded-portable-projector/p/itm6473f99e44b1a",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-023",
+      "name": "Pocket Thermal Sticker Printer",
+      "price": 999,
+      "description": "Print small monochrome notes, labels and pictures with a compact thermal printer. Compatible heat-sensitive paper removes the need for ink cartridges. Connect using the supported phone app and choose adhesive paper for sticker projects.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Exact dimensions and paper width not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Pocket+Thermal+Sticker+Printer",
+        "video_reference": "https://www.youtube.com/results?search_query=Pocket+Thermal+Sticker+Printer+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.flipkart.com/wifton-pocket-printer-portable-thermal-printing-machine-bluetooth-mini-picture-lable/p/itm8bb77bcece190",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-024",
+      "name": "Transparent Magnetic Power Bank",
+      "price": 1499,
+      "description": "Combine portable charging with a futuristic transparent housing. The magnetic design attaches to compatible phones or cases for convenient charging. Check the exact battery capacity, charging standard and device compatibility before use.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Capacity, weight and size not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Transparent+Magnetic+Power+Bank",
+        "video_reference": "https://www.youtube.com/results?search_query=Transparent+Magnetic+Power+Bank+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Transparent+Magnetic+Power+Bank+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-025",
+      "name": "Mini Vinyl Record Bluetooth Speaker",
+      "price": 1499,
+      "description": "Bring retro record-player styling to a compact wireless speaker. Connect a compatible device by Bluetooth and enjoy music from a decorative desktop unit. The miniature record styling is an aesthetic feature, not necessarily a functioning vinyl player.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Exact dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Mini+Vinyl+Record+Bluetooth+Speaker",
+        "video_reference": "https://www.youtube.com/results?search_query=Mini+Vinyl+Record+Bluetooth+Speaker+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Mini+Vinyl+Record+Bluetooth+Speaker+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-026",
+      "name": "Customizable Pixel Art Display",
+      "price": 2249,
+      "description": "Personalize your desk with a programmable pixel-art display. Use the supported app to choose or create colorful patterns, animations and icons. Available functions and screen resolution depend on the exact display model.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Exact matrix resolution and dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Customizable+Pixel+Art+Display",
+        "video_reference": "https://www.youtube.com/results?search_query=Customizable+Pixel+Art+Display+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Customizable+Pixel+Art+Display+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-027",
+      "name": "Gesture-Controlled Stunt Car",
+      "price": 1149,
+      "description": "Control a stunt car with hand movements using its compatible wearable controller. Special wheel designs allow sideways movement and dramatic turns on suitable surfaces. It is a playful gadget for short demonstrations and indoor entertainment.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Exact size and battery not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Gesture-Controlled+Stunt+Car",
+        "video_reference": "https://www.youtube.com/results?search_query=Gesture-Controlled+Stunt+Car+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://toycker.com/products/remote-control-360-degrees-remote-control-car-gesture-watch-car-toy-gesture-sensing-rc-stunt-car-with-light-music",
+        "source_type": "reference_listing"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-028",
+      "name": "Mini Fighter Jet RC Plane",
+      "price": 1899,
+      "description": "Take to the air with a lightweight jet-shaped remote-control model. Its electric propulsion and remote controls allow basic flight maneuvers, depending on the version. Fly in a clear, permitted outdoor area away from people and obstacles.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Wingspan and weight not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Mini+Fighter+Jet+RC+Plane",
+        "video_reference": "https://www.youtube.com/results?search_query=Mini+Fighter+Jet+RC+Plane+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Mini+Fighter+Jet+RC+Plane+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-029",
+      "name": "Automatic Vortex Stirring Mug",
+      "price": 699,
+      "description": "Watch your drink swirl with a button-operated self-stirring mug. A magnetic or motorized stirring mechanism mixes suitable liquids inside the cup. Follow the manufacturer’s temperature and cleaning limits, especially around the powered base.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Capacity and dimensions not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Automatic+Vortex+Stirring+Mug",
+        "video_reference": "https://www.youtube.com/results?search_query=Automatic+Vortex+Stirring+Mug+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Automatic+Vortex+Stirring+Mug+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    },
+    {
+      "id": "OR-030",
+      "name": "Magnetic RGB Phone Cooling Fan",
+      "price": 949,
+      "description": "Add active cooling to a compatible smartphone during demanding gaming sessions. The magnetic mount holds the cooler against the device while its fan moves heat away. RGB lighting adds a gaming-inspired accent; check power and mounting requirements.",
+      "currency": "INR",
+      "catalogueCategory": "GADGETS & ELECTRONICS",
+      "variantReference": "Exact dimensions and power not verified",
+      "mediaReferences": {
+        "image_search": "https://www.google.com/search?tbm=isch&q=Magnetic+RGB+Phone+Cooling+Fan",
+        "video_reference": "https://www.youtube.com/results?search_query=Magnetic+RGB+Phone+Cooling+Fan+demonstration+review",
+        "video_reference_type": "search_results",
+        "source_page": "https://www.google.com/search?q=Magnetic+RGB+Phone+Cooling+Fan+India+specifications+dimensions+weight",
+        "source_type": "search_results"
+      },
+      "approvedAssets": {
+        "images": [],
+        "demoVideos": []
+      }
+    }
+  ]
+}

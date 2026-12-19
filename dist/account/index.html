@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="theme-color" content="#682a25">
+<meta name="robots" content="noindex, follow">
+<title>My account | ORRION</title>
+<link rel="icon" href="/assets/orrion-icon.svg">
+<script>
+try{sessionStorage.setItem('orrion-visit-started-v1','1')}catch(e){}
+window.__orrionAccountConfigRequest=fetch('/data/account-config.json',{cache:'no-store'}).catch(()=>null);
+</script>
+<link rel="modulepreload" href="/vendor/supabase-auth.js">
+<link rel="modulepreload" href="/src/account.js?v=motion-228">
+<link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
+<link rel="preload" as="image" href="/assets/profile-canopy.webp">
+<link rel="preload" as="image" href="/assets/auth-signin-autumn.webp" fetchpriority="low">
+<link rel="preload" as="image" href="/assets/auth-signup-autumn.webp" fetchpriority="low">
+<link rel="stylesheet" href="/src/styles.css?v=motion-228">
+<link rel="stylesheet" href="/src/account.css?v=account">
+<link rel="stylesheet" href="/src/account-dashboard.css?v=session-223">
+<link rel="stylesheet" href="/src/signin-reference.css?v=motion-228">
+</head>
+<body>
+<div id="app">
+  <main class="account-page account-dashboard account-pending" data-account-mode="pending">
+    <header class="account-header">
+      <a class="icon-button" href="/?shop=1" aria-label="Back to shop">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path class="account-back-arrow" d="M20 12H5m6-6-6 6 6 6"/><path class="account-back-chevron" d="M15 4 7 12l8 8"/></svg>
+      </a>
+      <div class="account-brand"><span class="orrion-lockup" role="img" aria-label="ORRION"></span></div>
+      <button class="profile-gear" type="button" data-profile-panel="settings" aria-label="Account settings"></button>
+    </header>
+    <section class="account-panel" id="account-content">
+      <h1 class="profile-page-title">My account</h1>
+      <div class="profile-identity account-placeholder" aria-hidden="true">
+        <div class="profile-avatar-wrap"><div class="profile-avatar account-placeholder-avatar"></div></div>
+        <div class="account-placeholder-name"></div><div class="account-placeholder-contact"></div>
+      </div>
+      <p class="signin-visually-hidden" role="status">Checking your account…</p>
+      <noscript><p>Turn on JavaScript to use your ORRION account.</p></noscript>
+    </section>
+  </main>
+</div>
+
+<script defer src="/vendor/gsap.min.js"></script>
+<script type="module" src="/src/account.js?v=motion-228"></script>
+</body>
+</html>

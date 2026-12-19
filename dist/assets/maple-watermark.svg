@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 250" fill="none">
+<defs><g id="leaf"><path d="M0 42 3 26 -13 30 -12 21 -26 14 -18 11 -24 -2 -12 3 -10 -6 -4 2 0 -27 6 -14 10 -22 13 -5 23 -12 21 2 34 0 26 12 19 16 23 23 7 25 5 42Z" fill="#b95c51" fill-opacity=".11" stroke="#a45a4e" stroke-opacity=".24" stroke-width=".9" stroke-linejoin="round"/><path d="M3 41 4 6 M4 20 -14 10 M4 14 11 -12 M4 22 24 8 M4 19 -5 -3" stroke="#a45a4e" stroke-opacity=".22" stroke-width=".7"/></g></defs>
+<path d="M352 8Q300 33 266 75T167 147Q100 196 0 249" stroke="#9b5146" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M280 62Q249 30 225 29M250 91Q225 87 196 74M230 107Q238 139 213 159M171 146Q139 119 112 117M119 184Q78 167 46 177M77 210Q79 232 62 246" stroke="#9b5146" stroke-opacity=".22" stroke-width="1.4" stroke-linecap="round"/>
+<use href="#leaf" transform="translate(224 29) rotate(-42) scale(.95)"/><use href="#leaf" transform="translate(196 74) rotate(-66) scale(.93)"/><use href="#leaf" transform="translate(213 159) rotate(143) scale(.90)"/><use href="#leaf" transform="translate(112 117) rotate(-50) scale(.93)"/><use href="#leaf" transform="translate(46 177) rotate(-70) scale(.78)"/><use href="#leaf" transform="translate(62 246) rotate(141) scale(.55)"/><use href="#leaf" transform="translate(310 34) rotate(80) scale(.76)"/>
+</svg>

@@ -1,0 +1,420 @@
+/* ORRION autumn gallery: the photographic backgrounds contain no
+   interface pixels. All fields, controls and type are live HTML. */
+/* Paint the gallery on a fixed, independent layer. Keyboard resize/pan
+   must never resize the photo or cause the form's background to scroll. */
+html:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"])) {
+  --auth-viewport-height: 100svh;
+  --auth-art-width: 100vw;
+  --auth-art-height: max(var(--auth-viewport-height), calc(var(--auth-art-width) * 16 / 9));
+  scrollbar-width: none;
+}
+body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"])) {
+  background: #30251f;
+}
+body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]))::before,
+body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]))::after {
+  content: '';
+  position: fixed;
+  top: var(--auth-visual-top,0px);
+  left: 50%;
+  width: var(--auth-art-width);
+  height: var(--auth-art-height);
+  transform: translateX(-50%);
+  background: #cbb49d url('/assets/auth-signin-autumn.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]))::after {
+  background-image: url('/assets/auth-signup-autumn.webp');
+  opacity: 0;
+  transition: opacity .26s cubic-bezier(.2,.75,.25,1);
+}
+body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  body:has(#app .account-page[data-account-mode])::after { transition: none; }
+}
+#app:has(.account-page:is([data-account-mode="signin"],[data-account-mode="signup"])) {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  min-height: var(--auth-viewport-height,100svh);
+}
+@media (min-width: 600px) {
+  html:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"])) {
+    --auth-art-width: min(100vw,max(380px,calc(var(--auth-viewport-height) * .5625)));
+  }
+  #app:has(.account-page:is([data-account-mode="signin"],[data-account-mode="signup"])) {
+    width: var(--auth-art-width);
+  }
+}
+#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]) {
+  --auth-ink: #231b16;
+  --auth-espresso: #39291f;
+  --auth-plum: #573233;
+  --auth-cream: #fff8ed;
+  --auth-paper: #cdb8a2;
+  --auth-scene-percent: max(calc(var(--auth-viewport-height,100svh) / 100),1.778cqw);
+  --auth-field-height: max(44px,calc(5.4 * var(--auth-scene-percent)));
+  display: block;
+  isolation: isolate;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9/16;
+  min-height: var(--auth-viewport-height,100svh);
+  padding: 0;
+  color: var(--auth-ink);
+  background: var(--auth-paper) url('/assets/auth-signin-autumn.webp') center / 100% 100% no-repeat;
+  overflow: hidden;
+}
+#app .account-page[data-account-mode="signup"] {
+  --auth-paper: #c3b2a0;
+  --auth-field-height: max(44px,calc(5.1 * var(--auth-scene-percent)));
+  background-image: url('/assets/auth-signup-autumn.webp');
+}
+#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]) {
+  background: transparent;
+}
+#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"])::before { content: none; }
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-header {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  z-index: 2;
+}
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-header :is(.account-brand,.profile-gear) { display: none; }
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-header .icon-button {
+  position: absolute;
+  inset: max(env(safe-area-inset-top),2.25%) auto auto 3.5%;
+  width: max(44px,6.5%);
+  height: max(44px,3.9%);
+  color: var(--auth-cream);
+  background: transparent;
+  pointer-events: auto;
+  border: 0;
+  border-radius: 12px;
+}
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-header .icon-button svg {
+  width: clamp(19px,4.5cqw,28px);
+  height: clamp(19px,4.5cqw,28px);
+  stroke-width: 1.9;
+  filter: drop-shadow(0 1px 2px #37261e55);
+}
+[data-account-mode="signin"] .account-header .account-back-arrow { display: inline; }
+[data-account-mode="signin"] .account-header .account-back-chevron { display: none; }
+[data-account-mode="signup"] .account-header .account-back-arrow { display: none; }
+[data-account-mode="signup"] .account-header .account-back-chevron { display: inline; }
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.signin-visually-hidden,.signin-loading {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  border: 0;
+}
+.signin-reference-brand {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.signin-bird {
+  position: absolute;
+  left: 50%;
+  top: 13.35%;
+  width: 8.65cqw;
+  aspect-ratio: 283/252;
+  transform: translateX(-50%);
+  background: linear-gradient(145deg,#f6daa1,#e5bc75 48%,#f7dea6);
+  mask: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
+}
+[data-account-mode="signup"] .signin-bird { top: 15.9%; width: 10.6cqw; }
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .signin-semantic-title {
+  position: absolute;
+  top: 19.75%;
+  left: 5%;
+  width: 90%;
+  margin: 0;
+  padding: 0;
+  font-family: Manrope,Arial,sans-serif;
+  font-size: clamp(13px,3.25cqw,21px);
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: .28em;
+  text-indent: .28em;
+  color: var(--auth-ink);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#app [data-account-mode="signup"] .signin-semantic-title {
+  top: 22.55%;
+  font-size: clamp(14px,3.55cqw,22px);
+  font-weight: 700;
+}
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .signin-reference-form {
+  position: absolute;
+  top: 31.95%;
+  left: 12%;
+  width: 76%;
+  display: grid;
+  gap: calc(2.3 * var(--auth-scene-percent));
+  margin: 0;
+  padding: 0;
+}
+#app [data-account-mode="signup"] .signin-reference-form {
+  top: 35.1%;
+  left: 14%;
+  width: 72%;
+  gap: calc(1.0 * var(--auth-scene-percent));
+}
+.signin-reference-field {
+  display: flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+  min-height: var(--auth-field-height);
+  gap: 3.5cqw;
+  color: var(--auth-cream);
+  isolation: isolate;
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+}
+.signin-reference-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-27deg);
+  border-radius: 18px 7px 24px 8px;
+  border: 1px solid #423127;
+  background: transparent;
+  transition: box-shadow .18s, border-color .18s;
+}
+.signin-reference-field:focus-within::before {
+  border-color: #633c39;
+  box-shadow: 0 0 0 1px #633c3970;
+}
+.signin-field-icon {
+  align-self: stretch;
+  flex: 0 0 16%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.signin-field-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-27deg);
+  border-radius: 18px 5px 19px 8px;
+  background: #463126;
+}
+.signin-field-icon svg {
+  width: clamp(20px,5.15cqw,28px);
+  height: clamp(20px,5.15cqw,28px);
+  stroke-width: 1.65;
+}
+.signin-reference-field input {
+  flex: 1;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 0 11px 0 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  caret-color: var(--auth-plum);
+  color: #201a15;
+  font: 450 max(16px,3.65cqw)/1.2 Manrope,Arial,sans-serif;
+}
+.signin-reference-field input::placeholder { color: #201a15; opacity: 1; }
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .signin-reference-field input:is(:focus,:focus-visible,:active) {
+  outline: none;
+  outline-offset: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+#app .signin-reference-field,
+#app .signin-reference-field * {
+  -webkit-tap-highlight-color: transparent;
+}
+/* Browser autofill may apply an internal opaque background. Clip that
+   paint to the glyphs and use the normal text fill; don't paint an inset box. */
+#app .signin-reference-field input,
+#app .signin-reference-field input:is(:autofill, :-webkit-autofill),
+#app .signin-reference-field input:is(:autofill, :-webkit-autofill):is(:focus,:active) {
+  background: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  -webkit-text-fill-color: #201a15 !important;
+  color: #201a15 !important;
+}
+#app .signin-reference-field input:is(:autofill, :-webkit-autofill) {
+  transition: background-color 999999s ease-out !important;
+}
+#app .signin-reference-field input.is-invalid-password,
+#app .signin-reference-field input.is-invalid-password:is(:autofill, :-webkit-autofill),
+#app .signin-reference-field input.is-invalid-password:is(:autofill, :-webkit-autofill):is(:focus,:active) {
+  color: #b32033 !important;
+  -webkit-text-fill-color: #b32033 !important;
+}
+.signin-reference-password { position: relative; }
+.signin-reference-password input { padding-inline-end: max(44px,12cqw); }
+.signin-reference-eye {
+  position: absolute;
+  top: 0;
+  right: 3.2%;
+  width: max(44px,12%);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--auth-cream);
+  border-radius: 12px;
+}
+.signin-reference-eye svg { width: clamp(22px,5.5cqw,29px); height: auto; }
+.signin-eye-slash { display: none; }
+.signin-reference-eye[aria-pressed="true"] .signin-eye-slash { display: block; }
+.signin-reference-actions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 3.55cqw;
+  margin: calc(1 * var(--auth-scene-percent)) 1.5% 0;
+}
+[data-account-mode="signup"] .signin-reference-actions {
+  gap: 1.85cqw;
+  margin: calc(4.5 * var(--auth-scene-percent)) 3% 0;
+}
+.signin-reference-signup, .signin-reference-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  min-height: max(44px,calc(4.95 * var(--auth-scene-percent)));
+  padding-inline: 7px;
+  border-radius: 999px;
+  border: 0;
+  white-space: nowrap;
+  color: var(--auth-cream);
+  font: 450 max(16px,3.65cqw)/1.1 Manrope,Arial,sans-serif;
+  text-decoration: none;
+  transition: transform .16s,box-shadow .16s;
+}
+.signin-reference-signup { background: var(--auth-espresso); }
+.signin-reference-submit { background: var(--auth-plum); }
+.signin-reference-signup svg, .signin-reference-submit svg {
+  width: clamp(21px,5.1cqw,28px);
+  height: clamp(21px,5.1cqw,28px);
+  flex: none;
+}
+.signin-reference-signup:active,.signin-reference-submit:active { transform: scale(.98); }
+@media (hover:hover) {
+  .signin-reference-signup:hover,.signin-reference-submit:hover { box-shadow: 0 0 0 2px #f1d4ab84; }
+}
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) :is(button,a):focus-visible {
+  outline: 2px solid #8b552f;
+  outline-offset: 3px;
+}
+.signin-reference-working { display: none; }
+#app .signin-reference-form.is-working .signin-reference-submit { opacity: 1; }
+.signin-reference-form.is-working .signin-reference-submit :is(.signin-reference-submit-label,svg) { display: none; }
+.signin-reference-form.is-working .signin-reference-working { display: block; font-size: max(13px,3.4cqw); }
+.signin-reference-notice {
+  position: absolute;
+  top: 25.25%;
+  left: 13%;
+  width: 74%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+[data-account-mode="signup"] .signin-reference-notice { top: 27.8%; }
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-feedback,.signin-reference-setup {
+  width: 100%;
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: #fff6efed;
+  color: #4b2e27;
+  font-size: clamp(12px,3.4cqw,16px);
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-feedback.is-error { color: #7b2336; }
+.signin-reference-signup.is-recovery {
+  padding-inline: 3px;
+  font-size: clamp(12px,3.4cqw,16px);
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+.signin-reference-provider { position: absolute; top: 55%; left: 16%; width: 68%; }
+[data-account-mode="signup"] .signin-reference-provider { top: 65%; }
+@media (max-width: 350px) {
+  .signin-reference-actions { gap: 8px; }
+  .signin-reference-signup:not(.is-recovery),.signin-reference-submit { gap: 5px; font-size: 15px; }
+  .signin-reference-field { gap: 10px; }
+  .signin-reference-field input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signin-reference-signup,.signin-reference-submit,.signin-reference-field::before { transition: none; }
+}
+#app .signin-semantic-title:focus { outline: none; }
+
+/* The photo stays in its exact fixed geometry. During a mode change
+   only the old photo fades; the live controls use shared-position motion. */
+body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]))::before {
+  animation:none;
+  opacity:1;
+  transition:none;
+}
+body:has(#app .account-page[data-account-mode="signup"])::before {
+  background-image:url('/assets/auth-signup-autumn.webp');
+}
+body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]))::after {
+  display:none;
+  animation:none;
+  transition:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:has(#app .account-page[data-auth-previous])::after {
+    display:block;
+    opacity:0;
+    animation:auth-photo-dissolve 245ms cubic-bezier(.22,.72,.25,1) both;
+    will-change:opacity;
+  }
+  body:has(#app .account-page[data-auth-previous="signin"])::after {
+    background-image:url('/assets/auth-signin-autumn.webp');
+  }
+  body:has(#app .account-page[data-auth-previous="signup"])::after {
+    background-image:url('/assets/auth-signup-autumn.webp');
+  }
+  @keyframes auth-photo-dissolve {from {opacity:1} to {opacity:0}}
+}
