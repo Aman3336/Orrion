@@ -1965,27 +1965,30 @@ body {background:#fcfdff}
 #app [data-tab="Products"] .feed-title button {position:absolute;right:0}
 
 /* Floating ivory dock with a paired leaf on the selected tab. */
+/* The five equal cells share one floating selection capsule. */
 #app .nav {
-  width:min(calc(100% - 24px),538px);padding:5px;gap:2px;
-  border:0;border-radius:25px;background:#fffbf8f7;color:#70555a;
-  box-shadow:0 7px 28px #49102026,0 1px 5px #591b2414,inset 0 1px white;
-  backdrop-filter:blur(16px);z-index:8
+  width: min(calc(100% - 24px), 508px);
+  padding: 5px;
+  gap: 2px;
+  border: 0;
+  border-radius: 34px;
+  background: linear-gradient(160deg,#fffdf9f7,#fff2eced);
+  z-index: 8;
 }
 #app .nav :is(a,button) {
-  position:relative;min-width:0;padding:4px 0;min-height:51px;gap:4px;
-  border-radius:20px;font-size:clamp(9px,2.55vw,11px);font-weight:550;
-  transition:background-color .18s,color .18s,transform .18s
+  position: relative;
+  min-width: 0;
+  padding: 5px 0;
+  min-height: 54px;
+  gap: 3px;
+  border-radius: 28px;
+  font-size: clamp(9px,2.6vw,11px);
+  font-weight: 600;
+  touch-action: manipulation;
 }
-#app .nav svg {width:21px;height:21px;stroke-width:1.7}
-#app .nav [aria-current] {
-  color:#fff9ef;background:linear-gradient(145deg,#91384a,#641c31);
-  box-shadow:0 3px 8px #7022372b;font-weight:650
-}
-#app .nav [aria-current]::after,#app .nav [aria-current]::before {
-  content:'';position:absolute;top:8px;left:calc(50% + 12px);
-  width:6px;height:9px;background:#f3bf87;border-radius:100% 0 100% 0;transform:rotate(15deg)
-}
-#app .nav [aria-current]::before {transform:rotate(86deg) scale(.65);top:13px;left:calc(50% + 15px)}
+#app .nav svg {width:22px;height:22px;stroke-width:1.65}
+#app .nav [aria-current] {font-weight:750}
+#app .nav [aria-current] svg {color:#ffdfa3}
 #app .nav [aria-current] svg {stroke-width:2}
 
 /* Product typography and botanical stationery. */
@@ -2134,7 +2137,8 @@ body {background:#fcfdff}
 #app .hub:not([data-tab="Orders"]):has(.orrion-footer) { display: flex; flex-direction: column; }
 #app .hub:not([data-tab="Orders"]):has(.orrion-footer) > .feed { flex: 1 0 auto; }
 #app .hub[data-tab="Orders"] { padding-bottom: calc(91px + env(safe-area-inset-bottom)); }
-#app.footer-in-view :is(.nav, .detail-actions) { visibility: hidden; }
+#app.footer-in-view .detail-actions { visibility: hidden; }
+#app .hub .orrion-footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 #app .orrion-footer { padding-bottom: max(11px, env(safe-area-inset-bottom)); }
 
 /* The active tab has a shared moving background. */
@@ -2144,10 +2148,21 @@ body {background:#fcfdff}
   inset-block: 5px;
   left: calc(5px + var(--dock-index) * ((100% - 18px) / 5 + 2px));
   width: calc((100% - 18px) / 5);
-  border-radius: 20px;
-  background: var(--plum-action);
-  box-shadow: 0 3px 8px #3717311a;
+  border-radius: 28px;
+  background: linear-gradient(150deg,#783b50,var(--plum-action) 62%,#36192f);
+  box-shadow: inset 0 1px 1px #ffdfb785,0 3px 7px #37173133;
   pointer-events: none;
+}
+#app .nav .dock-indicator::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: calc(50% + 12px);
+  width: 5px;
+  height: 8px;
+  background: linear-gradient(145deg,#fff1ad,#d08b47);
+  border-radius: 100% 0;
+  transform: rotate(15deg);
 }
 #app .nav:has(.dock-indicator) [aria-current] {
   background: transparent;
@@ -2541,9 +2556,20 @@ span.orrion-lockup {
   -webkit-mask-image:url('/assets/orrion-header-wordmark.svg');
   mask-image:url('/assets/orrion-header-wordmark.svg');
 }
+/* Preserve the dark ink marks on light headers. */
+.home-page .spring-top .site-header span.orrion-lockup::before,
+:is(.account-header,.admin-header) span.orrion-lockup::before {
+  -webkit-mask: none;
+  mask: none;
+  background: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
+}
+.home-page .spring-top .site-header span.orrion-lockup::after,
+:is(.account-header,.admin-header) span.orrion-lockup::after {
+  background: linear-gradient(#fff5ce 7%,#edbc73 48%,#ffecb3 68%,#e5aa60);
+}
 .home-page .spring-top .site-header span.orrion-lockup {
-  --brand-bird-width:clamp(26px,7vw,32px);
-  --brand-word-width:clamp(80px,24vw,106px);
+  --brand-bird-width:clamp(29px,8.5vw,38px);
+  --brand-word-width:clamp(88px,26vw,118px);
   --brand-gap:7px;
   --brand-ink:#ffdfa1;
   background:transparent;
@@ -2721,7 +2747,22 @@ html.orrion-opening-active .orrion-opening {
 }
 :where(a,button,summary,[role=button],[tabindex="0"]):active {outline:1px solid #d8b46788}
 
-@keyframes orrion-glide {from {translate:var(--dock-travel) 0}}
+#app .nav {
+  box-shadow: inset 0 0 0 1px #fffdf8ed, 0 2px 6px #46132f14, 0 9px 26px #42142a30;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+@keyframes orrion-glide {
+  from { transform: translateX(var(--dock-travel)); }
+  42% { transform: translateX(calc(var(--dock-travel) * .22)) scale(1.09,.95); }
+  76% { transform: translateX(calc(var(--dock-travel) * -.015)) scale(.98,1.02); }
+  to { transform: none; }
+}
+@keyframes dock-arrive {
+  from { color: #624d5e; transform: translateY(2px) scale(.94); }
+  65% { transform: translateY(-1px) scale(1.04); }
+  to { transform: none; }
+}
 @keyframes orrion-rise {from {opacity:0;translate:0 8px}}
 @keyframes orrion-ambient {from {scale:1.009}}
 @keyframes orrion-bounce {35% {scale:1.09;translate:0 -1px}}
@@ -2731,10 +2772,13 @@ html.orrion-opening-active .orrion-opening {
 @keyframes orrion-drift {from {translate:2% 0} 50% {translate:0 0} to {translate:-2% 0}}
 @view-transition {navigation:none}
 @media(prefers-reduced-motion:no-preference) {
-  #app .nav.dock-travel .dock-indicator,
-  #app .nav.dock-travel [aria-current]::before,#app .nav.dock-travel [aria-current]::after {
-    animation:360ms cubic-bezier(.21,.86,.32,1.055) orrion-glide;
+  #app .nav.dock-travel .dock-indicator {
+    animation: 330ms cubic-bezier(.22,.55,.36,1) orrion-glide;
   }
+  #app .nav.dock-travel [aria-current] {
+    animation: 280ms ease-out dock-arrive;
+  }
+  #app .nav.dock-travel [aria-current] svg {color: inherit}
   :is(#app,dialog) :is(a,button,summary,[role=button]),#app .nav :is(a,button),
   #app :is(.categories img,.nav svg,.profile-option svg,.signin-reference-actions svg,.track figure img,.history-help b) {
     transition:scale 180ms var(--settle),translate 220ms var(--settle),opacity 180ms var(--settle);
@@ -2821,3 +2865,13 @@ html.orrion-opening-active .orrion-opening {
 .opening-expansion i {position:absolute;display:block;background:currentColor;transform-origin:center;will-change:transform}
 .opening-expansion i:nth-child(-n+2) {left:0;top:50%;width:100%;height:1px}
 .opening-expansion i:nth-child(n+3) {top:0;left:50%;width:1px;height:100%}
+
+/* Skip distant product layouts. Keep space for the photo and price lines
+   and leave room outside the card for the existing row dividers. */
+@supports (overflow-clip-margin: 40px) {
+  .showcase-grid:not(.showcase-cutouts) > .showcase-card:nth-child(n+9) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto calc(min(43vw,249px) + 60px);
+    overflow-clip-margin: 40px;
+  }
+}

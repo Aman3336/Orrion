@@ -32,13 +32,13 @@ export function revealRoute(elements, {direction = 1, vertical = false} = {}) {
     if (visible.length >= 12) break;
   }
   for (const [index, node] of visible.entries()) {
-    const delay = Math.min(index,4) * 17;
-    const x = vertical ? 0 : 15 * direction;
+    const delay = Math.min(index,4) * 12;
+    const x = vertical ? 0 : 11 * direction;
     const y = vertical ? 13 : 5;
     const effect = node.animate([
-      {translate:`${x}px ${y}px`,opacity:.56},
+      {translate:`${x}px ${y}px`,opacity:.7},
       {translate:'0px 0px',opacity:1}
-    ], {duration:285,delay,easing:'cubic-bezier(.19,.85,.24,1)',fill:'backwards'});
+    ], {duration:235,delay,easing:'cubic-bezier(.19,.85,.24,1)',fill:'backwards'});
     routeEffects.add(effect);
     effect.finished.catch(()=>{}).finally(()=>routeEffects.delete(effect));
   }

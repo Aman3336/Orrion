@@ -1,8 +1,8 @@
-import { changeTab, pop, moveFilter, revealRoute, stopRouteMotion } from './craft.js?v=motion-228';
-import { openingActive, openingReady, openingFailed } from './intro.js?v=opening-227';
+import { changeTab, pop, moveFilter, revealRoute, stopRouteMotion } from './craft.js?v=motion-230';
+import { openingActive, openingReady, openingFailed } from './intro.js?v=230';
 import { mountOrderCarousel, showCarouselOrder } from './order-carousel.js';
 import { motionEnabled as shopMotion } from './page-motion.js';
-import { cardPhoto, describeProductOrigin, resolveProductOrigin, galleryPhotoElement, transitionProduct, cancelProductTransition, productTransitionRunning } from './product-transition.js?v=214';
+import { cardPhoto, describeProductOrigin, resolveProductOrigin, galleryPhotoElement, transitionProduct, cancelProductTransition, productTransitionRunning } from './product-transition.js?v=230';
 import { loadCatalogue } from './catalogue-live.js';
 import { escapeHtml, inventoryMedia } from './inventory-data.js';
 import { applySiteContent, loadSiteContent } from './site-content.js?v=orders-222';
@@ -12,17 +12,17 @@ import { updateSeo } from './seo.js?v=orders-222';
 import { galleryPhoto } from './gallery-media.js';
 import { icon } from './icons.js';
 import { animateOrderSuccess, orderSuccessPage, orderDisplayId } from './success.js';
-import './hero.js?v=opening-227';
+import './hero.js?v=230';
 import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoSummary } from './checkout.js';
 import { cartPage, promoCode, isPromoCode } from './cart.js';
-import { button, detail, hub, image, money, results } from './views.js?v=orders-222';
+import { button, detail, hub, image, money, results } from './views.js?v=230';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#overlay');
 const toast = document.querySelector('#toast');
 const catalogueURL = new URL('../data/products.json', import.meta.url);
 catalogueURL.search = new URL(import.meta.url).search;
-const {products,changed:inventoryChanged} = await (window.__orrionInitialCatalogue || Promise.resolve(null)).then(initial => initial || loadCatalogue({url:catalogueURL})).catch(error => {
+const {products,changed:inventoryChanged,refresh:initialRefresh} = await (window.__orrionInitialCatalogue || Promise.resolve(null)).then(initial => initial || loadCatalogue({url:catalogueURL})).catch(error => {
   app.textContent = error.message;
   openingFailed();
   throw error;
@@ -310,7 +310,7 @@ function updateFooterVisibility() {
 }
 
 function syncFooter() {
-  const footer = app.querySelector('.orrion-footer');
+  const footer = app.querySelector('.detail .orrion-footer');
   if (footer !== observedFooter) {
     footerObserver.disconnect();
     observedFooter = footer;
@@ -321,19 +321,16 @@ function syncFooter() {
 
 function animateDock(previousIndicator) {
   const indicator = app.querySelector('.dock-indicator');
+  indicator?.parentElement.classList.remove('dock-travel');
   if (!previousIndicator || !indicator || previousIndicator.element === indicator ||
       previousIndicator.index === indicator.style.getPropertyValue('--dock-index') ||
-      !window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const distance = previousIndicator.left - indicator.getBoundingClientRect().left;
-  const active = app.querySelector('.nav [aria-current]');
   const nav = indicator.parentElement;
   nav.style.setProperty('--dock-travel', distance + 'px');
   nav.classList.add('dock-travel');
   indicator.addEventListener('animationend', () => nav.classList.remove('dock-travel'), {once:true});
-  window.gsap.from(active.querySelector('svg'), {
-    y: 1, scale: .96, duration: .32, ease: 'power3.out', clearProps: 'transform',
-  });
 }
 
 function render({restore = false, preservePromo = false, reuseInitialMarkup = false, sharedProduct = false, retainedPage = null} = {}) {
@@ -471,7 +468,11 @@ function openCart() {
   render();
   window.scrollTo(0,0);
 }
-function openCheckout(items = null) {
+async function openCheckout(items = null) {
+  const entry = location.href;
+  while (inventoryPending) await inventoryPending;
+  if (entry !== location.href || !(items ?? visibleCart()).length ||
+      items?.some(item => !find(item.id))) return;
   resumePaymentAfterAddress = false;
   checkoutDraft.items = items;
   checkoutDraft.promo = '';
@@ -505,9 +506,14 @@ function runButtonMotion(control, duration, onDone = () => {}) {
   };
   const animations = control.getAnimations?.({subtree:true});
   if (animations?.length) {
+    // Keep the original choreography, but don't block navigation for 1.5s.
+    for (const animation of animations) {
+      const end = animation.effect?.getComputedTiming().endTime;
+      if (Number.isFinite(end) && end > 460) animation.playbackRate = end / 460;
+    }
     Promise.allSettled(animations.map(animation => animation.finished)).then(finish);
   } else {
-    setTimeout(finish, duration);
+    setTimeout(finish, Math.min(duration, 460));
   }
 }
 
@@ -564,6 +570,15 @@ function chooseTab(value) {
     location.assign('/account/');
     return;
   }
+  const current = app.firstElementChild;
+  if (current?.matches('.hub') && !state.query && !state.category && !state.showSaved) {
+    if (state.tab === value && !location.hash && value !== 'Orders') {
+      restoreInstantScroll(0);
+      return;
+    }
+    // Keep only pristine browse tabs. Product return entries use distinct keys.
+    retainBrowse('tab:' + state.tab);
+  }
   state.started = true;
   state.tab = value;
   state.category = state.query = '';
@@ -577,9 +592,8 @@ function chooseTab(value) {
   if (location.hash || productFromRoute() || location.pathname === path) history.replaceState({tab:value}, '', url);
   else history.pushState({tab:value}, '', url);
   persist();
-  window.scrollTo({top:0,behavior:'instant'});
-  render();
-  window.scrollTo({top:0,behavior:'instant'});
+  restoreInstantScroll(0);
+  render({retainedPage:takeBrowse('tab:' + value)});
 }
 
 function rowFor(product) {
@@ -1137,8 +1151,20 @@ window.addEventListener('popstate', () => {
         restoreInstantScroll(returnTo.scroll);
         const card = resolveProductOrigin(app,returnTo.origin);
         if (card && returnTo.origin?.width === innerWidth && Number.isFinite(returnTo.origin.top)) {
-          const delta = card.getBoundingClientRect().top - returnTo.origin.top;
-          if (Math.abs(delta) > 1) restoreInstantScroll(window.scrollY + delta);
+          // When a retained grid reconnects, offscreen rows use estimates
+          // until the browser lays out the newly visible cards.
+          let lastScroll = window.scrollY;
+          const alignCard = framesLeft => {
+            if (!card.isConnected || returnTo.url !== location.href) return;
+            if (!productTransitionRunning() && Math.abs(window.scrollY - lastScroll) > 1) return;
+            const delta = card.getBoundingClientRect().top - returnTo.origin.top;
+            if (Math.abs(delta) > 1) restoreInstantScroll(window.scrollY + delta);
+            lastScroll = window.scrollY;
+            if (framesLeft) {
+              requestAnimationFrame(() => alignCard(framesLeft - 1));
+            }
+          };
+          alignCard(5);
         }
       },
       target: () => resolveProductOrigin(app, returnTo.origin),
@@ -1210,25 +1236,63 @@ const initialContent = loadSiteContent().then(applyStoreContent);
 // Give published hero content a brief opportunity to settle, without
 // blocking the opening indefinitely on a remote content service.
 if (openingActive()) void openingReady();
+// Apply live inventory in place so a late response cannot erase a search,
+// reset scroll, or interrupt a product transition.
+let inventoryPending;
+let inventoryVersion = 0;
+let queuedProducts;
+function applyInventory() {
+  if (!queuedProducts || dialog.open || inCheckout() || inPayment() || productTransitionRunning()) return;
+  const next = queuedProducts;
+  queuedProducts = null;
+  const detail = productFromRoute();
+  retainedBrowsePages.clear();
+  products.splice(0,products.length,...next);
+  productsById.clear();
+  for (const product of products) productsById.set(product.id.toLowerCase(),product);
+  if (detail && !productFromRoute()) {
+    history.replaceState({}, '', '/products/' + location.search);
+    state.tab = 'Products';
+    render();
+    announce('This product is no longer available.');
+  } else if (app.firstElementChild?.matches('.hub')) {
+    refreshCartBadge();
+    renderResults();
+  } else if (inCart() || (detail && detail !== productFromRoute())) {
+    render({preservePromo:true});
+  }
+}
+function trackInventory(request) {
+  const version = ++inventoryVersion;
+  inventoryPending = request.then(next => {
+    if (version !== inventoryVersion || !next) return;
+    queuedProducts = next;
+    applyInventory();
+  }).finally(() => {
+    if (version === inventoryVersion) inventoryPending = null;
+  });
+}
+if (initialRefresh) trackInventory(initialRefresh);
 if ('BroadcastChannel' in window) {
   const catalogueUpdates = new BroadcastChannel('orrion-inventory');
-  let pendingInventory = false;
-  async function reloadInventory() {
-    pendingInventory = true;
-    if (dialog.open || inCheckout() || inPayment() || productTransitionRunning()) return;
-    const next = await loadCatalogue({url:catalogueURL,requireLive:true}).catch(() => null);
-    if (!next || dialog.open || inCheckout() || inPayment() || productTransitionRunning()) return;
-    retainedBrowsePages.clear();
-    products.splice(0,products.length,...next.products);
-    productsById.clear();
-    for (const product of products) productsById.set(product.id.toLowerCase(),product);
-    pendingInventory = false;
-    render({restore:true});
-  }
-  catalogueUpdates.onmessage = () => void reloadInventory();
-  document.addEventListener('orrion-product-transition-end',()=>{if (pendingInventory) void reloadInventory();});
-  window.addEventListener('hashchange',()=>{if (pendingInventory) void reloadInventory();});
-  dialog.addEventListener('close',()=>{if (pendingInventory) void reloadInventory();});
+  catalogueUpdates.onmessage = () => trackInventory(
+    loadCatalogue({url:catalogueURL,requireLive:true}).then(next => next.products).catch(() => null)
+  );
+}
+document.addEventListener('orrion-product-transition-end',applyInventory);
+window.addEventListener('hashchange',applyInventory);
+window.addEventListener('popstate',applyInventory);
+dialog.addEventListener('close',applyInventory);
+
+// Warm the signed-out backdrop once the visible page has finished loading.
+if (!navigator.connection?.saveData && !readStorage('orrion-auth')) {
+  const warmAccount = () => {
+    const photo = new Image();
+    photo.fetchPriority = 'low';
+    photo.src = '/assets/auth-signin-autumn.webp';
+  };
+  if (document.readyState === 'complete') warmAccount();
+  else window.addEventListener('load',warmAccount,{once:true});
 }
 if (state.tab === 'Orders') {
   renderResults();

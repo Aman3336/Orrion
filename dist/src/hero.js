@@ -90,13 +90,24 @@ class OrrionHero extends HTMLElement {
     document.addEventListener('visibilitychange', () => this.scheduleRotation(), { signal });
     document.addEventListener('orrion-opening-end', () => this.scheduleRotation(), { signal });
     this.motion.addEventListener('change', () => this.scheduleRotation(), { signal });
-    this.showScene(0);
+    // Detached tabs are reused. Resume only when the banner is on screen.
+    this.inView = false;
+    this.visibility = new IntersectionObserver(([entry]) => {
+      this.inView = entry.isIntersecting;
+      this.scheduleRotation();
+    });
+    this.visibility.observe(this);
+    this.showScene(this.sceneIndex ?? 0);
   }
 
   disconnectedCallback() {
     clearTimeout(this.rotationTimer);
     clearTimeout(this.swapTimer);
     this.leafAnimations?.forEach(animation => animation.cancel());
+    this.visibility.disconnect();
+    this.swapTimer = undefined;
+    for (const layer of this.gusts) layer.hidden = true;
+    this.classList.remove('film-gust','film-impact');
     this.events.abort();
   }
 
@@ -107,7 +118,7 @@ class OrrionHero extends HTMLElement {
 
   scheduleRotation() {
     clearTimeout(this.rotationTimer);
-    if (this.rotationPaused || this.motion.matches || document.hidden || document.documentElement.classList.contains('orrion-opening-active') || this.swapTimer !== undefined) return;
+    if (!this.inView || this.rotationPaused || this.motion.matches || document.hidden || document.documentElement.classList.contains('orrion-opening-active') || this.swapTimer !== undefined) return;
     this.rotationTimer = setTimeout(() => this.step(1), ROTATION_DELAY);
   }
 

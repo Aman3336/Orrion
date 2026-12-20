@@ -8,9 +8,9 @@ import { galleryPhoto } from './gallery-media.js';
 const tabs = [['Home','home'],['Categories','grid'],['Products','bag'],['Orders','box'],['Account','user']];
 export const money = (value) => '₹' + value.toLocaleString('en-IN');
 export const image = name => escapeHtml(assetPath(name));
-function storefrontImage(artwork,{sizes = 'min(42vw, 245px)',banner = false} = {}) {
+function storefrontImage(artwork,{sizes = 'min(42vw, 245px)',banner = false, eager = false} = {}) {
   if (!artwork) return '';
-  const attributes = 'alt="" loading="lazy" decoding="async"';
+  const attributes = `alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async"`;
   if (!hasUpgradedArtwork(artwork)) return `<img src="${image(artwork)}" ${attributes}>`;
   const source = width => image('storefront/' + artwork.split('/').at(-1) + '-' + width);
   const widths = banner ? [640,1280,1920] : [480,640,1280];
@@ -67,7 +67,7 @@ export function navigation(active) {
   const activeIndex = tabs.findIndex(([label]) => label === active);
   const indicator = activeIndex < 0 ? '' : `<span class="dock-indicator" style="--dock-index:${activeIndex}" aria-hidden="true"></span>`;
   return `<nav class="nav" aria-label="Main navigation">${indicator}${tabs.map(([label,glyph]) => {
-    const path = browsePaths[label];
+    const path = label === 'Account' ? '/account/' : browsePaths[label];
     const current = active === label ? 'aria-current="page"' : '';
     const content = `${icon(glyph)}<span>${label}</span>`;
     return path
@@ -82,10 +82,10 @@ function categoryList(state) {
   const ordered = home ? [...springOrder.map(label => categories.find(c => c[0] === label)), ...categories.filter(c => !springOrder.includes(c[0])), ['Under ₹1,000', 'category-budget.png']] : categories;
   const springArt = {Lighting:'lighting',Decor:'decor',Tech:'tech',Collectibles:'collectibles'};
   return `<div class="categories${home ? ' spring-categories' : ' category-directory'}" role="group" aria-label="Product categories">
-    ${ordered.map(([label, shortcutArt, directoryArt = shortcutArt]) => {
+    ${ordered.map(([label, shortcutArt, directoryArt = shortcutArt], index) => {
       const art = home && springArt[label] ? 'spring-category-'+springArt[label]+'.webp' : home ? shortcutArt : directoryArt;
       return `<button type="button" data-action="category" data-value="${label}" aria-pressed="${state.category === label}">
-        ${home ? '<span class="spring-category-art">' : ''}<img src="/assets/${art}" loading="lazy" decoding="async" alt="">${home ? '</span>' : ''}<span>${label}</span>
+        ${home ? '<span class="spring-category-art">' : ''}<img src="/assets/${art}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" alt="">${home ? '</span>' : ''}<span>${label}</span>
       </button>`;
     }).join('')}
   </div>`;
@@ -118,11 +118,11 @@ function gustLayers() {
   return heroScenes.map(({theme}) => {
     const {canopy, leaves} = canopyGusts[theme];
     return `<div class="film-gust-layer" data-gust="${theme}" hidden>
-      <img class="film-canopy" src="/assets/${canopy}.webp" alt="">
+      <img class="film-canopy" fetchpriority="low" decoding="async" src="/assets/${canopy}.webp" alt="">
       <div class="film-leaves" aria-hidden="true">
         ${leaves.map(([name,x,y,size]) => `<span class="film-leaf" data-x="${x}" data-y="${y}"
           style="--leaf-x:${x}%;--leaf-y:${y}%;--leaf-size:${size}%">
-          <img src="/assets/spring-detached-${name}.webp" alt="">
+          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-${name}.webp" alt="">
         </span>`).join('')}
       </div>
     </div>`;
@@ -320,13 +320,13 @@ export function ratingFormValues(product) {
   return {counts:estimates,total:size,demo:true};
 }
 
-function showcaseCard(product, featured) {
+function showcaseCard(product, featured, eager) {
   const rating = listingRatings(product);
   const comparison = priceComparison(product);
   const art = !product.media && ['moon','projector','headphones','bag'].includes(product.id) ? 'trending-' + product.id : listingPhoto(product);
   return `<article class="showcase-card">
     <div class="showcase-photo"><a href="${productPath(product.id)}" data-action="product" data-value="${product.id}" aria-label="View ${escapeHtml(product.name)}">
-      ${featured ? storefrontImage("viral-cutouts/" + product.id.toLowerCase()) : art ? storefrontImage(art)
+      ${featured ? storefrontImage("viral-cutouts/" + product.id.toLowerCase()) : art ? storefrontImage(art,{eager})
         : '<span class="showcase-media-status">Photo pending</span>'}
     </a>
       ${discount(comparison)}
@@ -340,8 +340,8 @@ function showcaseCard(product, featured) {
   </article>`;
 }
 
-function showcaseGrid(products, featured = false) {
-  return `<div class="showcase-grid${featured ? " showcase-cutouts" : ""}">${products.map(product => showcaseCard(product, featured)).join('')}</div>`;
+function showcaseGrid(products, featured = false, visible = false) {
+  return `<div class="showcase-grid${featured ? " showcase-cutouts" : ""}">${products.map((product,i) => showcaseCard(product, featured, visible && i < 4)).join('')}</div>`;
 }
 
 const viralPicks = [
@@ -462,7 +462,7 @@ export function results(state, products, catalogue = products) {
       </h2>
     </header>` :
       `<header><h2 class="orrion-title">${titleText(header)}</h2>${state.category ? button('close','Clear category','clear-category') : ''}</header>`}
-      ${featuredProducts.length ? showcaseGrid(featuredProducts) : '<p class="empty">No products found.</p>'}</section>
+      ${featuredProducts.length ? showcaseGrid(featuredProducts,false,true) : '<p class="empty">No products found.</p>'}</section>
       ${featured ? homeCinema(products) : ''}
       ${catalogue.length ? `<section class="showcase catalogue-edit" id="catalogue">
         ${homeSectionTitle('Asthetic Finds', `${catalogue.length} products`, 'essentials')}
@@ -474,7 +474,7 @@ export function results(state, products, catalogue = products) {
   const count = state.tab === 'Categories' && (state.category || state.query)
     ? `<span class="browse-count">${products.length} ${products.length === 1 ? 'product' : 'products'}</span>` : '';
   return `<div class="feed-title"><${heading} class="orrion-title">${titleText(header)}</${heading}>${count}${state.category ? button('close','Clear category','clear-category') : ''}</div>
-    ${products.length ? showcaseGrid(products) : '<p class="empty">No products found.</p>'}`;
+    ${products.length ? showcaseGrid(products,false,true) : '<p class="empty">No products found.</p>'}`;
 }
 
 const swatches = {
