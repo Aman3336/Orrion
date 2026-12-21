@@ -35,13 +35,13 @@ export function revealRoute(elements, {direction = 1, vertical = false} = {}) {
   for (const [index, node] of visible.entries()) {
     const isArtwork = node.matches('.hero,.gallery,.profile-identity,.spring-categories,.history-list');
     const depth = isArtwork ? .48 : 1;
-    const delay = Math.min(index,4) * 14;
+    const delay = Math.min(index,4) * 12;
     const x = vertical ? 0 : Math.round(Math.min(innerWidth * .21,92) * depth) * direction;
     const y = vertical ? Math.round(26 * depth) : 0;
     const effect = node.animate([
-      {translate:`${x}px ${y}px`,opacity:.65},
+      {translate:`${x}px ${y}px`,opacity:.7},
       {translate:'0px 0px',opacity:1}
-    ], {duration:365,delay,easing:'cubic-bezier(.22,.76,.22,1)',fill:'backwards'});
+    ], {duration:235,delay,easing:'cubic-bezier(.22,.76,.22,1)',fill:'backwards'});
     routeEffects.add(effect);
     effect.finished.catch(()=>{}).finally(()=>routeEffects.delete(effect));
   }

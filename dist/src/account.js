@@ -1,4 +1,4 @@
-import { revealRoute, stopRouteMotion } from './craft.js?v=parallax-229';
+import { revealRoute, stopRouteMotion } from './craft.js?v=motion-231';
 import { watchAuthViewport } from './auth-viewport.js?v=1';
 import { revealPageContent } from './page-motion.js';
 import { applySiteContent, loadSiteContent } from './site-content.js';
@@ -665,9 +665,9 @@ function parkAccount() {
   setFeedback('');
   accountPage.inert = false;
   document.querySelector('.account-welcome')?.remove();
-  accountPage.dataset.accountMode = 'pending';
-  accountPage.classList.remove('account-access');
-  accountPage.classList.add('account-dashboard','account-pending');
+  accountPage.dataset.accountMode = window.orrionPendingMode();
+  accountPage.classList.remove('account-access','account-dashboard');
+  accountPage.classList.add('account-pending');
   root.innerHTML = initialAccountShell;
 }
 window.addEventListener('pagehide',event=>{
