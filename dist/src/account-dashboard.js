@@ -3,7 +3,7 @@ import { savedAvatarStyle, savedProfilePhoto, useAccountAvatar } from './account
 
 const paths = {
   camera:'<path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>',
-  orders:'<path d="m12 4 5-2 5 3-5 3-5-4-5-2-5 3 5 3 5-4Zm0 7 5-3 5 3-5 3-5-3-5-3-5 3 5 3 5-3Zm-7 2v5l7 4 7-4v-5m-7-2v11"/>',
+  orders:'<path d="m12 3 9 5v9l-9 5-9-5V8zm-9 5 9 5 9-5M12 13v9M7.5 5.5l9 5"/><path d="m16 15 2-1"/>',
   password:'<path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5l8-3Z"/><circle cx="12" cy="10" r="1.5" fill="currentColor"/><path d="M12 11.5v3.5"/>',
   returns:'<path d="M19 7V3H3v17l2-2 2 2 2-2 2 2M6 7h9m-9 4h6m-6 4h3m7-4-3 3 3 3m-3-3h6a3 3 0 0 1 0 6h-4"/>',
   settings:'<path d="M2 5h9m4 0h7M2 12h4m4 0h12M2 19h13m4 0h3"/><circle cx="13" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="17" cy="19" r="2"/>',
@@ -72,27 +72,29 @@ export function profileMarkup(user, signOut) {
       </div>
       <button class="profile-photo-button" type="button" data-profile-panel="photo" aria-label="Change profile photo">${profileIcon('camera')}</button>
     </div>
-    <p class="profile-name">${escape(name)}</p>
-    <p class="profile-contact">${escape(user.email || user.phone)}</p>
+    <div class="profile-person">
+      <p class="profile-name">${escape(name)}</p>
+      <p class="profile-contact">${escape(user.email || user.phone)}</p>
+      <button class="profile-edit-shortcut" type="button" data-profile-panel="settings">${icon('edit')}<span>Edit profile</span></button>
+    </div>
   </div>
   <div class="profile-tools">
     <img class="profile-branch" src="/assets/cart-tree.svg" alt="">
-    <button class="profile-edit-shortcut" type="button" data-profile-panel="settings" aria-label="Edit profile" title="Edit profile">${icon('edit')}</button>
     <nav class="profile-menu" aria-label="Account options">
       ${profileMenu.map(([id,label,glyph,href]) => {
-        const content = profileIcon(glyph) + `<span>${label}</span>`;
+        const content = `<span class="profile-option-icon">${profileIcon(glyph)}</span><span class="profile-option-label">${label}</span>`;
         return href
           ? `<a class="profile-option" href="${href}">${content}</a>`
           : `<button class="profile-option" type="button" data-profile-panel="${id}">${content}</button>`;
       }).join('')}
     </nav>
-    ${signOut}
   </div>
   <button class="profile-address" type="button" data-profile-panel="address" aria-label="Edit address" aria-describedby="profile-address-saved">
     <span class="profile-address-copy"><strong>Address ${icon('edit')}</strong><span class="profile-address-lines" id="profile-address-saved">${fullAddress.length
       ? fullAddress.map(line => `<span>${escape(line)}</span>`).join('') : 'Add a delivery address'}</span></span>
     <span class="profile-address-pin">${icon('pin')}</span>
-  </button>`;
+  </button>
+  ${signOut}`;
 }
 
 export function orderListMarkup(orders) {

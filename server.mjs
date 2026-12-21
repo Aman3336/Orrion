@@ -1,10 +1,5 @@
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { gzip } from 'node:zlib';
-import { promisify } from 'node:util';
-
-const compress = promisify(gzip);
-const compressed = new Map();
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, extname, resolve, sep } from 'node:path';
 
@@ -26,31 +21,8 @@ createServer(async (request,response) => {
       response.writeHead(404).end('Not found');
       return;
     }
-    const info = await stat(file);
-    const tag = 'W/"' + info.size + '-' + info.mtimeMs + '"';
-    const media = /^(image|font|video)\//.test(type);
-    const headers = {
-      'Content-Type':type, 'X-Content-Type-Options':'nosniff', ETag:tag,
-      'Cache-Control':media ? 'private, max-age=3600' : 'private, no-cache',
-      'Vary':'Accept-Encoding'
-    };
-    if (request.headers['if-none-match'] === tag) {
-      response.writeHead(304,headers).end();
-      return;
-    }
-    const zipped = !media && info.size > 1024 && /(?:^|,)\s*gzip\s*(?:,|$)/i.test(request.headers['accept-encoding'] || '');
-    let body;
-    if (zipped) {
-      headers['Content-Encoding'] = 'gzip';
-      const entry = compressed.get(file);
-      if (entry?.tag === tag) body = entry.body;
-      else {
-        body = await compress(await readFile(file), {level:4});
-        if (compressed.size >= 96) compressed.delete(compressed.keys().next().value);
-        compressed.set(file,{tag,body});
-      }
-    } else body = await readFile(file);
-    headers['Content-Length'] = body.length;
+    const body = await readFile(file);
+    const headers = {'Content-Type':type,'Content-Length':body.length,'X-Content-Type-Options':'nosniff'};
     const range = type === 'video/mp4' ? request.headers.range : undefined;
     if (type === 'video/mp4') headers['Accept-Ranges'] = 'bytes';
     if (range) {

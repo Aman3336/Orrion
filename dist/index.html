@@ -31,14 +31,12 @@
 <style>html.orrion-opening-active{background:#000;overflow:hidden;scrollbar-gutter:stable}#orrion-opening{display:none}html.orrion-opening-active #app .home-page .site-header .orrion-lockup{visibility:hidden!important}html.orrion-opening-active #orrion-opening{display:block;position:fixed;inset:0;z-index:100000;overflow:hidden;color:#dfbe80}html.orrion-opening-active #orrion-opening .opening-veil{position:absolute;inset:0;background:#000}.opening-bird{position:absolute;left:50%;top:50%;width:min(4.75%,20.52px);aspect-ratio:283/252;transform:translate(-50%,-50%);background:currentColor;mask:url(/assets/orrion-header-bird.svg) center/contain no-repeat;-webkit-mask:url(/assets/orrion-header-bird.svg) center/contain no-repeat}.opening-word-window,.opening-frame{opacity:0}</style>
 <script>(function(){if(!window.__orrionShouldOpen)return;document.documentElement.classList.add('orrion-opening-active');function dismiss(){clearTimeout(window.__orrionOpeningFailsafe);document.documentElement.classList.remove('orrion-opening-active');document.getElementById('orrion-opening')?.remove();document.getElementById('app')?.removeAttribute('inert');document.dispatchEvent(new Event('orrion-opening-end'))}window.__orrionOpeningFailsafe=setTimeout(dismiss,10000);window.addEventListener('pagehide',function(){if(document.documentElement.classList.contains('orrion-opening-active'))dismiss()});window.addEventListener('pageshow',function(event){if(event.persisted&&document.documentElement.classList.contains('orrion-opening-active'))dismiss()})})()</script>
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
-<link rel="modulepreload" href="/src/catalogue-live.js">
-<link rel="modulepreload" href="/src/views.js?v=230">
-<link rel="modulepreload" href="/src/app.js?v=1a966155b5c9">
+<link rel="modulepreload" href="/src/app.js?v=98cb888f2e98">
 <script>
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=1a966155b5c9',location.origin)})).catch(()=>null);
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.loadCatalogue({url:new URL('/data/products.json?v=98cb888f2e98',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=1a966155b5c9">
+<link rel="stylesheet" href="./src/styles.css?v=parallax-229">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
 </head>
@@ -66,57 +64,57 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
       <img class="film-backdrop" src="/assets/spring-hero-960.webp" alt="" fetchpriority="high" decoding="async">
       <img class="film-canopy film-canopy-full" src="/assets/spring-canopy.webp" alt="" decoding="async" fetchpriority="high">
       <div class="film-gust-layer" data-gust="spring" hidden>
-      <img class="film-canopy" fetchpriority="low" decoding="async" src="/assets/spring-canopy-empty.webp" alt="">
+      <img class="film-canopy" src="/assets/spring-canopy-empty.webp" alt="">
       <div class="film-leaves" aria-hidden="true">
         <span class="film-leaf" data-x="39.792" data-y="38.854"
           style="--leaf-x:39.792%;--leaf-y:38.854%;--leaf-size:7.188%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-lower.webp" alt="">
+          <img src="/assets/spring-detached-lower.webp" alt="">
         </span><span class="film-leaf" data-x="42.396" data-y="35.104"
           style="--leaf-x:42.396%;--leaf-y:35.104%;--leaf-size:8.958%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-upper.webp" alt="">
+          <img src="/assets/spring-detached-upper.webp" alt="">
         </span><span class="film-leaf" data-x="23.333" data-y="14.583"
           style="--leaf-x:23.333%;--leaf-y:14.583%;--leaf-size:7.292%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-back.webp" alt="">
+          <img src="/assets/spring-detached-back.webp" alt="">
         </span><span class="film-leaf" data-x="18.021" data-y="26.458"
           style="--leaf-x:18.021%;--leaf-y:26.458%;--leaf-size:6.146%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-rear.webp" alt="">
+          <img src="/assets/spring-detached-rear.webp" alt="">
         </span><span class="film-leaf" data-x="8.229" data-y="13.542"
           style="--leaf-x:8.229%;--leaf-y:13.542%;--leaf-size:6.875%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-crown.webp" alt="">
+          <img src="/assets/spring-detached-crown.webp" alt="">
         </span>
       </div>
     </div><div class="film-gust-layer" data-gust="shadow" hidden>
-      <img class="film-canopy" fetchpriority="low" decoding="async" src="/assets/spring-canopy-shadow-gust.webp" alt="">
+      <img class="film-canopy" src="/assets/spring-canopy-shadow-gust.webp" alt="">
       <div class="film-leaves" aria-hidden="true">
         <span class="film-leaf" data-x="22.604" data-y="23.021"
           style="--leaf-x:22.604%;--leaf-y:23.021%;--leaf-size:8.542%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-sun.webp" alt="">
+          <img src="/assets/spring-detached-sun.webp" alt="">
         </span><span class="film-leaf" data-x="34.271" data-y="32.917"
           style="--leaf-x:34.271%;--leaf-y:32.917%;--leaf-size:7.292%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-copper.webp" alt="">
+          <img src="/assets/spring-detached-copper.webp" alt="">
         </span><span class="film-leaf" data-x="18.646" data-y="18.021"
           style="--leaf-x:18.646%;--leaf-y:18.021%;--leaf-size:7.708%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-ember.webp" alt="">
+          <img src="/assets/spring-detached-ember.webp" alt="">
         </span><span class="film-leaf" data-x="6.979" data-y="36.979"
           style="--leaf-x:6.979%;--leaf-y:36.979%;--leaf-size:9.479%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-tail.webp" alt="">
+          <img src="/assets/spring-detached-tail.webp" alt="">
         </span>
       </div>
     </div><div class="film-gust-layer" data-gust="reactor" hidden>
-      <img class="film-canopy" fetchpriority="low" decoding="async" src="/assets/spring-canopy-reactor-gust.webp" alt="">
+      <img class="film-canopy" src="/assets/spring-canopy-reactor-gust.webp" alt="">
       <div class="film-leaves" aria-hidden="true">
         <span class="film-leaf" data-x="31.458" data-y="36.771"
           style="--leaf-x:31.458%;--leaf-y:36.771%;--leaf-size:8.125%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-flare.webp" alt="">
+          <img src="/assets/spring-detached-flare.webp" alt="">
         </span><span class="film-leaf" data-x="21.667" data-y="37.812"
           style="--leaf-x:21.667%;--leaf-y:37.812%;--leaf-size:8.854%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-brush.webp" alt="">
+          <img src="/assets/spring-detached-brush.webp" alt="">
         </span><span class="film-leaf" data-x="13.125" data-y="19.583"
           style="--leaf-x:13.125%;--leaf-y:19.583%;--leaf-size:8.958%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-scarlet.webp" alt="">
+          <img src="/assets/spring-detached-scarlet.webp" alt="">
         </span><span class="film-leaf" data-x="7.396" data-y="24.062"
           style="--leaf-x:7.396%;--leaf-y:24.062%;--leaf-size:9.583%">
-          <img fetchpriority="low" decoding="async" src="/assets/spring-detached-twig.webp" alt="">
+          <img src="/assets/spring-detached-twig.webp" alt="">
         </span>
       </div>
     </div>
@@ -154,13 +152,13 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
       <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="query" placeholder="Search Products" aria-label="Search viral products" autocomplete="off"><button type="button" class="icon-button search-maple" aria-label="Find by product code" data-action="scan"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m16 1 3 9 5-4-1 7 8-2-4 7 3 2-11 3-3 8-1-8-12-3 3-2-5-7 8 2-1-7 5 4z"/><path d="M16 25V8m0 11 8-4m-8 4-8-4" stroke="#fce1a9" fill="none" stroke-width=".8"/></svg></button></div>
       <div class="categories spring-categories" role="group" aria-label="Product categories">
     <button type="button" data-action="category" data-value="Lighting" aria-pressed="false">
-        <span class="spring-category-art"><img src="/assets/spring-category-lighting.webp" loading="eager" decoding="async" alt=""></span><span>Lighting</span>
+        <span class="spring-category-art"><img src="/assets/spring-category-lighting.webp" loading="lazy" decoding="async" alt=""></span><span>Lighting</span>
       </button><button type="button" data-action="category" data-value="Decor" aria-pressed="false">
-        <span class="spring-category-art"><img src="/assets/spring-category-decor.webp" loading="eager" decoding="async" alt=""></span><span>Decor</span>
+        <span class="spring-category-art"><img src="/assets/spring-category-decor.webp" loading="lazy" decoding="async" alt=""></span><span>Decor</span>
       </button><button type="button" data-action="category" data-value="Tech" aria-pressed="false">
-        <span class="spring-category-art"><img src="/assets/spring-category-tech.webp" loading="eager" decoding="async" alt=""></span><span>Tech</span>
+        <span class="spring-category-art"><img src="/assets/spring-category-tech.webp" loading="lazy" decoding="async" alt=""></span><span>Tech</span>
       </button><button type="button" data-action="category" data-value="Collectibles" aria-pressed="false">
-        <span class="spring-category-art"><img src="/assets/spring-category-collectibles.webp" loading="eager" decoding="async" alt=""></span><span>Collectibles</span>
+        <span class="spring-category-art"><img src="/assets/spring-category-collectibles.webp" loading="lazy" decoding="async" alt=""></span><span>Collectibles</span>
       </button><button type="button" data-action="category" data-value="Audio & Film" aria-pressed="false">
         <span class="spring-category-art"><img src="/assets/category-cinema.png" loading="lazy" decoding="async" alt=""></span><span>Audio & Film</span>
       </button><button type="button" data-action="category" data-value="Anime" aria-pressed="false">
@@ -188,7 +186,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
     </header>
       <div class="showcase-grid"><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-025/" data-action="product" data-value="OR-025" aria-label="View Vinyl-Style Bluetooth Speaker">
-      <img src="/assets/storefront/or-025-01-cover-480.webp" srcset="/assets/storefront/or-025-01-cover-480.webp 480w, /assets/storefront/or-025-01-cover-640.webp 640w, /assets/storefront/or-025-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-025-01-cover-480.webp" srcset="/assets/storefront/or-025-01-cover-480.webp 480w, /assets/storefront/or-025-01-cover-640.webp 640w, /assets/storefront/or-025-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="lazy" decoding="async">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-025" aria-label="Add Vinyl-Style Bluetooth Speaker to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -210,7 +208,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
     </div>
   </article><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-081/" data-action="product" data-value="OR-081" aria-label="View Smoke Waterfall">
-      <img src="/assets/storefront/or-081-01-cover-480.webp" srcset="/assets/storefront/or-081-01-cover-480.webp 480w, /assets/storefront/or-081-01-cover-640.webp 640w, /assets/storefront/or-081-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-081-01-cover-480.webp" srcset="/assets/storefront/or-081-01-cover-480.webp 480w, /assets/storefront/or-081-01-cover-640.webp 640w, /assets/storefront/or-081-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="lazy" decoding="async">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-081" aria-label="Add Smoke Waterfall to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -232,7 +230,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
     </div>
   </article><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-006/" data-action="product" data-value="OR-006" aria-label="View Rain Cloud Humidifier">
-      <img src="/assets/storefront/or-006-01-cover-480.webp" srcset="/assets/storefront/or-006-01-cover-480.webp 480w, /assets/storefront/or-006-01-cover-640.webp 640w, /assets/storefront/or-006-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-006-01-cover-480.webp" srcset="/assets/storefront/or-006-01-cover-480.webp 480w, /assets/storefront/or-006-01-cover-640.webp 640w, /assets/storefront/or-006-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="lazy" decoding="async">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-006" aria-label="Add Rain Cloud Humidifier to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -254,7 +252,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
     </div>
   </article><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-107/" data-action="product" data-value="OR-107" aria-label="View Anime Motion Frame">
-      <img src="/assets/storefront/or-107-01-cover-480.webp" srcset="/assets/storefront/or-107-01-cover-480.webp 480w, /assets/storefront/or-107-01-cover-640.webp 640w, /assets/storefront/or-107-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-107-01-cover-480.webp" srcset="/assets/storefront/or-107-01-cover-480.webp 480w, /assets/storefront/or-107-01-cover-640.webp 640w, /assets/storefront/or-107-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="lazy" decoding="async">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-107" aria-label="Add Anime Motion Frame to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -3777,12 +3775,12 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js').then(mod=>mod.l
     </nav></div>
     <div class="footer-bottom"><span>© ORRION</span><p class="footer-credit">Designed and Developed By the <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Rynovel</a> ❤️</p></div>
   </footer>
-    <nav class="nav" aria-label="Main navigation"><span class="dock-indicator" style="--dock-index:0" aria-hidden="true"></span><button type="button" data-action="tab" data-value="Home" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button><a href="/categories/" data-action="tab" data-value="Categories" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a><a href="/products/" data-action="tab" data-value="Products" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h14l2 14H3zm4 0V5a3 3 0 0 1 6 0v2"/></svg><span>Products</span></a><a href="/orders/" data-action="tab" data-value="Orders" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 9 5v9l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v9M7.5 5.5l9 5"/></svg><span>Orders</span></a><a href="/account/" data-action="tab" data-value="Account" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/></svg><span>Account</span></a></nav>
+    <nav class="nav" aria-label="Main navigation"><span class="dock-indicator" style="--dock-index:0" aria-hidden="true"></span><button type="button" data-action="tab" data-value="Home" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button><a href="/categories/" data-action="tab" data-value="Categories" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a><a href="/products/" data-action="tab" data-value="Products" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h14l2 14H3zm4 0V5a3 3 0 0 1 6 0v2"/></svg><span>Products</span></a><a href="/orders/" data-action="tab" data-value="Orders" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 9 5v9l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v9M7.5 5.5l9 5"/></svg><span>Orders</span></a><button type="button" data-action="tab" data-value="Account" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/></svg><span>Account</span></button></nav>
   </main></div>
 <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
-<script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=1a966155b5c9"></script>
+<script type="module" src="./src/intro.js?v=opening-227"></script>
+<script type="module" src="./src/app.js?v=98cb888f2e98"></script>
 </body>
 </html>

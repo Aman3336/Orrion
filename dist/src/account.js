@@ -1,9 +1,9 @@
-import { revealRoute, stopRouteMotion } from './craft.js?v=motion-230';
+import { revealRoute, stopRouteMotion } from './craft.js?v=parallax-229';
 import { watchAuthViewport } from './auth-viewport.js?v=1';
 import { revealPageContent } from './page-motion.js';
 import { applySiteContent, loadSiteContent } from './site-content.js';
 import { beginWelcome } from './account-welcome.js?v=session-223';
-import { orderListMarkup, profileIcon, profileMarkup, profileMenu, readProfileStore } from './account-dashboard.js?v=magpie';
+import { orderListMarkup, profileIcon, profileMarkup, profileMenu, readProfileStore } from './account-dashboard.js?v=profile-229';
 import { listCustomerOrders } from './shop-data.js';
 import { avatarStyles, removeProfilePhoto, saveAvatarStyle, savedAvatarStyle, savedProfilePhoto, saveProfilePhoto, useAccountAvatar } from './account-photo.js?v=gallery';
 
@@ -249,17 +249,18 @@ function revealAccessPage(previousMode, previousGeometry) {
     if (!node || !target) continue;
     const old = previousGeometry?.[key];
     const fresh = !old;
-    const x = old ? old.x-target.x : (switching ? 12*direction : 0);
+    const depth = key === 'bird' || key === 'title' ? .42 : key === 'actions' ? 1 : .78;
+    const x = (old ? old.x-target.x : 0) + (switching ? Math.min(innerWidth*.12,52)*direction*depth : 14*depth);
     const y = old ? old.y-target.y : (switching ? 0 : 10);
     const scale = key === 'bird' && old && target.width ? old.width/target.width : key === 'bird' ? .93 : 1;
-    const opacity = fresh ? .08 : key === 'title' ? .4 : .94;
-    const delay = switching ? (key==='name' ? 100 : key==='title' ? 18 : 0) : Math.min(index,4)*25;
+    const opacity = fresh ? .12 : key === 'title' ? .6 : .76;
+    const delay = switching ? (key==='name' ? 55 : Math.min(index,4)*8) : Math.min(index,4)*18;
     accessEntrance.push(node.animate([
       {translate:`${x}px ${y}px`,scale:String(scale),opacity},
       {translate:'0px 0px',scale:'1',opacity:1}
-    ],{delay,duration:switching ? 270 : 280,easing,fill:'backwards'}));
+    ],{delay,duration:switching ? 330 : 310,easing,fill:'backwards'}));
   }
-  accessEntranceTimer = setTimeout(stopAccessEntrance,395);
+  accessEntranceTimer = setTimeout(stopAccessEntrance,410);
 }
 // A tap or keyboard focus settles the reveal immediately so input hit targets
 // and the fixed artwork are stable before the mobile keyboard opens.
@@ -289,14 +290,14 @@ function render() {
   document.title = `${title} | ORRION`;
   if (dashboard) {
     page.querySelector('.profile-gear').innerHTML = profileIcon('gear');
-    const signOut = form('signout','<button class="account-signout" type="submit">Sign out</button>');
-    root.innerHTML = `<h1 class="profile-page-title orrion-title">${title}</h1>${profileMarkup(user,signOut)}
+    const signOut = form('signout','<button class="account-signout" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H5v16h6m3-12 4 4-4 4m-5-4h11"/></svg>Sign out</button>');
+    root.innerHTML = `<h1 class="profile-page-title">${title}</h1>${profileMarkup(user,signOut)}
       <dialog class="profile-dialog" aria-labelledby="profile-dialog-title"></dialog>
       <p class="account-feedback${feedbackIsError ? ' is-error' : ''}" role="status">${profilePanel ? '' : escape(feedback)}</p>`;
     root.querySelector('.profile-avatar img')?.addEventListener('error', event => event.currentTarget.remove(), {once:true});
     if (profilePanel) openProfilePanel(profilePanel);
     applySiteContent('profile',page);
-    if (modeChanged) revealRoute(root.querySelectorAll('h1,.profile-identity,.profile-option'),{vertical:true});
+    if (modeChanged) revealRoute(root.querySelectorAll('h1,.profile-identity,.profile-option,.profile-address,.account-signout'),{direction:1});
     return;
   }
   if (pageMode === 'signin' || pageMode === 'signup') {
@@ -664,9 +665,9 @@ function parkAccount() {
   setFeedback('');
   accountPage.inert = false;
   document.querySelector('.account-welcome')?.remove();
-  accountPage.dataset.accountMode = window.orrionPendingMode();
-  accountPage.classList.remove('account-access','account-dashboard');
-  accountPage.classList.add('account-pending');
+  accountPage.dataset.accountMode = 'pending';
+  accountPage.classList.remove('account-access');
+  accountPage.classList.add('account-dashboard','account-pending');
   root.innerHTML = initialAccountShell;
 }
 window.addEventListener('pagehide',event=>{

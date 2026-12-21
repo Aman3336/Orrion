@@ -10,8 +10,8 @@ const usable = r => r.width > 2 && r.height > 2;
 const ready = img => img?.complete && img.naturalWidth > 0;
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = 'cubic-bezier(.25,.22,.25,1)';
-const duration = 345;
-const revealDuration = 110;
+const duration = 440;
+const revealDuration = 140;
 
 function photoFor(control) {
   const card = control?.closest('.showcase-card, .basket-item');

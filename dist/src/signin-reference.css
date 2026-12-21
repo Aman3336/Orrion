@@ -55,7 +55,7 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   --auth-cream: #fff8ed;
   --auth-paper: #cdb8a2;
   --auth-scene-percent: max(calc(var(--auth-viewport-height,100svh) / 100),1.778cqw);
-  --auth-field-height: max(44px,12.4cqw,calc(5.4 * var(--auth-scene-percent)));
+  --auth-field-height: max(44px,calc(5.4 * var(--auth-scene-percent)));
   display: block;
   isolation: isolate;
   container-type: inline-size;
@@ -70,7 +70,7 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
 }
 #app .account-page[data-account-mode="signup"] {
   --auth-paper: #c3b2a0;
-  --auth-field-height: max(44px,12cqw,calc(5.1 * var(--auth-scene-percent)));
+  --auth-field-height: max(44px,calc(5.1 * var(--auth-scene-percent)));
   background-image: url('/assets/auth-signup-autumn.webp');
 }
 #app .account-page:is([data-account-mode="signin"],[data-account-mode="signup"]) {
@@ -95,12 +95,10 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   width: max(44px,6.5%);
   height: max(44px,3.9%);
   color: var(--auth-cream);
-  background: linear-gradient(145deg,#59362361,#321e1638);
+  background: transparent;
   pointer-events: auto;
-  border: 1px solid #ffecd75c;
-  border-radius: 50%;
-  box-shadow: inset 0 1px #ffffff26, 0 3px 10px #351a1114;
-  backdrop-filter: blur(10px);
+  border: 0;
+  border-radius: 12px;
 }
 #app :is([data-account-mode="signin"],[data-account-mode="signup"]) .account-header .icon-button svg {
   width: clamp(19px,4.5cqw,28px);
@@ -136,22 +134,16 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   inset: 0;
   pointer-events: none;
 }
-/* A neutral surface while restoring an existing session or a recovery link. */
-#app .account-pending[data-account-mode="pending"] {
-  background: #30251f;
-}
-.account-pending[data-account-mode="pending"] :is(.account-header,.account-panel) {
-  visibility: hidden;
-}
 .signin-bird {
   position: absolute;
   left: 50%;
-  top: 12.9%;
-  width: 10.6cqw;
+  top: 13.35%;
+  width: 8.65cqw;
   aspect-ratio: 283/252;
   transform: translateX(-50%);
-  background: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
-  filter: drop-shadow(0 1px 1px #66380660);
+  background: linear-gradient(145deg,#f6daa1,#e5bc75 48%,#f7dea6);
+  mask: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
 }
 [data-account-mode="signup"] .signin-bird { top: 15.9%; width: 10.6cqw; }
 #app :is([data-account-mode="signin"],[data-account-mode="signup"]) .signin-semantic-title {
@@ -162,12 +154,11 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   margin: 0;
   padding: 0;
   font-family: Manrope,Arial,sans-serif;
-  font-size: clamp(15px,4.25cqw,24px);
-  font-weight: 700;
-  text-shadow: 0 1px 1px #fff3df90;
+  font-size: clamp(13px,3.25cqw,21px);
+  font-weight: 550;
   line-height: 1.3;
-  letter-spacing: .21em;
-  text-indent: .21em;
+  letter-spacing: .28em;
+  text-indent: .28em;
   color: var(--auth-ink);
   text-align: center;
   text-transform: uppercase;
@@ -175,14 +166,8 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
 }
 #app [data-account-mode="signup"] .signin-semantic-title {
   top: 22.55%;
-}
-.signin-semantic-title::after {
-  content: "";
-  display: block;
-  width: 21cqw;
-  height: 1px;
-  margin: 1.9cqw auto 0;
-  background: linear-gradient(90deg,transparent,#955c2e,#fff2c7,#955c2e,transparent);
+  font-size: clamp(14px,3.55cqw,22px);
+  font-weight: 700;
 }
 #app :is([data-account-mode="signin"],[data-account-mode="signup"]) .signin-reference-form {
   position: absolute;
@@ -219,18 +204,15 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   z-index: -1;
   transform: skewX(-27deg);
   border-radius: 18px 7px 24px 8px;
-  border: 1px solid #ffefd7c9;
-  background: linear-gradient(115deg,#fff5e7b8,#fff5e666);
-  box-shadow: inset 0 1px 2px #fff9ed80, 0 1px 2px #48271326, 0 6px 16px #542f1b12;
+  border: 1px solid #423127;
+  background: transparent;
   transition: box-shadow .18s, border-color .18s;
 }
 .signin-reference-field:focus-within::before {
-  background: linear-gradient(115deg,#fffbf3e6,#fff4e5ae);
   border-color: #633c39;
   box-shadow: 0 0 0 1px #633c3970;
 }
 .signin-field-icon {
-  color: #ffe1ad;
   align-self: stretch;
   flex: 0 0 16%;
   display: grid;
@@ -245,11 +227,7 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   z-index: -1;
   transform: skewX(-27deg);
   border-radius: 18px 5px 19px 8px;
-  background: linear-gradient(145deg,#674934,var(--auth-espresso) 75%);
-  box-shadow: inset -1px 0 #f6d493, inset 0 1px #fff4dc47, 2px 1px 5px #4020101a;
-}
-.signin-reference-field:focus-within .signin-field-icon::before {
-  background: linear-gradient(145deg,#834c46,#48252b);
+  background: #463126;
 }
 .signin-field-icon svg {
   width: clamp(20px,5.15cqw,28px);
@@ -317,7 +295,7 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
   height: 100%;
   display: grid;
   place-items: center;
-  color: var(--auth-espresso);
+  color: var(--auth-cream);
   border-radius: 12px;
 }
 .signin-reference-eye svg { width: clamp(22px,5.5cqw,29px); height: auto; }
@@ -331,34 +309,25 @@ body:has(#app .account-page[data-account-mode="signup"])::after { opacity: 1; }
 }
 [data-account-mode="signup"] .signin-reference-actions {
   gap: 1.85cqw;
-  margin: calc(2.6 * var(--auth-scene-percent)) 3% 0;
+  margin: calc(4.5 * var(--auth-scene-percent)) 3% 0;
 }
 .signin-reference-signup, .signin-reference-submit {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2.2cqw;
-  min-height: max(44px,12cqw,calc(4.95 * var(--auth-scene-percent)));
+  min-height: max(44px,calc(4.95 * var(--auth-scene-percent)));
   padding-inline: 7px;
   border-radius: 999px;
   border: 0;
   white-space: nowrap;
   color: var(--auth-cream);
-  font: 650 max(16px,3.65cqw)/1.1 Manrope,Arial,sans-serif;
+  font: 450 max(16px,3.65cqw)/1.1 Manrope,Arial,sans-serif;
   text-decoration: none;
   transition: transform .16s,box-shadow .16s;
 }
-.signin-reference-signup {
-  color: var(--auth-espresso);
-  background: linear-gradient(#fff6e7b3,#ffecd47a);
-  border: 1px solid #ffefda;
-  box-shadow: 0 3px 9px #49231817;
-}
-.signin-reference-submit {
-  background: linear-gradient(155deg,#794449,var(--auth-plum) 58%,#412328);
-  box-shadow: inset 0 1px 1px #ffe0b478, 0 2px 4px #3b181829, 0 8px 16px #51282426;
-}
-.signin-reference-submit svg { color: #ffdfa5; }
+.signin-reference-signup { background: var(--auth-espresso); }
+.signin-reference-submit { background: var(--auth-plum); }
 .signin-reference-signup svg, .signin-reference-submit svg {
   width: clamp(21px,5.1cqw,28px);
   height: clamp(21px,5.1cqw,28px);
@@ -438,8 +407,8 @@ body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="
   body:has(#app .account-page[data-auth-previous])::after {
     display:block;
     opacity:0;
-    animation:auth-photo-dissolve 245ms cubic-bezier(.22,.72,.25,1) both;
-    will-change:opacity;
+    animation:auth-photo-parallax 330ms cubic-bezier(.22,.76,.22,1) both;
+    will-change:transform,opacity;
   }
   body:has(#app .account-page[data-auth-previous="signin"])::after {
     background-image:url('/assets/auth-signin-autumn.webp');
@@ -447,5 +416,10 @@ body:has(#app .account-page:is([data-account-mode="signin"],[data-account-mode="
   body:has(#app .account-page[data-auth-previous="signup"])::after {
     background-image:url('/assets/auth-signup-autumn.webp');
   }
-  @keyframes auth-photo-dissolve {from {opacity:1} to {opacity:0}}
+  body:has(#app .account-page[data-auth-previous="signin"]) {--auth-slide-direction:1}
+  body:has(#app .account-page[data-auth-previous="signup"]) {--auth-slide-direction:-1}
+  @keyframes auth-photo-parallax {
+    from {opacity:1;transform:translateX(-50%) scale(1)}
+    to {opacity:0;transform:translateX(calc(-50% - 5% * var(--auth-slide-direction,1))) scale(1.025)}
+  }
 }

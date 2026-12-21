@@ -231,8 +231,8 @@ function makeController(element) {
     // Start every reveal motion on the same clock. Browser-scheduled
     // delays ensure the bird appears alone, slides, then title/frame
     // unfold, even if the shop has work to do on the main thread.
-    const hold=100, slide=270, titleStart=hold+slide;
-    const revealTime=410, extendTime=170, closeTime=160, closedHold=60;
+    const hold=300, slide=680, titleStart=hold+slide;
+    const revealTime=1050, extendTime=480, closeTime=420, closedHold=150;
     const extendAt=revealTime+extendTime;
     const closeAt=extendAt+closeTime, revealEnd=closeAt+closedHold;
     await Promise.all([
@@ -261,7 +261,7 @@ function makeController(element) {
     // One continuous, constant-weight stroke first reshapes fluidly
     // into the screen ratio, then crosses all four viewport edges
     // together. Keep the faster expansion and header glide synchronized.
-    const duration=390;
+    const duration=560;
     const revealAt=Math.round(duration*.85);
     const expansion=expansionStops(closed,width,height,duration);
     const handoff = [
