@@ -4,6 +4,7 @@ import { button, money } from './views.js';
 export const orderDisplayId = number => '#ORR' + number;
 
 export function orderSuccessPage(order) {
+  const test = order.sandbox === true;
   const cod = order.payment === 'cod';
   const itemCount = order.items.reduce((total, item) => total + item.quantity, 0);
   return `<main class="order-success">
@@ -21,15 +22,15 @@ export function orderSuccessPage(order) {
       </span>
     </div>
     <section class="success-content">
-      <span class="success-mark">${icon('check')} Order confirmed</span>
+      <span class="success-mark">${icon('check')} ${test ? (cod ? 'Test checkout' : 'Cashfree sandbox') : 'Order confirmed'}</span>
       <div class="success-heading">
-        <h1 class="orrion-title" tabindex="-1">Order placed</h1>
-        <p>${cod ? 'Payment is due on delivery.' : 'Your demo payment has been confirmed.'}</p>
+        <h1 class="orrion-title" tabindex="-1">${test ? (cod ? 'Test order placed' : 'Test payment verified') : 'Order placed'}</h1>
+        <p>${test ? 'No money was charged. This test order will not ship.' : cod ? 'Payment is due on delivery.' : 'Your demo payment has been confirmed.'}</p>
       </div>
       <dl class="success-details">
         <div>${icon('bag')}<dt>Order ID</dt><dd>${orderDisplayId(order.number)}</dd>${button('copy','Copy order ID','copy-order',order.number)}</div>
-        <div>${icon('truck')}<dt>Estimated delivery</dt><dd>4–5 days</dd></div>
-        <div>${icon('card')}<dt>Payment status</dt><dd>${cod ? 'Pay on delivery' : 'Demo payment confirmed'}</dd></div>
+        ${test ? '' : `<div>${icon('truck')}<dt>Estimated delivery</dt><dd>4–5 days</dd></div>`}
+        <div>${icon('card')}<dt>Payment status</dt><dd>${test ? (cod ? 'Test COD · No payment due' : 'Test payment confirmed') : cod ? 'Pay on delivery' : 'Demo payment confirmed'}</dd></div>
       </dl>
     </section>
     <footer class="success-footer">
@@ -38,7 +39,7 @@ export function orderSuccessPage(order) {
           <span>${itemCount} ${itemCount === 1 ? 'item' : 'items'}</span>
           <div><small>Order total</small><strong>${money(order.total)}</strong></div>
         </div>
-        <button type="button" class="success-track" data-action="track-order" data-value="${order.number}">Track order ${icon('arrow')}</button>
+        <button type="button" class="success-track" data-action="track-order" data-value="${order.number}">${test ? 'View test order' : 'Track order'} ${icon('arrow')}</button>
         <button type="button" class="success-shop" data-action="tab" data-value="Home">Continue shopping</button>
       </div>
     </footer>

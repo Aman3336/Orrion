@@ -374,6 +374,7 @@ function firstOrderPhoto(order, catalogue) {
 }
 
 function orderPaymentLabel(order, group) {
+  if (order.sandbox) return order.payment === 'cod' ? 'Test COD · No payment due' : 'Cashfree · Test payment verified';
   if (!order.payment) return 'Not recorded';
   if (order.payment === 'cod') {
     if (group === 'delivered') return 'Cash on delivery · Payment unverified';

@@ -2,7 +2,9 @@ import { cartArtwork, cartArtworkFallback } from './catalogue.js';
 import { promoBird, promoPerch, terminalMotion } from './motion.js';
 import { icon } from './icons.js';
 import { siteHeader, button, image, money, checkoutProgress } from './views.js';
-import { cartTotals } from './cart.js';
+import { checkoutPricing } from './pricing.js';
+export { checkoutPricing };
+import { sandbox } from './payment-mode.js';
 
 const paymentMethods = [
   ['card','card','Credit / Debit Card'],
@@ -16,12 +18,6 @@ export const paymentLabel = id => paymentMethods.find(([value]) => value === id)
 const escape = text => String(text ?? '').replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 }[char]));
-
-export function checkoutPricing(items, find, promo, delivery) {
-  const base = cartTotals(items,find,promo);
-  const shipping = delivery === 'express' && items.length ? 99 : base.shipping;
-  return {...base,shipping,total:base.subtotal - base.savings + shipping};
-}
 
 export function promoSummary(promo, savings) {
   const copy = promo
@@ -130,6 +126,7 @@ export function checkoutPage(draft, items, find, promo) {
         <div class="checkout-payment-heading">
           <h2 class="orrion-title" id="checkout-payment-title">${icon('card')} Payment Method</h2>
         </div>
+        ${sandbox ? '<p class="payment-demo">Test checkout only. No charges or deliveries.</p>' : ''}
         <div class="checkout-payments" role="group" aria-labelledby="checkout-payment-title">
           ${paymentMethods.map(([id,glyph,label]) =>
             `<button type="button" data-action="checkout-payment" data-value="${id}" aria-pressed="${draft.payment === id}">${id === 'upi' ? '<i class="checkout-upi" aria-hidden="true"></i>' : icon(glyph)}<span>${id === 'cod' ? 'COD' : label}</span></button>`).join('')}
@@ -166,8 +163,11 @@ export function paymentPage(method, total) {
         <span class="payment-glyph">${icon(glyph)}</span>
         <h1 class="orrion-title" tabindex="-1">Pay with ${label}</h1>
         <p class="payment-amount"><span>Order total</span><strong>${money(total)}</strong></p>
+        ${sandbox ? `<p class="payment-demo" role="status">Cashfree sandbox · Use test payment details only. No money will be charged.</p>
+        <a class="success-track cashfree-link" target="_blank" rel="noopener noreferrer" hidden>Open Cashfree ${icon('arrow')}</a>
+        <button type="button" class="success-track">Create test link ${icon('arrow')}</button>` : `
         <p class="payment-demo">Demo payment. No money will be charged and no payment details are needed.</p>
-        <button type="button" class="success-track" data-action="confirm-payment">Confirm demo payment ${icon('arrow')}</button>
+        <button type="button" class="success-track" data-action="confirm-payment">Confirm demo payment ${icon('arrow')}</button>`}
       </section>
       <button type="button" class="payment-change" data-action="payment-back">Change payment method</button>
     </div>

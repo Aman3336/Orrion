@@ -17,6 +17,9 @@ import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoS
 import { cartPage, promoCode, isPromoCode } from './cart.js';
 import { button, detail, hub, image, money, results } from './views.js?v=230';
 
+import { sandbox } from './payment-mode.js';
+import { mountPayment, pendingAttempt } from './cashfree.js';
+
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#overlay');
 const toast = document.querySelector('#toast');
@@ -108,6 +111,20 @@ const checkoutDraft = {address:state.deliveryAddress,delivery:'standard',payment
 const orderItems = () => checkoutDraft.items ?? visibleCart();
 const checkoutPromo = () => checkoutDraft.items === null ? activePromo : checkoutDraft.promo;
 let activePromo = '';
+let unmountPayment;
+if (sandbox && inPayment()) {
+  const saved = pendingAttempt()?.details;
+  if (saved && Array.isArray(saved.items) && saved.items.every(item=>find(item?.id)) &&
+      ['card','upi','wallet'].includes(saved.method)) {
+    checkoutDraft.payment = saved.method;
+    checkoutDraft.delivery = saved.delivery;
+    if (saved.fromCart) activePromo = saved.promo;
+    else {
+      checkoutDraft.items = saved.items;
+      checkoutDraft.promo = saved.promo;
+    }
+  }
+}
 const productFromRoute = () => {
   const match = location.hash.match(/^#product\/([a-z0-9-]+)$/i)
     ?? location.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/i);
@@ -335,6 +352,8 @@ function animateDock(previousIndicator) {
 
 function render({restore = false, preservePromo = false, reuseInitialMarkup = false, sharedProduct = false, retainedPage = null} = {}) {
   stopRouteMotion();
+  unmountPayment?.();
+  unmountPayment = undefined;
   if (!sharedProduct) cancelProductTransition();
   const previousTotal = app.querySelector('.basket-total dd, .checkout-submit strong')?.textContent;
   const indicator = app.querySelector('.dock-indicator');
@@ -356,6 +375,23 @@ function render({restore = false, preservePromo = false, reuseInitialMarkup = fa
   } else if (inPayment()) {
     const {total} = checkoutPricing(orderItems(),find,checkoutPromo(),checkoutDraft.delivery);
     app.innerHTML = paymentPage(checkoutDraft.payment,total);
+    if (sandbox) {
+      const details = {
+        items:orderItems().map(({id,quantity,color})=>({id,quantity,color:color ?? null})),
+        method:checkoutDraft.payment, delivery:checkoutDraft.delivery, promo:checkoutPromo(),
+        total, fromCart:checkoutDraft.items === null
+      };
+      unmountPayment = mountPayment(app.querySelector('.payment-card'), details, order => {
+        if (!inPayment()) return;
+        if (!state.orders.some(row => row.number === order.number)) state.orders.unshift(order);
+        if (details.fromCart && !refreshCart()) {
+          state.cart = state.cart.filter(item => !find(item.id));
+          activePromo = '';
+          persistCart();
+        }
+        showConfirmation(order.number);
+      });
+    }
   } else if (inCheckout()) {
     const ticket = preservePromo && app.querySelector('.checkout-ticket');
     app.innerHTML = checkoutPage(checkoutDraft,orderItems(),find,checkoutPromo());
@@ -837,7 +873,7 @@ const actions = {
       render();
     }
   },
-  'confirm-payment': () => { if (inPayment()) completeOrder(); },
+  'confirm-payment': () => { if (!sandbox && inPayment()) completeOrder(); },
   'checkout-promo': (_value, control) => openPromoEditor(control.form),
   'copy-order': async value => {
     const id = orderDisplayId(value);
@@ -943,17 +979,20 @@ async function completeOrder() {
   const signature=JSON.stringify(payload);
   if(checkoutRequest?.signature!==signature) checkoutRequest={signature,id:crypto.randomUUID()};
   let remote;
-  try { remote=await submitCustomerOrder({...payload,request_key:checkoutRequest.id}); }
+  try { if (!sandbox) remote=await submitCustomerOrder({...payload,request_key:checkoutRequest.id}); }
   catch(error) { announce(error.message); render(); return; }
   finally { submittingOrder=false; }
   checkoutRequest=undefined;
   const number=remote?.number ?? String(1001 + state.orders.filter(order=>!order.status).length);
   state.orders.unshift(remote ?? {
-    number, payment: checkoutDraft.payment,
+    number, payment: checkoutDraft.payment, sandbox,
     total: checkoutPricing(items,find,checkoutPromo(),checkoutDraft.delivery).total,
     createdAt: new Date().toISOString(),
     items: items.map(item => ({id:item.id,name:find(item.id).name,quantity:item.quantity})),
   });
+  showConfirmation(number);
+}
+function showConfirmation(number) {
   checkoutDraft.items = null;
   dialog.close();
   persist();

@@ -638,3 +638,8 @@ body:has(.checkout-page) { background: #fff; }
 .checkout-footer {background:url('../assets/maple-watermark.svg') right top / 50% auto no-repeat,var(--spring-maple);}
 .checkout-submit .checkout-place,.checkout-place {background:var(--spring-maple);color:#ffffff;}
 .checkout-delivery button[aria-pressed=true] {border-color:#a55c58;}
+
+.payment-card .cashfree-link { text-decoration: none; margin-bottom: 8px; }
+.payment-card .cashfree-link[hidden] { display: none; }
+.payment-card .cashfree-link:not([hidden]) + button { background: transparent; color: var(--spring-maple); }
+.payment-card button:disabled { opacity: .65; }
