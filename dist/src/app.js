@@ -1352,7 +1352,7 @@ if (!navigator.connection?.saveData && !readStorage('orrion-auth')) {
   const warmAccount = () => {
     const photo = new Image();
     photo.fetchPriority = 'low';
-    photo.src = '/assets/auth-signin-autumn.webp';
+    photo.src = '/assets/maple-access.webp';
   };
   if (document.readyState === 'complete') warmAccount();
   else window.addEventListener('load',warmAccount,{once:true});

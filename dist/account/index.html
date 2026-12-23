@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<meta name="theme-color" content="#682a25">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, follow">
 <title>Account | ORRION</title>
 <link rel="icon" href="/assets/orrion-icon.svg">
@@ -24,17 +24,17 @@ if (initialMode !== 'pending') {
   preload.rel = 'preload';
   preload.as = 'image';
   preload.fetchPriority = 'high';
-  preload.href = '/assets/auth-' + initialMode + '-autumn.webp';
+  preload.href = '/assets/maple-access.webp';
   document.head.append(preload);
 }
 </script>
 <link rel="modulepreload" href="/vendor/supabase-auth.js">
-<link rel="modulepreload" href="/src/account.js?v=motion-231">
+<link rel="modulepreload" href="/src/account.js?v=maple-1">
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="stylesheet" href="/src/styles.css?v=motion-231">
 <link rel="stylesheet" href="/src/account.css?v=account">
 <link rel="stylesheet" href="/src/account-dashboard.css?v=profile-230">
-<link rel="stylesheet" href="/src/signin-reference.css?v=auth-231">
+<link rel="stylesheet" href="/src/signin-reference.css?v=maple-1">
 </head>
 <body>
 <div id="app">
@@ -55,6 +55,6 @@ if (initialMode !== 'pending') {
 </div>
 
 <script defer src="/vendor/gsap.min.js"></script>
-<script type="module" src="/src/account.js?v=motion-231"></script>
+<script type="module" src="/src/account.js?v=maple-1"></script>
 </body>
 </html>

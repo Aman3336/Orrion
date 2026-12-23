@@ -18,7 +18,6 @@ const accountMode = url => {
   return allowedModes.includes(requested) ? requested : 'signin';
 };
 let mode = accountMode(route);
-let recoveryTimer;
 let client, user, phoneToVerify;
 let config = {};
 let ready = false;
@@ -29,7 +28,6 @@ let nonceRequired = false;
 let feedback = '';
 let feedbackIsError = false;
 let identifier = '';
-let recoverAfterCredentialError = false;
 let profilePanel = '';
 const addressFields = ['name','street','city','pin'];
 const signupIntent = 'orrion-signup-pending';
@@ -66,21 +64,30 @@ const form = (name, controls) => `<form method="post" data-account-form="${name}
 
 // Sign-in keeps the reference's composition while native controls, icons and
 // typography remain independent of the photorealistic artwork.
-const signinBrand = (joining = false) => `<div class="signin-reference-brand">
-  <span class="signin-bird" role="img" aria-label="ORRION"></span>
-  <h1 class="signin-semantic-title">${joining ? 'Create account' : 'Welcome back'}</h1>
+const signinBrand = joining => `<div class="signin-reference-brand">
+  <a class="signin-bird" href="/?shop=1" aria-label="ORRION — Back to shop"><img src="/assets/orrion-header-bird.svg" alt="">ORRION</a>
+  <p class="maple-tagline">Viral finds • Trending gadgets &amp; gifts</p>
+  <div class="maple-heading">
+    <svg class="maple-arch" viewBox="0 0 92 178" fill="none" stroke-width="1.6" aria-hidden="true">
+      <defs><linearGradient id="maple-gold" x2="0" y2="1"><stop stop-color="#ef3611"/><stop offset=".58" stop-color="#f2a938"/><stop offset="1" stop-color="#f2a938" stop-opacity="0"/></linearGradient></defs>
+      <path stroke="url(#maple-gold)" d="M2 177V81Q3 16 74 3V65M10 177V96Q10 26 88 24V65"/>
+    </svg>
+    <h1 class="signin-semantic-title">Sign <em>${joining ? 'Up' : 'In'}</em></h1>
+    <p>${joining ? 'Create your account' : 'Access your account'}</p>
+  </div>
 </div>`;
 const signinIcons = {
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 7.5a5.5 5.5 0 0 1-7.3 5.2l-2.3 2.4H9.5v2.6H7v2.5L5 22H2v-4l9-9a5.5 5.5 0 1 1 10.5-1.5Z"/><circle cx="17" cy="6.7" r=".9"/></svg>',
+  arrow:'<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h23M16 3l9 9-9 9"/></svg>',
   signup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3.1"/><path d="M2 20v-1.2a7 7 0 0 1 14 0V20m4-11v8m-4-4h8"/></svg>',
   enter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h13m-5-5 5 5-5 5"/></svg>',
 };
 function referenceAccess(joining) {
-  const offerRecovery = !joining && recoverAfterCredentialError;
   const kind = joining ? 'signup' : 'signin';
   const nameField = joining ? `<label class="signin-reference-field">
-      <span class="signin-visually-hidden">Name</span>
+      <span class="signin-visually-hidden">Full name</span>
       <span class="signin-field-icon">${fieldIcon('name')}</span>
-      <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Name" value="${escape(registration.name)}" required>
+      <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Full Name" value="${escape(registration.name)}" required>
     </label>` : '';
   return `<form method="post" data-account-form="${kind}" class="account-form signin-reference-form">
     <span class="signin-visually-hidden" data-credential-status role="status" aria-live="polite"></span>
@@ -102,12 +109,17 @@ function referenceAccess(joining) {
       </button>
     </div>
     <div class="signin-reference-actions">
-      <a class="signin-reference-signup${offerRecovery ? ' is-recovery' : ''}" data-account-switch href="${joining ? '/account/' : offerRecovery ? '/account/?mode=recovery' : '/account/?mode=signup'}">${offerRecovery ? '' : joining ? signinIcons.enter : signinIcons.signup}<span>${joining ? 'Sign in' : offerRecovery ? 'Forgot Password' : 'Sign up'}</span></a>
       <button type="submit" class="signin-reference-submit" aria-label="${joining ? 'Sign up' : 'Sign in'}" ${client && ready ? '' : 'disabled'}>
-        <span class="signin-reference-submit-label">${joining ? 'Sign up' : 'Sign in'}</span>${joining ? signinIcons.signup : signinIcons.enter}<span class="signin-reference-working" aria-hidden="true">${joining ? 'Signing up…' : 'Signing in…'}</span>
+        <span class="signin-reference-submit-label">${joining ? 'Sign Up' : 'Sign In'}</span>${signinIcons.arrow}<span class="signin-reference-working" aria-hidden="true">${joining ? 'Signing up…' : 'Signing in…'}</span>
       </button>
     </div>
   </form>
+  <nav class="maple-links" aria-label="Account options">
+    ${joining ? `<span>Already have an account?</span>
+      <a data-account-switch href="/account/">${signinIcons.enter}Sign in</a>` :
+      `<a data-account-switch href="/account/?mode=recovery">${signinIcons.key}Forgot password</a>
+      <a data-account-switch href="/account/?mode=signup">${signinIcons.signup}Sign up</a>`}
+  </nav>
   ${client && config.google ? `<div class="signin-reference-provider">${form('google','<button class="account-google" type="submit">Continue with Google</button>')}</div>` : ''}`;
 }
 
@@ -205,8 +217,8 @@ let previousAccountMode;
 let accessEntrance = [];
 let accessEntranceTimer;
 const accessSelectors = {
-  bird:'.signin-bird',
-  title:'.signin-semantic-title',
+  links:'.maple-links',
+  title:'.maple-heading',
   name:'.signin-reference-form > .signin-reference-field:not(.signin-reference-email)',
   email:'.signin-reference-email',
   password:'.signin-reference-password',
@@ -240,7 +252,7 @@ function revealAccessPage(previousMode, previousGeometry) {
   const targetGeometry = accessGeometry();
   if (switching) accountPage.dataset.authPrevious = previousMode;
 
-  // Match the bird, email, password and actions across both designs.
+  // Keep the account fields aligned while switching sides.
   // Newly inserted controls emerge as the existing elements glide to
   // their actual final coordinates. No screen-sized shutters or scaling.
   for (const [index,[key,selector]] of Object.entries(accessSelectors).entries()) {
@@ -249,15 +261,14 @@ function revealAccessPage(previousMode, previousGeometry) {
     if (!node || !target) continue;
     const old = previousGeometry?.[key];
     const fresh = !old;
-    const depth = key === 'bird' || key === 'title' ? .42 : key === 'actions' ? 1 : .78;
-    const x = (old ? old.x-target.x : 0) + (switching ? Math.min(innerWidth*.12,52)*direction*depth : 14*depth);
+    const depth = key === 'title' ? .42 : key === 'actions' ? 1 : .78;
+    const x = key === 'title' ? direction * 12 : (old ? old.x-target.x : 0) + (switching ? Math.min(innerWidth*.12,52)*direction*depth : 14*depth);
     const y = old ? old.y-target.y : (switching ? 0 : 10);
-    const scale = key === 'bird' && old && target.width ? old.width/target.width : key === 'bird' ? .93 : 1;
     const opacity = fresh ? .12 : key === 'title' ? .6 : .76;
     const delay = switching ? (key==='name' ? 55 : Math.min(index,4)*8) : Math.min(index,4)*18;
     accessEntrance.push(node.animate([
-      {translate:`${x}px ${y}px`,scale:String(scale),opacity},
-      {translate:'0px 0px',scale:'1',opacity:1}
+      {translate:`${x}px ${y}px`,opacity},
+      {translate:'0px 0px',opacity:1}
     ],{delay,duration:switching ? 330 : 310,easing,fill:'backwards'}));
   }
   accessEntranceTimer = setTimeout(stopAccessEntrance,410);
@@ -324,20 +335,6 @@ function setFeedback(message, error = false) {
   feedbackIsError = error;
 }
 
-function setRecoveryOffer(show) {
-  recoverAfterCredentialError = show;
-  const link = root.querySelector('[data-account-form="signin"] [data-account-switch]');
-  if (!link) return;
-  link.classList.toggle('is-recovery', show);
-  link.href = show ? '/account/?mode=recovery' : '/account/?mode=signup';
-  link.innerHTML = show ? '<span>Forgot Password</span>' : signinIcons.signup + '<span>Sign up</span>';
-}
-
-function clearRecoveryOffer() {
-  clearTimeout(recoveryTimer);
-  setRecoveryOffer(false);
-}
-
 function showCredentialRejection(form) {
   // Keep the live password input, rather than putting credentials into new HTML.
   const password = form.elements.namedItem('password');
@@ -349,9 +346,6 @@ function showCredentialRejection(form) {
   if (notice) { notice.textContent = ''; notice.classList.remove('is-error'); }
   form.classList.remove('is-working');
   root.querySelectorAll('button').forEach(button => { button.disabled = false; });
-  clearTimeout(recoveryTimer);
-  setRecoveryOffer(true);
-  recoveryTimer = setTimeout(() => setRecoveryOffer(false), 3000);
 }
 
 function resetPasswordFeedback(form) {
@@ -365,7 +359,6 @@ function resetPasswordFeedback(form) {
 function switchAccountMode(next, href) {
   if (next === mode || busy) return;
   if (href) history.pushState(null,'',href);
-  clearRecoveryOffer();
   mode = next;
   setFeedback('');
   render();
@@ -489,7 +482,6 @@ async function perform(name, data) {
         profilePanel = '';
         identifier = '';
         mode = 'signin';
-        recoverAfterCredentialError = false;
         history.replaceState(null,'','/account/');
         setFeedback('You’re signed out.');
       }
@@ -575,7 +567,7 @@ root.addEventListener('submit', async event => {
   busy = true;
   let navigating = false;
   let credentialRejected = false;
-  if (name === 'signin') { resetPasswordFeedback(event.target); clearRecoveryOffer(); }
+  if (name === 'signin') resetPasswordFeedback(event.target);
   const welcome = name === 'signin' || name === 'signup';
   if (welcome) event.target.classList.add('is-working');
   root.querySelectorAll('button').forEach(button => { button.disabled = true; });
@@ -626,7 +618,6 @@ async function connect() {
       user = session?.user;
       if (event === 'PASSWORD_RECOVERY') recovery = Boolean(user);
       if (event === 'SIGNED_OUT') recovery = nonceRequired = false;
-      if (user || event === 'SIGNED_OUT') clearRecoveryOffer();
       if (!busy && ready && (priorUser !== user?.id || priorRecovery !== recovery || event === 'USER_UPDATED')) render();
     });
     const {error:initializationError} = await client.auth.initialize();
@@ -661,7 +652,6 @@ function parkAccount() {
   busy = false;
   previousAccountMode = undefined;
   profilePanel = '';
-  clearRecoveryOffer();
   setFeedback('');
   accountPage.inert = false;
   document.querySelector('.account-welcome')?.remove();

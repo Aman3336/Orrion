@@ -1,5 +1,5 @@
 {
-  "dist/index.html": "aed64df30b7266b69c75814a4da3d82c8e607258459e273bc2db305cc12e04cc",
+  "dist/index.html": "9ab73ce02a0f9a06bc6a1e446026226c23c49a271b2f42d31e2772730c39de82",
   "dist/src/styles.css": "586ee49498890334e922331bd5c51fc28438112462e723bb4632c3e2d62f845d",
   "dist/src/views.js": "25bc2c5093181db3160bf7ed42a524a37f0ba3045e425bb0075c0754836c6c2f",
   "dist/src/icons.js": "479d6e36f66328672de2f07a13bcf2052205da7217a157a4beb894f47594ef7c",
@@ -40,7 +40,7 @@
   "dist/assets/magpie-house.webp": "21185f5839390345b0368abe1f8e432ee9d384026bb0a514c390d777b890d4f3",
   "dist/assets/magpie-leaves-bottom.webp": "f1922a1840ca837dee5d45e0abd4a361622d9bde2670a0f4a5bdeb65c8d0c063",
   "dist/assets/magpie-leaves-top.webp": "287106af722d23a2e49c8fbd49f1ab8dc176fdac20af43d04d27575419b161fa",
-  "dist/src/app.js": "7fb7924083ed30fba6593c38272df4ffc8ae6c571362b1f236f71d42a5a4ec3e",
+  "dist/src/app.js": "dc56277b2a2c23a823871e8298e65776e4c3d755d0ddb9c971ceeb999bc9fb5b",
   "dist/assets/checkout-reference-top.png": "ee8af325fa69ce4d27a5d23f67550af6b356e1505254ad08399dd5fcc9886feb",
   "dist/assets/checkout-reference-bottom.png": "123fee272d1312299f26a60bc3934413c7af39a96666df9798eb6cd60a28dfef",
   "dist/assets/checkout-reference-house.png": "f9cb770fdcf5eb1c49c9706b93a3a6faeade0e983d9566fdfc82792187da59b1",
@@ -87,9 +87,9 @@
   "dist/assets/order-confirmation.webp": "7512fd2b2ef26a80d953e0db7f338e87a05700c50169eedc42780e04df8cb82e",
   "dist/assets/order-confirmation-full.webp": "c89441deb1167b2bb46e14c252322e55b4e680bc6af39f7bcc3246225170ab1a",
   "dist/data/products.json": "07a8ffed9afd169c7ad6e3d951affc8b125acd210802a237d31b8a6890e8c3c2",
-  "dist/account/index.html": "31ec4a4f0e49d78461b2e83b515e4b85363548dd8f7d281181aac8c3be5d9d81",
+  "dist/account/index.html": "360baca3cf2499e31e2da9afa88a58e6d5dcade8cc6ade9e7833e95a9f8a1587",
   "dist/src/account.css": "a33696126fc5bc6dac084950106907bf8537b8b32f6d94a83e2144d526000cc3",
-  "dist/src/account.js": "50b31555545c6f4431f58a0f4a8a9e36976a1346da02212b51af9886c32a9280",
+  "dist/src/account.js": "8885a5f826f6cda5ab582818f7da82715a1db7c7dc1a0d5654f614e75fa7aa46",
   "dist/src/account-welcome.js": "2b337b872dcc36038572da1f3f9385456c8a1101d12f0cb8a645a9055a3b02a5",
   "dist/admin/index.html": "791b4e661671195610f33d320fc9045dd6ac50e2a6fce4e7166de05f994b154b",
   "dist/src/admin.js": "3572f423344857ff6fa7a65ad9024a6b1c0bb29458754661b78e93c49753c2e8",
@@ -170,7 +170,7 @@
   "dist/src/page-motion.js": "4b3e658c88d7994c66d866e9242fcd51b5d949e71b2fb500e793e6009e73a8d6",
   "dist/src/order-carousel.js": "f1908bc9d185af65873c721f2139719c09447d793cf7288ab054742299b4f07a",
   "dist/src/intro.js": "cc5979179105ac209314ba0c2655fe712b826ec7d83f3414082e1d8095750e98",
-  "dist/src/signin-reference.css": "a8bf6e43944309db05639abb81dc23f2d9e55b83cd58907e43fc11cc5c64b7a7",
+  "dist/src/signin-reference.css": "46d76e7953978451498e5a4301362fe7e88d193dd5cae89ffc6bd35d300837e0",
   "dist/assets/signin-reference.webp": "688072462c832a810d6095d3a11efd4be9fc48991d22d4244db682fd84a5c588",
   "dist/assets/signin-gold-bird.svg": "c5ee817aec2f1690e73adfc4c76d640bd8b349d2378a57a22e70aa4ad5316f6a",
   "dist/assets/signin-gallery-hd.webp": "ef807e3c12eb90d84aad989436a940f68086f09ce031d7d451550b9855498b01",
@@ -182,6 +182,7 @@
   "dist/assets/auth-signin-autumn.webp": "c7c0d14a283c12d6917ecd9377d9384f50d9443b5c8a7ead3375c821878dba6e",
   "dist/assets/auth-signup-autumn.webp": "e981b826d8eec262b33b4deaedca480d4a16cb337ba4d5aea3dba2f5c0ce8f04",
   "dist/src/auth-viewport.js": "b415333704364203ca3c3c8cb7bc42b67dd98a5d7c6020f937eb6232d1dd6f02",
-  "dist/orders/index.html": "ba6f9f117811fee275514a55a4dece8a405340604e182b41311c6d94660cd0b2",
-  "dist/src/craft.js": "0fa8923254e3e34441854997a3fb16427703d8435777cfd802b3b371a6e9b141"
+  "dist/orders/index.html": "673e09af963731e351d5ee2dc5577cdebe858a968e0e00bedb3034d38f9c6326",
+  "dist/src/craft.js": "0fa8923254e3e34441854997a3fb16427703d8435777cfd802b3b371a6e9b141",
+  "dist/assets/maple-access.webp": "7f6e2f285a8bc62afdb421271553415e02c46b2705b1c5f71abd16ae078ead67"
 }
