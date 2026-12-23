@@ -18,3 +18,4 @@ if (live && (!process.env.CASHFREE_APP_ID || !process.env.CASHFREE_SECRET_KEY ||
 }
 await writeFile(new URL('src/payment-mode.js',target),
   `export const sandbox = ${sandbox};\nexport const live = ${live};\n`);
+if (live) await import('./verify-live-payments.mjs');
