@@ -11,11 +11,12 @@ for (const name of [
 }
 const sandbox = process.env.VERCEL_ENV === 'preview';
 const live = process.env.VERCEL_ENV === 'production' && process.env.CASHFREE_ENV === 'production';
-if (live && (!process.env.CASHFREE_APP_ID || !process.env.CASHFREE_SECRET_KEY ||
+const codOnly=live && process.env.CASHFREE_LINKS_ENABLED !== 'true';
+if (live && !codOnly && (!process.env.CASHFREE_APP_ID || !process.env.CASHFREE_SECRET_KEY ||
     /^(TEST|cfsk_ma_test_)/i.test(process.env.CASHFREE_SECRET_KEY) ||
     !/^[a-f0-9]{64}$/.test(process.env.ORRION_PAYMENT_TOKEN))) {
   throw Error('Live payment configuration is incomplete');
 }
 await writeFile(new URL('src/payment-mode.js',target),
-  `export const sandbox = ${sandbox};\nexport const live = ${live};\n`);
-if (live) await import('./verify-live-payments.mjs');
+  `export const sandbox = ${sandbox};\nexport const live = ${live};\nexport const codOnly = ${codOnly};\n`);
+if (live && !codOnly) await import('./verify-live-payments.mjs');

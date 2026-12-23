@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { siteHeader, button, image, money, checkoutProgress } from './views.js';
 import { checkoutPricing } from './pricing.js';
 export { checkoutPricing };
-import { sandbox, live } from './payment-mode.js';
+import { sandbox, live, codOnly } from './payment-mode.js';
 
 const paymentMethods = [
   ['card','card','Credit / Debit Card'],
@@ -128,9 +128,10 @@ export function checkoutPage(draft, items, find, promo) {
           <h2 class="orrion-title" id="checkout-payment-title">${icon('card')} Payment Method</h2>
         </div>
         ${sandbox ? '<p class="payment-demo">Test checkout only. No charges or deliveries.</p>' : ''}
+        ${codOnly ? '<p class="payment-demo">Online payments are temporarily unavailable. Sign in to order and pay on delivery.</p>' : ''}
         <div class="checkout-payments" role="group" aria-labelledby="checkout-payment-title">
-          ${paymentMethods.map(([id,glyph,label]) =>
-            `<button type="button" data-action="checkout-payment" data-value="${id}" aria-pressed="${draft.payment === id}">${id === 'upi' ? '<i class="checkout-upi" aria-hidden="true"></i>' : icon(glyph)}<span>${id === 'cod' ? 'COD' : label}</span></button>`).join('')}
+          ${paymentMethods.filter(([id])=>!codOnly || id==='cod').map(([id,glyph,label]) =>
+            `<button type="button" data-action="checkout-payment" data-value="${id}" aria-pressed="${codOnly || draft.payment === id}">${id === 'upi' ? '<i class="checkout-upi" aria-hidden="true"></i>' : icon(glyph)}<span>${id === 'cod' && !codOnly ? 'COD' : label}</span></button>`).join('')}
         </div>
       </section>
       <div class="checkout-summary-panel">

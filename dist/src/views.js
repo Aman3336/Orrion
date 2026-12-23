@@ -1,4 +1,4 @@
-import {live} from './payment-mode.js';
+import {live,codOnly} from './payment-mode.js';
 import { assetPath, countRatings, escapeHtml, inventoryMedia, listingPhoto } from './inventory-data.js';
 import { browsePaths, categories, descriptionParagraphs, productPath } from './catalogue.js';
 import { icon } from './icons.js';
@@ -489,7 +489,7 @@ const deliveryNotes = [
   ['box','Dispatch in 24h'], ['back','7-day returns'], ['shield','Secure packaging'],
 ];
 const productQuestions = [
-  ['Is Cash on Delivery available?', live ? 'Choose COD at checkout, or pay online through Cashfree.' : 'Cash on Delivery is shown as a payment option in the demo checkout.'],
+  ['Is Cash on Delivery available?', codOnly ? 'Yes. Sign in to order and pay on delivery.' : live ? 'Choose COD at checkout, or pay online through Cashfree.' : 'Cash on Delivery is shown as a payment option in the demo checkout.'],
   ['How long does delivery take?', 'The estimate is 3–7 business days after dispatch. Actual timings depend on the delivery address.'],
   ['Can I return it?', live ? 'See the return terms for this product before ordering.' : 'The demo store shows a 7-day return window after delivery.'],
   ['Can I cancel my order?', live ? 'Contact support with your order ID to request cancellation before dispatch.' : 'A real order can be cancelled before dispatch if the store supports it. Orders placed here are demos.'],
@@ -532,7 +532,7 @@ function productSections(product,related) {
     ...(product.specifications ?? []),
     ...(product.colors.length ? [['Colours',product.colors.join(', ')]] : []),
     ...(product.image ? [['Availability','In stock']] : []),
-    ['Payment',live ? 'Cashfree or COD' : 'Cash on Delivery'],
+    ['Payment',live && !codOnly ? 'Cashfree or COD' : 'Cash on Delivery'],
   ];
   const description = product.overview ? [product.description] : descriptionParagraphs(product.description);
   const questions = [...(product.questions ?? []), ...productQuestions];
@@ -627,7 +627,7 @@ export function detail(product,state,frames,related = []) {
           ['Rating',`<span class="overview-star">★</span> ${product.rating} · ${product.reviews} ratings`,true],
           ['Status','<span class="stock-label">In stock</span>',true],
         ] : [['Category',product.category]]),
-        ['Shipping','Free on orders over ₹999'], ['Payment',live ? 'Cashfree or COD' : 'Cash on Delivery'], ['Returns','7-day returns']
+        ['Shipping','Free on orders over ₹999'], ['Payment',live && !codOnly ? 'Cashfree or COD' : 'Cash on Delivery'], ['Returns','7-day returns']
       ])}</div>
       <div class="variants">
         ${product.colors.length ? `<div class="finish-control">

@@ -17,7 +17,7 @@ import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoS
 import { cartPage, promoCode, isPromoCode } from './cart.js';
 import { button, detail, hub, image, money, results } from './views.js?v=230';
 
-import { sandbox, live } from './payment-mode.js';
+import { sandbox, live, codOnly } from './payment-mode.js';
 import { mountPayment, pendingAttempt } from './cashfree.js';
 
 const app = document.querySelector('#app');
@@ -107,14 +107,14 @@ const inSaved = () => location.hash === '#saved';
 const inCart = () => location.hash === '#cart';
 const inCheckout = () => location.hash === '#checkout';
 const inPayment = () => location.hash === '#payment';
-const checkoutDraft = {address:state.deliveryAddress,delivery:'standard',payment:'card',paymentSelected:false,items:null,promo:''};
+const checkoutDraft = {address:state.deliveryAddress,delivery:'standard',payment:codOnly?'cod':'card',paymentSelected:false,items:null,promo:''};
 const orderItems = () => checkoutDraft.items ?? visibleCart();
 const checkoutPromo = () => checkoutDraft.items === null ? activePromo : checkoutDraft.promo;
 let activePromo = '';
 let unmountPayment;
 if ((sandbox || live) && inPayment()) {
   const saved = pendingAttempt()?.details;
-  if (saved && Array.isArray(saved.items) && saved.items.every(item=>find(item?.id)) &&
+  if ((!codOnly || pendingAttempt()?.created) && saved && Array.isArray(saved.items) && saved.items.every(item=>find(item?.id)) &&
       ['card','upi','wallet'].includes(saved.method)) {
     checkoutDraft.payment = saved.method;
     checkoutDraft.delivery = saved.delivery;
@@ -516,7 +516,7 @@ async function openCheckout(items = null) {
   checkoutDraft.items = items;
   checkoutDraft.promo = '';
   checkoutDraft.delivery = 'standard';
-  checkoutDraft.payment = 'card';
+  checkoutDraft.payment = codOnly ? 'cod' : 'card';
   checkoutDraft.paymentSelected = false;
   slideRoute(()=>{
     history.pushState({fromHub:true}, '', `/${location.search}#checkout`);
@@ -566,6 +566,7 @@ function continueCheckout(control) {
     return;
   }
   const next = () => {
+    if (codOnly) checkoutDraft.payment='cod';
     if (checkoutDraft.payment === 'cod') {
       completeOrder();
       return;

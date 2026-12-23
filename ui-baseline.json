@@ -1,7 +1,7 @@
 {
-  "dist/index.html": "dada372cafcfd5c5a5a22d7b4a780c7b85c4d4fcac5e9f873e92c79cf39c9846",
+  "dist/index.html": "aed64df30b7266b69c75814a4da3d82c8e607258459e273bc2db305cc12e04cc",
   "dist/src/styles.css": "586ee49498890334e922331bd5c51fc28438112462e723bb4632c3e2d62f845d",
-  "dist/src/views.js": "9df27538041499d3f515e4a7b4815b25239c254c340e8f792b7fad37454fdd49",
+  "dist/src/views.js": "25bc2c5093181db3160bf7ed42a524a37f0ba3045e425bb0075c0754836c6c2f",
   "dist/src/icons.js": "479d6e36f66328672de2f07a13bcf2052205da7217a157a4beb894f47594ef7c",
   "dist/assets/beauty.mp4": "6c5319c0b24ce427d71608a7b42493021d053579ba0d7d87c6833c5223a06e91",
   "dist/assets/beauty.webp": "67bb31a2dd4e40b9ea54bdaa4c66ce0c87b6f32dc8f9e71c469cfa5dcd77afd9",
@@ -27,8 +27,8 @@
   "dist/assets/cart-reference-branch.webp": "d12173165611ce412c83bdbe7f9f67f4c2f32ef7d2f7e88233a0889d1fc37baf",
   "dist/assets/cart-reference-moon.webp": "3eae091982deadc7f3c5bf3eafba7b3fd7e1943f063bc2fe2c5d3f24553f2857",
   "dist/assets/cart-reference-projector.webp": "6d63616f105a51b5041587255fa054cf351bbdee94dd03e7e6a3e8d904413062",
-  "dist/src/checkout.js": "1b701d508ff69518eead826367b27d1337553a6d2cae1dd59454e1a27d6cefe3",
-  "dist/src/checkout.css": "491bf09f7dd0eee36b997bad8d3d308fa979d9835cb042fb1e83ab87e0176da7",
+  "dist/src/checkout.js": "e1f89a48d5e54944f767fde3c627b38dc7dedc3f199ce37be0201bf958edf2ab",
+  "dist/src/checkout.css": "ee7f704df2e45b34a1621a0f52cd0adc86a88a3b501f523656248dd6d06b7156",
   "dist/assets/checkout-corner.png": "e7c1b4075198b52c0da1ca3ad2631787bb3c5eac7d9f0d1b82fda5cb531d160e",
   "dist/assets/checkout-corner.svg": "6d4e8816cd854889c4a0bc1080b3e60bf3850c07977345f1e8a143452ce9c7ce",
   "dist/assets/checkout-home.webp": "436590e15c9716edbda48a3b888b235fab44098058243857b75e3632f5a49041",
@@ -40,7 +40,7 @@
   "dist/assets/magpie-house.webp": "21185f5839390345b0368abe1f8e432ee9d384026bb0a514c390d777b890d4f3",
   "dist/assets/magpie-leaves-bottom.webp": "f1922a1840ca837dee5d45e0abd4a361622d9bde2670a0f4a5bdeb65c8d0c063",
   "dist/assets/magpie-leaves-top.webp": "287106af722d23a2e49c8fbd49f1ab8dc176fdac20af43d04d27575419b161fa",
-  "dist/src/app.js": "91f81f1218584000c623e123bff79ae5a37af0e50aac88b8f9a7400c3235983f",
+  "dist/src/app.js": "7fb7924083ed30fba6593c38272df4ffc8ae6c571362b1f236f71d42a5a4ec3e",
   "dist/assets/checkout-reference-top.png": "ee8af325fa69ce4d27a5d23f67550af6b356e1505254ad08399dd5fcc9886feb",
   "dist/assets/checkout-reference-bottom.png": "123fee272d1312299f26a60bc3934413c7af39a96666df9798eb6cd60a28dfef",
   "dist/assets/checkout-reference-house.png": "f9cb770fdcf5eb1c49c9706b93a3a6faeade0e983d9566fdfc82792187da59b1",
@@ -182,6 +182,6 @@
   "dist/assets/auth-signin-autumn.webp": "c7c0d14a283c12d6917ecd9377d9384f50d9443b5c8a7ead3375c821878dba6e",
   "dist/assets/auth-signup-autumn.webp": "e981b826d8eec262b33b4deaedca480d4a16cb337ba4d5aea3dba2f5c0ce8f04",
   "dist/src/auth-viewport.js": "b415333704364203ca3c3c8cb7bc42b67dd98a5d7c6020f937eb6232d1dd6f02",
-  "dist/orders/index.html": "8cf59fc16b0ec09c0eab84db0db5a67ed25d809401dc02bb052d339d01c22768",
+  "dist/orders/index.html": "ba6f9f117811fee275514a55a4dece8a405340604e182b41311c6d94660cd0b2",
   "dist/src/craft.js": "0fa8923254e3e34441854997a3fb16427703d8435777cfd802b3b371a6e9b141"
 }

@@ -9,7 +9,7 @@ const body={action:'create',attempt:crypto.randomUUID(),items:[{id:'moon',quanti
   address:{phone:'9999999999',street:'Road',city:'Delhi',pin:'110001',name:'Fixture'},
   method:'upi',promo:'ORRION10',delivery:'express',total:638};
 function fixture(t) {
-  Object.assign(process.env,{CASHFREE_APP_ID:'fixture',CASHFREE_SECRET_KEY:'fixture',
+  Object.assign(process.env,{CASHFREE_LINKS_ENABLED:'true',CASHFREE_APP_ID:'fixture',CASHFREE_SECRET_KEY:'fixture',
     ORRION_PAYMENT_TOKEN:'a'.repeat(64),CASHFREE_ENV:'production',VERCEL_ENV:'production'});
   const ops=[];
   const state={ops,link:null};
@@ -23,6 +23,7 @@ function fixture(t) {
     }
     if(!url.startsWith('https://api.cashfree.com/pg/links'))throw Error('Unexpected URL');
     if(opts.method==='POST'){
+      if(state.denied) return Response.json({code:'PaymentLink_link_creation_api_failed'},{status:400});
       state.key=opts.headers['x-idempotency-key'];
       state.link={...JSON.parse(opts.body),link_amount_paid:0,link_status:'ACTIVE',link_url:'https://payments.cashfree.com/links/fixture'};
     }
@@ -74,4 +75,14 @@ test('forged events, partial payments, mismatched currency and link IDs cannot s
   state.link=paid;
   assert.equal((await webhook()).status,200);
   assert.deepEqual(state.ops.at(-1),{op:'settle',args:{id,paid:638}});
+});
+test('account restriction stops new links and preserves verification of an existing payment',async t=>{
+  const state=fixture(t);
+  state.denied=true;
+  assert.deepEqual(await (await post()).json(),{error:'disabled'});
+  state.denied=false;
+  await post();
+  delete process.env.CASHFREE_LINKS_ENABLED;
+  assert.deepEqual(await (await post()).json(),{error:'disabled'});
+  assert.equal((await (await post({action:'status'})).json()).status,'pending');
 });

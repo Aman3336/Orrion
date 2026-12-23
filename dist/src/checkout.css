@@ -164,6 +164,7 @@
 .checkout-delivery b { grid-column: 2; justify-self: start; font-size: var(--type-micro); border-radius: 99px; background: #eae0da; padding: 2px 7px; }
 .checkout-delivery .checkout-free { background: #533c38; color: #fff; }
 .checkout-payments { grid-template-columns: 1.21fr .98fr 1fr 1fr; }
+.checkout-payments button:only-child { grid-column: 1 / -1; }
 .checkout-payments button {
   position: relative;
   display: grid;
