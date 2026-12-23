@@ -14,7 +14,7 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
 }
 #app .account-page:is(.account-access,.account-pending)::before,
 #app .account-page:is(.account-access,.account-pending)::after,
-#app .account-access .account-panel::before {
+#app .account-access .maple-card::before {
   content:""; position:absolute; inset:auto 0; pointer-events:none;
   background:var(--scene) center top / 100% 177.78cqw no-repeat;
   z-index:-1; filter:none; opacity:1; transform:none;
@@ -26,13 +26,13 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
 #app .account-pending .account-panel {visibility:hidden}
 #app .account-access .account-panel {
   position:relative; display:block; width:100%; max-width:none;
-  padding:calc(var(--space) + 81cqw) 0 8cqw; margin:0;
+  padding:calc(var(--space) + 40cqw) 0 8cqw; margin:0;
   background:none; border:none; box-shadow:none; backdrop-filter:none; color:inherit;
 }
-#app .account-access .account-panel::before {
-  top:calc(var(--space) + 40cqw); height:94cqw; background-position:center -40cqw;
+#app .account-access .maple-card::before {
+  top:0; height:94cqw; background-position:center -40cqw;
 }
-#app [data-account-mode="signup"] .account-panel::before {
+#app .maple-card[data-face="signup"]::before {
   transform:scaleX(-1); background-size:100% 193cqw; background-position:center -44cqw;
   height:99cqw;
 }
@@ -52,8 +52,8 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
   font:800 1.95cqw/1.5 Manrope,sans-serif;letter-spacing:.36cqw;text-transform:uppercase;
 }
 .maple-tagline::before,.maple-tagline::after {content:"";height:1px;width:5.8%;background:#ea941d}
-.maple-heading {position:absolute;left:19.5%;top:calc(var(--space) + 62cqw);width:max-content}
-[data-account-mode="signup"] .maple-heading {left:53%}
+.maple-heading {position:absolute;left:19.5%;top:22cqw;width:max-content}
+[data-face="signup"] .maple-heading {left:53%}
 #app .account-access .maple-heading h1 {
   color:#080607; margin:0; font:700 9.72cqw/1.05 Georgia,'Times New Roman',serif;
   letter-spacing:-.45cqw; word-spacing:.24cqw; outline:none;
@@ -61,17 +61,17 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
 .maple-heading em {color:var(--wine)}
 .maple-heading p {font:500 3.36cqw/1.4 Manrope,sans-serif;letter-spacing:-.13cqw;margin-top:.4cqw}
 .maple-arch {position:absolute;top:-9cqw;left:-6cqw;width:12.6cqw;height:auto;pointer-events:none;}
-[data-account-mode="signup"] .maple-arch {left:auto;right:-4.7cqw;transform:scaleX(-1)}
+[data-face="signup"] .maple-arch {left:auto;right:-4.7cqw;transform:scaleX(-1)}
 #app .signin-reference-form {
   display:flex;flex-direction:column;width:67.4%;margin:0 auto;gap:1.65cqw;
   background:none;padding:0;position:relative;
 }
-#app [data-account-mode="signup"] .signin-reference-form {gap:3cqw;margin-top:-.6cqw;}
+#app [data-face="signup"] .signin-reference-form {gap:3cqw;margin-top:-.6cqw;}
 .signin-reference-field {
   display:flex;align-items:center;gap:2.4cqw;height:9.5cqw;padding:0 3.7cqw;
   border:1px solid #d9d5d9;border-radius:99px; background:#ffffff29; color:#111; cursor:text;
 }
-[data-account-mode="signup"] .signin-reference-field {height:8.1cqw}
+[data-face="signup"] .signin-reference-field {height:8.1cqw}
 .signin-field-icon,.signin-field-icon svg {display:block;width:6cqw;height:6cqw;flex:none}
 #app .signin-reference-field input {
   display:block;min-width:0;width:100%;height:100%;background:transparent;
@@ -91,14 +91,14 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
   border-color:var(--wine);box-shadow:0 0 0 2px #79002a13;
 }
 .signin-reference-actions {margin-top:2.35cqw}
-[data-account-mode="signup"] .signin-reference-actions {margin-top:1.2cqw}
+[data-face="signup"] .signin-reference-actions {margin-top:1.2cqw}
 .signin-reference-submit {
   width:100%;height:10cqw;display:flex;align-items:center;justify-content:center;
   position:relative;border:0;border-radius:100px;background:linear-gradient(105deg,#79002b,#690025);
   box-shadow:0 1.2cqw 1.6cqw #3b0a181e;color:white;font:500 max(15px,3.4cqw)/1 Manrope,sans-serif;
   transition:filter .16s,scale .16s;
 }
-[data-account-mode="signup"] .signin-reference-submit {height:9.5cqw;background:linear-gradient(105deg,#91002f,#800024)}
+[data-face="signup"] .signin-reference-submit {height:9.5cqw;background:linear-gradient(105deg,#91002f,#800024)}
 .signin-reference-submit:hover {filter:brightness(1.12)}
 .signin-reference-submit:active {scale:.98}
 .signin-reference-submit svg {position:absolute;width:4.2cqw;height:auto;left:64%}
@@ -112,7 +112,7 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
   position:absolute;content:"";width:33cqw;height:1px;top:-6.3cqw;
   background:linear-gradient(to right,#eb461b 29%,transparent 29% 71%,#eb461b 71%);
 }
-[data-account-mode="signup"] .maple-links {margin-top:16.4cqw;gap:2cqw}
+.maple-links[data-face="signup"] {margin-top:16.4cqw;gap:2cqw}
 .maple-links a {
   display:flex;align-items:center;justify-content:center;gap:2.2cqw;
   height:max(32px,7.5cqw); min-width:31cqw; padding:0 3.2cqw; border-radius:99px;
@@ -123,7 +123,7 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
 .maple-links a:first-of-type {background:#fff6efed;border-color:#aa1539}
 .maple-links a:hover {background:#fce7de}
 .maple-links svg {width:4.5cqw;height:4.5cqw}
-[data-account-mode="signup"] .maple-links a {min-width:24cqw}
+.maple-links[data-face="signup"] a {min-width:24cqw}
 #app .account-access .signin-reference-notice,
 .signin-reference-provider,[data-credential-status]:not(:empty) {
   width:80%;margin:3cqw auto 0;text-align:center; color:var(--wine);font-size:max(13px,2.8cqw);
@@ -133,10 +133,20 @@ body:has(.account-access),body:has(.account-pending) { background:#fff; }
   clip-path:none;top:calc(100% + 15.5cqw);transform:translateY(-50%);left:-17%;width:134%;height:auto;
   white-space:normal;margin:0;font-size:max(12px,2.55cqw);font-weight:650;
 }
-.signin-reference-form:has([aria-invalid=true]) + .maple-links::before {display:none}
+.maple-card:has([aria-invalid=true]) + .maple-links::before {display:none}
 @media(max-width:375px) {
   .signin-reference-field {padding-left:3cqw;gap:1.7cqw}
   #app .signin-reference-field input {font-size:16px;letter-spacing:-.055em}
   .maple-links {gap:4cqw}
   .maple-links a {padding:0 2.4cqw}
+}
+
+.maple-card {
+  position:relative; isolation:isolate; padding-top:41cqw;
+  transform-origin:50% 47cqw;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+}
+.maple-card.maple-outgoing {
+  position:absolute; inset:calc(var(--space) + 40cqw) 0 auto;
+  pointer-events:none; user-select:none;
 }

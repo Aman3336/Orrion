@@ -64,18 +64,18 @@ const form = (name, controls) => `<form method="post" data-account-form="${name}
 
 // Sign-in keeps the reference's composition while native controls, icons and
 // typography remain independent of the photorealistic artwork.
-const signinBrand = joining => `<div class="signin-reference-brand">
+const signinBrand = `<div class="signin-reference-brand">
   <a class="signin-bird" href="/?shop=1" aria-label="ORRION — Back to shop"><img src="/assets/orrion-header-bird.svg" alt="">ORRION</a>
   <p class="maple-tagline">Viral finds • Trending gadgets &amp; gifts</p>
-  <div class="maple-heading">
+</div>`;
+const cardHeading = joining => `<div class="maple-heading">
     <svg class="maple-arch" viewBox="0 0 92 178" fill="none" stroke-width="1.6" aria-hidden="true">
-      <defs><linearGradient id="maple-gold" x2="0" y2="1"><stop stop-color="#ef3611"/><stop offset=".58" stop-color="#f2a938"/><stop offset="1" stop-color="#f2a938" stop-opacity="0"/></linearGradient></defs>
-      <path stroke="url(#maple-gold)" d="M2 177V81Q3 16 74 3V65M10 177V96Q10 26 88 24V65"/>
+      <defs><linearGradient id="maple-gold-${joining ? 1 : 0}" x2="0" y2="1"><stop stop-color="#ef3611"/><stop offset=".58" stop-color="#f2a938"/><stop offset="1" stop-color="#f2a938" stop-opacity="0"/></linearGradient></defs>
+      <path pathLength="1" stroke-dasharray="1" stroke="url(#maple-gold-${joining ? 1 : 0})" d="M2 177V81Q3 16 74 3V65M10 177V96Q10 26 88 24V65"/>
     </svg>
     <h1 class="signin-semantic-title">Sign <em>${joining ? 'Up' : 'In'}</em></h1>
     <p>${joining ? 'Create your account' : 'Access your account'}</p>
-  </div>
-</div>`;
+  </div>`;
 const signinIcons = {
   key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 7.5a5.5 5.5 0 0 1-7.3 5.2l-2.3 2.4H9.5v2.6H7v2.5L5 22H2v-4l9-9a5.5 5.5 0 1 1 10.5-1.5Z"/><circle cx="17" cy="6.7" r=".9"/></svg>',
   arrow:'<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h23M16 3l9 9-9 9"/></svg>',
@@ -89,7 +89,9 @@ function referenceAccess(joining) {
       <span class="signin-field-icon">${fieldIcon('name')}</span>
       <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Full Name" value="${escape(registration.name)}" required>
     </label>` : '';
-  return `<form method="post" data-account-form="${kind}" class="account-form signin-reference-form">
+  return `<div class="maple-card" data-face="${kind}">
+  ${cardHeading(joining)}
+  <form method="post" data-account-form="${kind}" class="account-form signin-reference-form">
     <span class="signin-visually-hidden" data-credential-status role="status" aria-live="polite"></span>
     ${nameField}
     <label class="signin-reference-field signin-reference-email">
@@ -114,7 +116,8 @@ function referenceAccess(joining) {
       </button>
     </div>
   </form>
-  <nav class="maple-links" aria-label="Account options">
+  </div>
+  <nav class="maple-links" data-face="${kind}" aria-label="Account options">
     ${joining ? `<span>Already have an account?</span>
       <a data-account-switch href="/account/">${signinIcons.enter}Sign in</a>` :
       `<a data-account-switch href="/account/?mode=recovery">${signinIcons.key}Forgot password</a>
@@ -214,72 +217,68 @@ function openProfilePanel(name, trigger) {
 }
 
 let previousAccountMode;
-let accessEntrance = [];
-let accessEntranceTimer;
-const accessSelectors = {
-  links:'.maple-links',
-  title:'.maple-heading',
-  name:'.signin-reference-form > .signin-reference-field:not(.signin-reference-email)',
-  email:'.signin-reference-email',
-  password:'.signin-reference-password',
-  actions:'.signin-reference-actions',
-  provider:'.signin-reference-provider'
-};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let accessEffects = [];
+let outgoingCard, outgoingLinks;
 function stopAccessEntrance() {
-  clearTimeout(accessEntranceTimer);
-  for (const effect of accessEntrance) effect.cancel();
-  accessEntrance = [];
-  delete accountPage.dataset.authPrevious;
+  for (const effect of accessEffects) effect.cancel();
+  accessEffects = [];
+  outgoingCard?.remove();
+  outgoingLinks?.remove();
+  outgoingCard = outgoingLinks = undefined;
 }
-function accessGeometry() {
-  const geometry = {};
-  for (const [key,selector] of Object.entries(accessSelectors)) {
-    const node = root.querySelector(selector);
-    if (node) {
-      const {left,top,width,height} = node.getBoundingClientRect();
-      geometry[key] = {x:left+width/2,y:top+height/2,width};
+
+function revealAccessPage(previous) {
+  if (reduceMotion.matches || !Element.prototype.animate) return;
+  const card = root.querySelector('.maple-card');
+  const links = root.querySelector('.maple-links');
+  const play = (node,frames,timing) => {
+    const effect = node.animate(frames,{fill:'backwards',...timing});
+    accessEffects.push(effect);
+    return effect;
+  };
+  let last;
+  if (previous) {
+    // Both sides pivot around the same axis. Keep the brand and scenery still.
+    previous.inert = true;
+    previous.setAttribute('aria-hidden','true');
+    previous.classList.add('maple-outgoing');
+    previous.querySelectorAll('input').forEach(input => {
+      input.value = '';
+      input.removeAttribute('value');
+      input.removeAttribute('name');
+    });
+    previous.querySelector('form').removeAttribute('data-account-form');
+    outgoingCard = previous;
+    root.append(previous);
+    const direction = card.dataset.face === 'signup' ? -1 : 1;
+    const turn = {duration:560, easing:'cubic-bezier(.45,0,.22,1)',fill:'both'};
+    const pose = (angle,lift) => ({
+      transform:`perspective(1400px) translateY(${lift}%) rotateY(${angle*direction}deg) scale(${lift ? .96 : 1})`
+    });
+    play(previous,[pose(0,0),pose(90,-3),pose(180,0)],turn);
+    play(card,[pose(-180,0),pose(-90,-3),pose(0,0)],turn);
+    if (outgoingLinks) {
+      root.append(outgoingLinks);
+      play(outgoingLinks,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],
+        {duration:165,easing:'ease-in',fill:'both'});
     }
+    play(links,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],
+      {duration:285,delay:215,easing:'ease-out'});
+    last=play(card.querySelector('.maple-arch path'),
+      [{strokeDashoffset:1},{strokeDashoffset:0}],
+      {duration:340,delay:235,easing:'ease-out'});
+  } else {
+    last=play(card,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+      {duration:290,easing:'cubic-bezier(.2,.72,.3,1)'});
   }
-  return geometry;
+  last.onfinish = () => { if (accessEffects.includes(last)) stopAccessEntrance(); };
 }
-
-function revealAccessPage(previousMode, previousGeometry) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      typeof Element.prototype.animate !== 'function') return;
-  const switching = Boolean(previousGeometry);
-  const direction = accountPage.dataset.accountMode === 'signup' ? 1 : -1;
-  const easing = 'cubic-bezier(.19,.86,.24,1)';
-  const targetGeometry = accessGeometry();
-  if (switching) accountPage.dataset.authPrevious = previousMode;
-
-  // Keep the account fields aligned while switching sides.
-  // Newly inserted controls emerge as the existing elements glide to
-  // their actual final coordinates. No screen-sized shutters or scaling.
-  for (const [index,[key,selector]] of Object.entries(accessSelectors).entries()) {
-    const node = root.querySelector(selector);
-    const target = targetGeometry[key];
-    if (!node || !target) continue;
-    const old = previousGeometry?.[key];
-    const fresh = !old;
-    const depth = key === 'title' ? .42 : key === 'actions' ? 1 : .78;
-    const x = key === 'title' ? direction * 12 : (old ? old.x-target.x : 0) + (switching ? Math.min(innerWidth*.12,52)*direction*depth : 14*depth);
-    const y = old ? old.y-target.y : (switching ? 0 : 10);
-    const opacity = fresh ? .12 : key === 'title' ? .6 : .76;
-    const delay = switching ? (key==='name' ? 55 : Math.min(index,4)*8) : Math.min(index,4)*18;
-    accessEntrance.push(node.animate([
-      {translate:`${x}px ${y}px`,opacity},
-      {translate:'0px 0px',opacity:1}
-    ],{delay,duration:switching ? 330 : 310,easing,fill:'backwards'}));
-  }
-  accessEntranceTimer = setTimeout(stopAccessEntrance,410);
-}
-// A tap or keyboard focus settles the reveal immediately so input hit targets
-// and the fixed artwork are stable before the mobile keyboard opens.
-accountPage.addEventListener('pointerdown', stopAccessEntrance, {capture:true});
-accountPage.addEventListener('focusin', event => {
+accountPage.addEventListener('pointerdown',stopAccessEntrance,{capture:true});
+accountPage.addEventListener('focusin',event=>{
   if (event.target.matches('input, button, a')) stopAccessEntrance();
 });
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', stopAccessEntrance);
+reduceMotion.addEventListener('change',stopAccessEntrance);
 
 function render() {
   if (!ready) return;
@@ -292,7 +291,15 @@ function render() {
   stopAccessEntrance();
   stopRouteMotion();
   const isAccessSwitch = modeChanged && ['signin','signup'].includes(priorMode) && ['signin','signup'].includes(pageMode);
-  const previousGeometry = isAccessSwitch ? accessGeometry() : null;
+  const previousCard = isAccessSwitch && !reduceMotion.matches && Element.prototype.animate
+    ? root.querySelector('.maple-card') : null;
+  if (previousCard) {
+    outgoingLinks = root.querySelector('.maple-links');
+    const top = outgoingLinks.offsetTop;
+    outgoingLinks.inert = true;
+    outgoingLinks.setAttribute('aria-hidden','true');
+    Object.assign(outgoingLinks.style,{position:'absolute',inset:top+'px 0 auto',margin:0,pointerEvents:'none'});
+  }
   previousAccountMode = pageMode;
   page.dataset.accountMode = pageMode;
   page.classList.remove('account-pending');
@@ -313,13 +320,13 @@ function render() {
   }
   if (pageMode === 'signin' || pageMode === 'signup') {
     const joining = pageMode === 'signup';
-    root.innerHTML = `${signinBrand(joining)}
+    root.innerHTML = `${signinBrand}
       ${referenceAccess(joining)}
       <div class="signin-reference-notice">
         ${!ready ? '<p class="signin-loading" role="status">Loading account access…</p>' : client ? '' : '<p class="signin-reference-setup" role="status">Account sign-in is temporarily unavailable. Please try again later.</p>'}
         <p class="account-feedback${feedbackIsError ? ' is-error' : ''}" role="status">${escape(feedback)}</p>
       </div>`;
-    if (modeChanged) revealAccessPage(priorMode, previousGeometry);
+    if (modeChanged) revealAccessPage(previousCard);
     return;
   }
   root.innerHTML = `<h1 class="orrion-title">${title}</h1>
