@@ -36,12 +36,12 @@ export function revealRoute(elements, {direction = 1, vertical = false} = {}) {
     const isArtwork = node.matches('.hero,.gallery,.profile-identity,.spring-categories,.history-list');
     const depth = isArtwork ? .48 : 1;
     const delay = Math.min(index,4) * 12;
-    const x = vertical ? 0 : Math.round(Math.min(innerWidth * .21,92) * depth) * direction;
+    const x = vertical ? 0 : Math.round(Math.min(innerWidth * .10,52) * depth) * direction;
     const y = vertical ? Math.round(26 * depth) : 0;
     const effect = node.animate([
       {translate:`${x}px ${y}px`,opacity:.7},
       {translate:'0px 0px',opacity:1}
-    ], {duration:235,delay,easing:'cubic-bezier(.22,.76,.22,1)',fill:'backwards'});
+    ], {duration:310,delay,easing:'cubic-bezier(.25,.65,.16,1)',fill:'backwards'});
     routeEffects.add(effect);
     effect.finished.catch(()=>{}).finally(()=>routeEffects.delete(effect));
   }
@@ -59,7 +59,7 @@ export function cancelRouteSlide(commit = true) {
   if (commit) slide.commit();
   else slide.discard();
 }
-export function slideRoute(update, direction = 1) {
+export function slideRoute(update, direction = 1, surface = 'sheet') {
   cancelRouteSlide();
   stopRouteMotion();
   if (reduced.matches || document.hidden ||
@@ -74,6 +74,7 @@ export function slideRoute(update, direction = 1) {
   }};
   activeSlide = slide;
   root.style.setProperty('--parallax-direction',String(direction < 0 ? -1 : 1));
+  root.dataset.routeSurface = surface;
   root.classList.add('orrion-parallax-active');
   try {
     slide.transition = document.startViewTransition(()=>slide.commit());
@@ -101,7 +102,7 @@ document.addEventListener('pointerdown',()=>{
 export function changeTab(from, to, update, {back = false, force = false} = {}) {
   if (from === to && !force) return update();
   const direction = Math.sign(tabOrder.indexOf(to) - tabOrder.indexOf(from)) || (back ? -1 : 1);
-  return slideRoute(update,direction);
+  return slideRoute(update,direction,from === to ? 'sheet' : 'tab');
 }
 function accountTransition(event) { event.viewTransition?.skipTransition(); }
 addEventListener('pageswap', accountTransition);

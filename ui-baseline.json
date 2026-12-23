@@ -1,7 +1,7 @@
 {
-  "dist/index.html": "1582b3ed9cf0df96243298435e99a8d7103b7cd23cdc314443613a9d9f21d5e5",
-  "dist/src/styles.css": "586ee49498890334e922331bd5c51fc28438112462e723bb4632c3e2d62f845d",
-  "dist/src/views.js": "25bc2c5093181db3160bf7ed42a524a37f0ba3045e425bb0075c0754836c6c2f",
+  "dist/index.html": "df4133cf1da0efb558ef6285ed83c6525690d9ec07b7c2561bc51442c5e0b127",
+  "dist/src/styles.css": "32cbac89599cb4c000c719ee67b7080e159cd8f8a426566bfd6bb18d3bc64ee8",
+  "dist/src/views.js": "52fb2e80373a512ccfa05eae49aa4e3298fe83c0727010605a79e28131318bb8",
   "dist/src/icons.js": "479d6e36f66328672de2f07a13bcf2052205da7217a157a4beb894f47594ef7c",
   "dist/assets/beauty.mp4": "6c5319c0b24ce427d71608a7b42493021d053579ba0d7d87c6833c5223a06e91",
   "dist/assets/beauty.webp": "67bb31a2dd4e40b9ea54bdaa4c66ce0c87b6f32dc8f9e71c469cfa5dcd77afd9",
@@ -40,7 +40,7 @@
   "dist/assets/magpie-house.webp": "21185f5839390345b0368abe1f8e432ee9d384026bb0a514c390d777b890d4f3",
   "dist/assets/magpie-leaves-bottom.webp": "f1922a1840ca837dee5d45e0abd4a361622d9bde2670a0f4a5bdeb65c8d0c063",
   "dist/assets/magpie-leaves-top.webp": "287106af722d23a2e49c8fbd49f1ab8dc176fdac20af43d04d27575419b161fa",
-  "dist/src/app.js": "dc56277b2a2c23a823871e8298e65776e4c3d755d0ddb9c971ceeb999bc9fb5b",
+  "dist/src/app.js": "99585e1da3d96a99ab4b9d7e5acbb7cfa1e3b0d5330ba0d9518b0a82394c3ef0",
   "dist/assets/checkout-reference-top.png": "ee8af325fa69ce4d27a5d23f67550af6b356e1505254ad08399dd5fcc9886feb",
   "dist/assets/checkout-reference-bottom.png": "123fee272d1312299f26a60bc3934413c7af39a96666df9798eb6cd60a28dfef",
   "dist/assets/checkout-reference-house.png": "f9cb770fdcf5eb1c49c9706b93a3a6faeade0e983d9566fdfc82792187da59b1",
@@ -116,7 +116,7 @@
   "dist/src/site-pet.js": "328550b3adeaa24939703429da4612afda898cefdc173dc7add16a2941ad3926",
   "dist/src/site-pet.css": "d6ddec7ccf8158113ca69c06842c6537c4a4ee7408f59bb13943c1f61c5c2d20",
   "dist/assets/site-magpie.webp": "df791b1ccc0aa41f647560f1713c4965eb3975f5d9d33839055ccdc345b5b80b",
-  "scripts/storefront.html": "397477c0f23f6fb36b4f6efa2a5b510003d292bec18768433c6cb647dbc2817e",
+  "scripts/storefront.html": "9723a9eb6a84deaed597d8dcfbca280b594196d3623046648a2a50395f39493a",
   "dist/assets/orrion-pip.webp": "1a29437b086828a1eaa076b142999bc29031759bc3e9736a9cf1607951d3508e",
   "dist/assets/orrion-lumi.webp": "610abe88f6f8e9c427c6b30194918b1d5396500e17c2b35a997088cc12f3e8f0",
   "dist/assets/orrion-dragonfly.webp": "ca997e31a2034448715676253839b0801df4563a5e9b26a257799481f93222eb",
@@ -182,7 +182,7 @@
   "dist/assets/auth-signin-autumn.webp": "c7c0d14a283c12d6917ecd9377d9384f50d9443b5c8a7ead3375c821878dba6e",
   "dist/assets/auth-signup-autumn.webp": "e981b826d8eec262b33b4deaedca480d4a16cb337ba4d5aea3dba2f5c0ce8f04",
   "dist/src/auth-viewport.js": "b415333704364203ca3c3c8cb7bc42b67dd98a5d7c6020f937eb6232d1dd6f02",
-  "dist/orders/index.html": "c9bf92ebaf00d4385e632aa8ccb501b2895a2513693f536247c10814d04b4aa6",
-  "dist/src/craft.js": "0fa8923254e3e34441854997a3fb16427703d8435777cfd802b3b371a6e9b141",
+  "dist/orders/index.html": "d981ea7b9c6b9565b36b258f51926b65f05c925e91eac6a9c07b969985c79a84",
+  "dist/src/craft.js": "5de237dd391b4ab294c0398803c59eeebb946286204728820ba00202a495096e",
   "dist/assets/maple-access.webp": "7f6e2f285a8bc62afdb421271553415e02c46b2705b1c5f71abd16ae078ead67"
 }

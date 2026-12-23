@@ -9,14 +9,22 @@ import { galleryPhoto } from './gallery-media.js';
 const tabs = [['Home','home'],['Categories','grid'],['Products','bag'],['Orders','box'],['Account','user']];
 export const money = (value) => '₹' + value.toLocaleString('en-IN');
 export const image = name => escapeHtml(assetPath(name));
-function storefrontImage(artwork,{sizes = 'min(42vw, 245px)',banner = false, eager = false} = {}) {
-  if (!artwork) return '';
-  const attributes = `alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async"`;
-  if (!hasUpgradedArtwork(artwork)) return `<img src="${image(artwork)}" ${attributes}>`;
+function storefrontSources(artwork, banner = false) {
   const source = width => image('storefront/' + artwork.split('/').at(-1) + '-' + width);
   const widths = banner ? [640,1280,1920] : [480,640,1280];
   const srcset = widths.map(width => `${source(width)} ${width}w`).join(', ');
-  return `<img src="${source(widths[0])}" srcset="${srcset}" sizes="${sizes}" ${attributes}>`;
+  return {src:source(widths[0]), srcset};
+}
+const cardSizes = 'min(42vw, 245px)';
+function storefrontImage(artwork,{sizes = cardSizes,banner = false, eager = false} = {}) {
+  if (!artwork) return '';
+  const attributes = `alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async"`;
+  if (!hasUpgradedArtwork(artwork)) return `<img src="${image(artwork)}" ${attributes}>`;
+  const {src,srcset} = storefrontSources(artwork,banner);
+  // Reuse the gallery's tiny local preview for the first row on slow networks.
+  const preview = eager && galleryPhoto(artwork.replace(/-cover$/,'')).preview;
+  const backdrop = preview ? ` style="background:center/cover url(data:image/webp;base64,${preview})"` : '';
+  return `<img src="${src}" srcset="${srcset}" sizes="${sizes}" ${attributes}${backdrop}>`;
 }
 export const button = (glyph, label, action, value = '', extra = '') =>
   `<button type="button" class="icon-button" aria-label="${label}" data-action="${action}" data-value="${value}" ${extra}>${icon(glyph)}</button>`;
@@ -133,7 +141,7 @@ function gustLayers() {
 function forestBanner() {
   return `<orrion-hero class="hero forest-film featured-film spring-film" role="region" aria-label="Featured products. Swipe or use the arrow keys to change slides. Tap the image or press Space to pause or resume rotation." tabindex="0">
     <div class="film-composition">
-      <img class="film-backdrop" src="/assets/spring-hero-960.webp" alt="" fetchpriority="high" decoding="async">
+      <img class="film-backdrop" srcset="/assets/spring-hero-640.webp 640w, /assets/spring-hero-960.webp 960w" sizes="(max-width: 580px) 100vw, 580px" src="/assets/spring-hero-960.webp" alt="" fetchpriority="high" decoding="async">
       <img class="film-canopy film-canopy-full" src="/assets/spring-canopy.webp" alt="" decoding="async" fetchpriority="high">
       ${gustLayers()}
       <div class="film-leaves" aria-hidden="true">
@@ -321,10 +329,27 @@ export function ratingFormValues(product) {
   return {counts:estimates,total:size,demo:true};
 }
 
+function listingArt(product) {
+  return !product.media && ['moon','projector','headphones','bag'].includes(product.id) ? 'trending-' + product.id : listingPhoto(product);
+}
+
+export function warmListing(product) {
+  const art = listingArt(product);
+  if (!hasUpgradedArtwork(art)) return;
+  // Use the exact same responsive candidates as the eventual card.
+  const {src,srcset} = storefrontSources(art);
+  const img = new Image();
+  img.fetchPriority = 'low';
+  img.sizes = cardSizes;
+  img.srcset = srcset;
+  img.src = src;
+  return img.decode().catch(()=>{});
+}
+
 function showcaseCard(product, featured, eager) {
   const rating = listingRatings(product);
   const comparison = priceComparison(product);
-  const art = !product.media && ['moon','projector','headphones','bag'].includes(product.id) ? 'trending-' + product.id : listingPhoto(product);
+  const art = listingArt(product);
   return `<article class="showcase-card">
     <div class="showcase-photo"><a href="${productPath(product.id)}" data-action="product" data-value="${product.id}" aria-label="View ${escapeHtml(product.name)}">
       ${featured ? storefrontImage("viral-cutouts/" + product.id.toLowerCase()) : art ? storefrontImage(art,{eager})
@@ -448,7 +473,7 @@ function ordersView(state, catalogue) {
       <p>Open your order to review its status and copy the order ID. Visit <a href="/account/">your account</a> for help and returns information.</p></details>`;
 }
 
-export function results(state, products, catalogue = products) {
+export function results(state, products, catalogue = products, deferGrid = null) {
   if (state.tab === 'Orders') return ordersView(state, catalogue);
   if (state.tab === 'Account' && !state.query && !state.showSaved) {
     return '<h2 class="orrion-title">Account</h2><button class="panel-button" data-action="saved">Saved products <span>→</span></button>';
@@ -473,11 +498,23 @@ export function results(state, products, catalogue = products) {
       </section>` : ''}
       ${featured ? homeCollections(products.filter(product => product.image)) : ''}`;
   }
+  // Keep static pages and history restores complete. Fresh tab visits can
+  // fill the rest of a long list in small chunks after the first paint.
+  let first = products;
+  if (deferGrid && products.length > 24) {
+    first = products.slice(0,12);
+    let start = first.length;
+    deferGrid(() => {
+      const batch = products.slice(start,start + 16);
+      start += batch.length;
+      return {html:batch.map(p=>showcaseCard(p,false,false)).join(''), done:start >= products.length};
+    });
+  }
   const heading = state.tab === 'Products' ? 'h1' : 'h2';
   const count = state.tab === 'Categories' && (state.category || state.query)
     ? `<span class="browse-count">${products.length} ${products.length === 1 ? 'product' : 'products'}</span>` : '';
   return `<div class="feed-title"><${heading} class="orrion-title">${titleText(header)}</${heading}>${count}${state.category ? button('close','Clear category','clear-category') : ''}</div>
-    ${products.length ? showcaseGrid(products,false,true) : '<p class="empty">No products found.</p>'}`;
+    ${products.length ? showcaseGrid(first,false,true) : '<p class="empty">No products found.</p>'}`;
 }
 
 const swatches = {

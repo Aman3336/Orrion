@@ -2886,32 +2886,62 @@ html.orrion-opening-active .orrion-opening {
   html.orrion-parallax-active::view-transition-image-pair(*),
   html.orrion-parallax-active::view-transition-old(*),
   html.orrion-parallax-active::view-transition-new(*) {pointer-events:none;}
-  html.orrion-parallax-active::view-transition-group(root) {
-    animation-duration:420ms;
-    animation-timing-function:cubic-bezier(.22,.76,.22,1);
+  html.orrion-parallax-active {
+    --route-ease:cubic-bezier(.26,.68,.14,1);
+    --route-time:350ms;
+    --arrival:translateX(calc(18% * var(--parallax-direction))) scale(.986);
+    --departure:translateX(calc(-9% * var(--parallax-direction))) scale(.967);
+  }
+  html.orrion-parallax-active[data-route-surface=sheet] {
+    --route-time:390ms;
+    --arrival:translateY(calc(13% * var(--parallax-direction))) scale(.977);
+    --departure:translateY(calc(-4% * var(--parallax-direction))) scale(.953);
+  }
+  html.orrion-parallax-active::view-transition-group(*) {
+    animation-duration:var(--route-time);
+    animation-timing-function:var(--route-ease);
   }
   html.orrion-parallax-active::view-transition-image-pair(root) {isolation:isolate}
   html.orrion-parallax-active::view-transition-old(root) {
-    animation:420ms cubic-bezier(.22,.76,.22,1) both orrion-parallax-out;
+    animation:var(--route-time) var(--route-ease) both orrion-parallax-out;
     mix-blend-mode:normal;
   }
   html.orrion-parallax-active::view-transition-new(root) {
-    animation:420ms cubic-bezier(.22,.76,.22,1) both orrion-parallax-in;
+    animation:var(--route-time) var(--route-ease) both orrion-parallax-in;
     mix-blend-mode:normal;
   }
+  html.orrion-parallax-active[data-route-surface=tab] #app .hub-brand-row {view-transition-name:orrion-brand}
   html.orrion-parallax-active #app .nav {view-transition-name:orrion-nav-dock}
-  html.orrion-parallax-active::view-transition-group(orrion-nav-dock) {animation-duration:420ms;z-index:3}
-  html.orrion-parallax-active::view-transition-old(orrion-nav-dock) {animation:160ms ease-out both orrion-dock-out}
-  html.orrion-parallax-active::view-transition-new(orrion-nav-dock) {animation:240ms ease-out both orrion-dock-in}
+  html.orrion-parallax-active::view-transition-group(orrion-nav-dock) {z-index:3}
+  html.orrion-parallax-active::view-transition-old(orrion-nav-dock) {animation:140ms ease-out both orrion-dock-out}
+  html.orrion-parallax-active::view-transition-new(orrion-nav-dock) {animation:190ms ease-out both orrion-dock-in}
   @keyframes orrion-parallax-out {
-    from {transform:translateX(0);opacity:1}
-    to {transform:translateX(calc(-24% * var(--parallax-direction,1)));opacity:.84}
+    from {transform:none;opacity:1}
+    to {transform:var(--departure);opacity:0}
   }
   @keyframes orrion-parallax-in {
-    from {transform:translateX(calc(64% * var(--parallax-direction,1)));opacity:.88}
-    70% {opacity:1}
-    to {transform:translateX(0);opacity:1}
+    from {transform:var(--arrival);opacity:0}
+    55% {opacity:1}
+    to {transform:none;opacity:1}
   }
   @keyframes orrion-dock-out {to {opacity:0}}
   @keyframes orrion-dock-in {from {opacity:0}to {opacity:1}}
+
+  /* Scroll-linked reveal leaves text and tap targets in their final positions. */
+  @supports (animation-timeline:view()) {
+    html:not(.orrion-product-flight-active) #app .showcase-photo img {
+      animation:orrion-photo-entry linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 42%;
+    }
+    @keyframes orrion-photo-entry {
+      from {transform:translateY(9px) scale(.975);opacity:.78}
+      to {transform:none;opacity:1}
+    }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    #app .showcase-photo > a {overflow:hidden}
+    #app .showcase-photo img {transition:scale 360ms var(--settle)}
+    #app .showcase-photo > a:hover img {scale:1.035}
+  }
 }

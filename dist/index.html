@@ -26,19 +26,21 @@
     try{internal=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
     try{nav=performance.getEntriesByType('navigation')[0].type}catch(e){}
     window.__orrionShouldOpen=true&&!seen&&!internal&&nav!=='back_forward'&&nav!=='reload'&&(location.pathname==='/'||location.pathname==='/index.html')&&location.hash.length<=1&&!new URLSearchParams(location.search).has('shop');
-  })()</script><link rel="preload" as="image" href="/assets/orrion-header-bird.svg">
+  })()</script><link rel="preload" as="image" href="/assets/spring-hero-960.webp" imagesrcset="/assets/spring-hero-640.webp 640w, /assets/spring-hero-960.webp 960w" imagesizes="(max-width: 580px) 100vw, 580px" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/spring-canopy.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/orrion-header-bird.svg">
 <link rel="preload" as="image" href="/assets/orrion-header-wordmark.svg">
 <style>html.orrion-opening-active{background:#000;overflow:hidden;scrollbar-gutter:stable}#orrion-opening{display:none}html.orrion-opening-active #app .home-page .site-header .orrion-lockup{visibility:hidden!important}html.orrion-opening-active #orrion-opening{display:block;position:fixed;inset:0;z-index:100000;overflow:hidden;color:#dfbe80}html.orrion-opening-active #orrion-opening .opening-veil{position:absolute;inset:0;background:#000}.opening-bird{position:absolute;left:50%;top:50%;width:min(4.75%,20.52px);aspect-ratio:283/252;transform:translate(-50%,-50%);background:currentColor;mask:url(/assets/orrion-header-bird.svg) center/contain no-repeat;-webkit-mask:url(/assets/orrion-header-bird.svg) center/contain no-repeat}.opening-word-window,.opening-frame{opacity:0}</style>
 <script>(function(){if(!window.__orrionShouldOpen)return;document.documentElement.classList.add('orrion-opening-active');function dismiss(){clearTimeout(window.__orrionOpeningFailsafe);document.documentElement.classList.remove('orrion-opening-active');document.getElementById('orrion-opening')?.remove();document.getElementById('app')?.removeAttribute('inert');document.dispatchEvent(new Event('orrion-opening-end'))}window.__orrionOpeningFailsafe=setTimeout(dismiss,10000);window.addEventListener('pagehide',function(){if(document.documentElement.classList.contains('orrion-opening-active'))dismiss()});window.addEventListener('pageshow',function(event){if(event.persisted&&document.documentElement.classList.contains('orrion-opening-active'))dismiss()})})()</script>
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="modulepreload" href="/src/catalogue-live.js?v=231">
-<link rel="modulepreload" href="/src/views.js?v=230">
-<link rel="modulepreload" href="/src/app.js?v=0d0ae735499f">
+<link rel="modulepreload" href="/src/views.js?v=232">
+<link rel="modulepreload" href="/src/app.js?v=220acae2f5fd">
 <script>
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=0d0ae735499f',location.origin)})).catch(()=>null);
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=220acae2f5fd',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=0d0ae735499f">
+<link rel="stylesheet" href="./src/styles.css?v=220acae2f5fd">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
 </head>
@@ -63,7 +65,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
   </div></header>
       <orrion-hero class="hero forest-film featured-film spring-film" role="region" aria-label="Featured products. Swipe or use the arrow keys to change slides. Tap the image or press Space to pause or resume rotation." tabindex="0">
     <div class="film-composition">
-      <img class="film-backdrop" src="/assets/spring-hero-960.webp" alt="" fetchpriority="high" decoding="async">
+      <img class="film-backdrop" srcset="/assets/spring-hero-640.webp 640w, /assets/spring-hero-960.webp 960w" sizes="(max-width: 580px) 100vw, 580px" src="/assets/spring-hero-960.webp" alt="" fetchpriority="high" decoding="async">
       <img class="film-canopy film-canopy-full" src="/assets/spring-canopy.webp" alt="" decoding="async" fetchpriority="high">
       <div class="film-gust-layer" data-gust="spring" hidden>
       <img class="film-canopy" fetchpriority="low" decoding="async" src="/assets/spring-canopy-empty.webp" alt="">
@@ -188,7 +190,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
     </header>
       <div class="showcase-grid"><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-025/" data-action="product" data-value="OR-025" aria-label="View Vinyl-Style Bluetooth Speaker">
-      <img src="/assets/storefront/or-025-01-cover-480.webp" srcset="/assets/storefront/or-025-01-cover-480.webp 480w, /assets/storefront/or-025-01-cover-640.webp 640w, /assets/storefront/or-025-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-025-01-cover-480.webp" srcset="/assets/storefront/or-025-01-cover-480.webp 480w, /assets/storefront/or-025-01-cover-640.webp 640w, /assets/storefront/or-025-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async" style="background:center/cover url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASoYABgAPtVao00oJaMiN/qoAQAaiWMAwN8sJpyF7rIQwjLaieLF6BaYFQfcTZAAAP7tN22HUVoy9KuxoOhVo/pIRgF8oe5gfwBxIq5oYe+uouDqVdKrafvlOOmG4aC1XkPJRIXoSb0A6RoTObCzvxLXWIHBwfhBLBaq9ztrU/waxJfpT7QAAA==)">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-025" aria-label="Add Vinyl-Style Bluetooth Speaker to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -210,7 +212,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
     </div>
   </article><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-081/" data-action="product" data-value="OR-081" aria-label="View Smoke Waterfall">
-      <img src="/assets/storefront/or-081-01-cover-480.webp" srcset="/assets/storefront/or-081-01-cover-480.webp 480w, /assets/storefront/or-081-01-cover-640.webp 640w, /assets/storefront/or-081-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-081-01-cover-480.webp" srcset="/assets/storefront/or-081-01-cover-480.webp 480w, /assets/storefront/or-081-01-cover-640.webp 640w, /assets/storefront/or-081-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async" style="background:center/cover url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAABwBgCdASoYABoAPuVmqVApJSOiqAqpIByJagCdMuN+A8MB0+dBfnIVquZ1Y41aQKKefw8vqnSXBwbO1QAA9qN+h02Tn5XnSKUjCInDmwP0EKKDfJY9B14Xsi65P+cPWgrn6RL9tOzlqumaeIZKYrMmb0y3iy1nwtBaZC7rJJPVBEIwZsexgujWdYRFI70wZKCXTcAz2ixmFCYd3elBtMtHw/o2j9dUsIDNZAA6c8sJqa6FNh9Y3gF9E/ww3hi3o6iTw7xZdg6wLiG+hUY0K58Yu8VCymfPoUHmzZDnYnQ8sW7vF7Ex7BVLyD1tx4FV8/gAAA==)">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-081" aria-label="Add Smoke Waterfall to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -232,7 +234,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
     </div>
   </article><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-006/" data-action="product" data-value="OR-006" aria-label="View Rain Cloud Humidifier">
-      <img src="/assets/storefront/or-006-01-cover-480.webp" srcset="/assets/storefront/or-006-01-cover-480.webp 480w, /assets/storefront/or-006-01-cover-640.webp 640w, /assets/storefront/or-006-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-006-01-cover-480.webp" srcset="/assets/storefront/or-006-01-cover-480.webp 480w, /assets/storefront/or-006-01-cover-640.webp 640w, /assets/storefront/or-006-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async" style="background:center/cover url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAQBQCdASoYABgAPuVqrlGpJaQiqAgBIByJQBYj5DAsgvpjrixT9Iaq5pDNaufWk3SAAP5bQi2jux5XRT2Oa6XcQ3wAVy8aZZv3vfVBFBcfmfDsWJMccQXd+t0uL6Emdz9IYSQQRz9yZZ3Uap982n3f8eGTOp7K2LGFMDog6Dqqih1nMdxm00pxJGhQPElvr60+HTWkRrLalaFLK8znB3pio6uwqbYRZrs7mmPSwSbQvD+uQqQtzYAA)">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-006" aria-label="Add Rain Cloud Humidifier to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -254,7 +256,7 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
     </div>
   </article><article class="showcase-card">
     <div class="showcase-photo"><a href="/products/or-107/" data-action="product" data-value="OR-107" aria-label="View Anime Motion Frame">
-      <img src="/assets/storefront/or-107-01-cover-480.webp" srcset="/assets/storefront/or-107-01-cover-480.webp 480w, /assets/storefront/or-107-01-cover-640.webp 640w, /assets/storefront/or-107-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async">
+      <img src="/assets/storefront/or-107-01-cover-480.webp" srcset="/assets/storefront/or-107-01-cover-480.webp 480w, /assets/storefront/or-107-01-cover-640.webp 640w, /assets/storefront/or-107-01-cover-1280.webp 1280w" sizes="min(42vw, 245px)" alt="" loading="eager" decoding="async" style="background:center/cover url(data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAABQBgCdASoYABoAPuVorFGpJaQiqAgBIByJbACdMoMzG0nI5sS1S3SFYtLHh1nJNoMI4a5xxVugAcblAAD6Ruu8ujy4JbSEFCWVPZP2QxSer9oWp8EmpSALtrFglBjLwxS8y288IsxTAKnfOeDNPYBn7atNdpqHIkpKHP4p9RX6Udgr3uSnreB1BHiqCGdBXJSE77zJ3ZXW5RZDgH1k0zBQ1rdWUxcZhT0G6HifgB6z0jZHEBS9NgwGbbeAuQbJghltfLSXmBD01DncgPts/j3DNdJPHSeNwlKgvI+HL71sb84vvIxvsQGyLyNBTK1icm6+qhDAm1VHwvbIE+hOj/o6W9+veDyDifMAAA==)">
     </a>
 
       <button type="button" class="icon-button quick-cart" data-action="quick-add" data-value="OR-107" aria-label="Add Anime Motion Frame to cart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
@@ -3783,6 +3785,6 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
 <script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=0d0ae735499f"></script>
+<script type="module" src="./src/app.js?v=220acae2f5fd"></script>
 </body>
 </html>

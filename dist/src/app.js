@@ -1,4 +1,4 @@
-import { changeTab, slideRoute, cancelRouteSlide, pop, moveFilter, revealRoute, stopRouteMotion } from './craft.js?v=motion-231';
+import { changeTab, slideRoute, cancelRouteSlide, pop, moveFilter, revealRoute, stopRouteMotion } from './craft.js?v=motion-232';
 import { openingActive, openingReady, openingFailed } from './intro.js?v=230';
 import { mountOrderCarousel, showCarouselOrder } from './order-carousel.js';
 import { motionEnabled as shopMotion } from './page-motion.js';
@@ -15,7 +15,7 @@ import { animateOrderSuccess, orderSuccessPage, orderDisplayId } from './success
 import './hero.js?v=230';
 import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoSummary } from './checkout.js';
 import { cartPage, promoCode, isPromoCode } from './cart.js';
-import { button, detail, hub, image, money, results } from './views.js?v=230';
+import { button, detail, hub, image, money, results, warmListing } from './views.js?v=232';
 
 import { sandbox, live, codOnly } from './payment-mode.js';
 import { mountPayment, pendingAttempt } from './cashfree.js';
@@ -175,12 +175,41 @@ function shownProducts() {
   return list;
 }
 
-function renderResults() {
+const idle = callback => window.requestIdleCallback
+  ? window.requestIdleCallback(callback,{timeout:100})
+  : setTimeout(callback,32);
+const pendingGrids = new WeakMap();
+function fillGrid(grid) {
+  const next = pendingGrids.get(grid);
+  if (!next || next.scheduled) return;
+  next.scheduled = true;
+  idle(() => {
+    next.scheduled = false;
+    if (!grid.isConnected) return; // Retained tabs resume on reattachment.
+    const {html,done} = next();
+    const fragment = document.createRange().createContextualFragment(html);
+    if (state.cart.length) syncQuickCart(fragment);
+    grid.append(fragment);
+    if (done) {
+      pendingGrids.delete(grid);
+      grid.removeAttribute('aria-busy');
+    } else fillGrid(grid);
+  });
+}
+
+function renderResults(progressive = false) {
   const target = document.querySelector('#results');
   if (target) {
     const opened = state.tab === 'Orders' ? [...target.querySelectorAll('.history-card details[open]')].map(section => section.closest('article').id) : [];
     const activeOrder = target.querySelector('.cylinder-detail:not([hidden])')?.id;
-    target.innerHTML = results(state, shownProducts(), products);
+    let next;
+    target.innerHTML = results(state, shownProducts(), products, progressive ? batch => { next = batch; } : null);
+    if (next) {
+      const grid = target.querySelector('.showcase-grid');
+      grid.setAttribute('aria-busy','true');
+      pendingGrids.set(grid,next);
+      requestAnimationFrame(() => fillGrid(grid));
+    }
     mountOrderCarousel(target, activeOrder);
     for (const id of opened) {
       const details = document.getElementById(id)?.querySelector('details');
@@ -350,7 +379,7 @@ function animateDock(previousIndicator) {
   indicator.addEventListener('animationend', () => nav.classList.remove('dock-travel'), {once:true});
 }
 
-function render({restore = false, preservePromo = false, reuseInitialMarkup = false, sharedProduct = false, retainedPage = null} = {}) {
+function render({progressive = false, restore = false, preservePromo = false, reuseInitialMarkup = false, sharedProduct = false, retainedPage = null} = {}) {
   stopRouteMotion();
   unmountPayment?.();
   unmountPayment = undefined;
@@ -424,6 +453,7 @@ function render({restore = false, preservePromo = false, reuseInitialMarkup = fa
   } else {
     if (retainedPage && retainedPage.dataset.tab === state.tab && !state.showSaved) {
       app.replaceChildren(retainedPage);
+      fillGrid(retainedPage.querySelector('.showcase-grid'));
       refreshCartBadge();
       syncQuickCart();
       if (!state.unread) app.querySelector('.bell i')?.remove();
@@ -435,7 +465,7 @@ function render({restore = false, preservePromo = false, reuseInitialMarkup = fa
       app.innerHTML = hub(state, cartCount());
       app.querySelector('#query').value = state.query;
       app.querySelector('.hero')?.classList.toggle('search-hidden', Boolean(state.query));
-      renderResults();
+      renderResults(progressive);
     }
   }
   const screen = (order && "order-success") || product?.id || (inPayment() ? "payment" : inCheckout() ? "checkout" : inCart() ? "cart" : state.started ? state.tab : "intro");
@@ -636,7 +666,7 @@ function chooseTab(value) {
   else history.pushState({tab:value}, '', url);
   persist();
   restoreInstantScroll(0);
-  render({retainedPage:takeBrowse('tab:' + value)});
+  render({progressive:true,retainedPage:takeBrowse('tab:' + value)});
 }
 
 function rowFor(product) {
@@ -688,15 +718,15 @@ function refreshCartBadge() {
   }
 }
 
-function syncQuickCart() {
-  app.querySelectorAll('.quick-cart[data-action="quick-add"]').forEach(control => {
+function syncQuickCart(root = app) {
+  root.querySelectorAll('.quick-cart[data-action="quick-add"]').forEach(control => {
     const product = find(control.dataset.value);
     if (!product) return;
     const added = state.cart.some(row => row.id === product.id && (row.color ?? null) === (product.colors[0] ?? null) && row.quickAdded);
     control.setAttribute('aria-pressed', String(added));
     control.setAttribute('aria-label', added ? `Remove ${product.name} from cart` : `Add ${product.name} to cart`);
   });
-  const detailCart = app.querySelector('.detail-add');
+  const detailCart = root.querySelector('.detail-add');
   if (detailCart) {
     const product = find(detailCart.dataset.value);
     if (!product) return;
@@ -1275,7 +1305,11 @@ function scheduleHeadingFit() {
     for (const title of titles) { title.style.removeProperty('font-size'); title.style.removeProperty('white-space'); }
     for (const title of titles) {
       if (!title.clientWidth) continue;
-      let size = parseFloat(getComputedStyle(title).fontSize);
+      if (title.scrollWidth <= title.clientWidth) continue;
+      // Estimate once before fine tuning to avoid repeated forced layouts.
+      const initial = parseFloat(getComputedStyle(title).fontSize);
+      let size = Math.max(12, Math.ceil(2 * initial * title.clientWidth / title.scrollWidth) / 2);
+      title.style.fontSize = size + 'px';
       while (title.scrollWidth > title.clientWidth && size > 12) {
         size = Math.max(12, size - .5);
         title.style.fontSize = size + 'px';
@@ -1346,6 +1380,19 @@ document.addEventListener('orrion-product-transition-end',applyInventory);
 window.addEventListener('hashchange',applyInventory);
 window.addEventListener('popstate',applyInventory);
 dialog.addEventListener('close',applyInventory);
+
+// Warm only the first two rows during quiet time on fast connections.
+if (app.querySelector('.home-page') && !navigator.connection?.saveData &&
+    !/2g|3g/.test(navigator.connection?.effectiveType)) {
+  const warmProducts = () => idle(async () => {
+    for (let i = 0; i < 4; i += 2) {
+      if (document.hidden || !app.querySelector('.home-page')) return;
+      await Promise.all(products.slice(i,i+2).map(warmListing));
+    }
+  });
+  if (document.readyState === 'complete') warmProducts();
+  else window.addEventListener('load',warmProducts,{once:true});
+}
 
 // Warm the signed-out backdrop once the visible page has finished loading.
 if (!navigator.connection?.saveData && !readStorage('orrion-auth')) {
