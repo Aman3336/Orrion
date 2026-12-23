@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { siteHeader, button, image, money, checkoutProgress } from './views.js';
 import { checkoutPricing } from './pricing.js';
 export { checkoutPricing };
-import { sandbox } from './payment-mode.js';
+import { sandbox, live } from './payment-mode.js';
 
 const paymentMethods = [
   ['card','card','Credit / Debit Card'],
@@ -31,9 +31,10 @@ export function promoSummary(promo, savings) {
     <button type="button" class="promo-apply" data-action="checkout-promo" aria-expanded="false">${promo ? 'Edit ' + icon('edit') : 'Apply ' + icon('arrow')}</button>`;
 }
 
-export function checkoutAddressForm({name,street,city,pin}) {
+export function checkoutAddressForm({name,street,city,pin,phone}) {
   return `<form id="checkout-address-form" class="checkout-address-form">
         <label>Full name<input name="name" autocomplete="name" maxlength="70" value="${escape(name)}" required></label>
+        ${live ? `<label>Mobile number<input type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" maxlength="10" value="${escape(phone)}" required></label>` : ''}
         <label>Street address<input name="street" autocomplete="street-address" maxlength="140" value="${escape(street)}" required></label>
         <label>City / State<input name="city" autocomplete="address-level2" maxlength="100" value="${escape(city)}" required></label>
         <label>PIN code<input name="pin" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" value="${escape(pin)}" required></label>
@@ -163,9 +164,10 @@ export function paymentPage(method, total) {
         <span class="payment-glyph">${icon(glyph)}</span>
         <h1 class="orrion-title" tabindex="-1">Pay with ${label}</h1>
         <p class="payment-amount"><span>Order total</span><strong>${money(total)}</strong></p>
-        ${sandbox ? `<p class="payment-demo" role="status">Cashfree sandbox · Use test payment details only. No money will be charged.</p>
+        ${sandbox || live ? `<p class="payment-demo" role="status">${live ? 'Pay securely on Cashfree. Return here to check your payment.' : 'Cashfree sandbox · Use test payment details only. No money will be charged.'}</p>
+        ${live ? '<a class="success-track payment-signin" href="/account/" hidden>Sign in to continue</a>' : ''}
         <a class="success-track cashfree-link" target="_blank" rel="noopener noreferrer" hidden>Open Cashfree ${icon('arrow')}</a>
-        <button type="button" class="success-track">Create test link ${icon('arrow')}</button>` : `
+        <button type="button" class="success-track">${live ? 'Continue to Cashfree' : 'Create test link'} ${icon('arrow')}</button>` : `
         <p class="payment-demo">Demo payment. No money will be charged and no payment details are needed.</p>
         <button type="button" class="success-track" data-action="confirm-payment">Confirm demo payment ${icon('arrow')}</button>`}
       </section>

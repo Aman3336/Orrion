@@ -17,7 +17,7 @@ import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoS
 import { cartPage, promoCode, isPromoCode } from './cart.js';
 import { button, detail, hub, image, money, results } from './views.js?v=230';
 
-import { sandbox } from './payment-mode.js';
+import { sandbox, live } from './payment-mode.js';
 import { mountPayment, pendingAttempt } from './cashfree.js';
 
 const app = document.querySelector('#app');
@@ -35,9 +35,9 @@ const find = id => typeof id === 'string' ? productsById.get(id.toLowerCase()) :
 const key = 'orrion-shop-v1';
 const defaults = {
   started:false, favorites:[], orders:[], unread:true,
-  cart:[{id:'moon',color:'Warm Amber',quantity:1},{id:'projector',color:'Sand',quantity:1}],
+  cart:live ? [] : [{id:'moon',color:'Warm Amber',quantity:1},{id:'projector',color:'Sand',quantity:1}],
 };
-const cartKey = 'orrion-cart-v1';
+const cartKey = live ? 'orrion-live-cart-v1' : 'orrion-cart-v1';
 function readStorage(storageKey) {
   try { return JSON.parse(localStorage.getItem(storageKey)); }
   catch { return null; }
@@ -48,7 +48,7 @@ function readSessionCart() {
   catch { return null; }
 }
 function storedCart() {
-  return [readSessionCart(),readStorage(cartKey),readStorage(key)?.cart].find(Array.isArray);
+  return [readSessionCart(),readStorage(cartKey),live ? undefined : readStorage(key)?.cart].find(Array.isArray);
 }
 function readCart(fallback) {
   return (storedCart() ?? fallback).flatMap(item => {
@@ -63,9 +63,9 @@ const state = {
   tab:browseTab(location.pathname) ?? 'Home', query:'', category:'', showSaved:false,
   color:0, frame:0, quantity:1, ordersLoading:true,
 };
-const addressFields = ['name','street','city','pin'];
+const addressFields = ['name','street','city','pin',...(live ? ['phone'] : [])];
 const savedAddress = state.deliveryAddress;
-if (!addressFields.every(field => typeof savedAddress?.[field] === 'string' && savedAddress[field].trim())
+if (!addressFields.filter(field=>field!=='phone').every(field => typeof savedAddress?.[field] === 'string' && savedAddress[field].trim())
   || !/^[1-9][0-9]{5}$/.test(savedAddress.pin)) state.deliveryAddress = {};
 const persist = () => {
   const {started,favorites,orders,unread,deliveryAddress} = state;
@@ -112,7 +112,7 @@ const orderItems = () => checkoutDraft.items ?? visibleCart();
 const checkoutPromo = () => checkoutDraft.items === null ? activePromo : checkoutDraft.promo;
 let activePromo = '';
 let unmountPayment;
-if (sandbox && inPayment()) {
+if ((sandbox || live) && inPayment()) {
   const saved = pendingAttempt()?.details;
   if (saved && Array.isArray(saved.items) && saved.items.every(item=>find(item?.id)) &&
       ['card','upi','wallet'].includes(saved.method)) {
@@ -375,7 +375,7 @@ function render({restore = false, preservePromo = false, reuseInitialMarkup = fa
   } else if (inPayment()) {
     const {total} = checkoutPricing(orderItems(),find,checkoutPromo(),checkoutDraft.delivery);
     app.innerHTML = paymentPage(checkoutDraft.payment,total);
-    if (sandbox) {
+    if (sandbox || live) {
       const details = {
         items:orderItems().map(({id,quantity,color})=>({id,quantity,color:color ?? null})),
         method:checkoutDraft.payment, delivery:checkoutDraft.delivery, promo:checkoutPromo(),
@@ -390,7 +390,7 @@ function render({restore = false, preservePromo = false, reuseInitialMarkup = fa
           persistCart();
         }
         showConfirmation(order.number);
-      });
+      },checkoutDraft.address);
     }
   } else if (inCheckout()) {
     const ticket = preservePromo && app.querySelector('.checkout-ticket');
@@ -560,7 +560,7 @@ function runButtonMotion(control, duration, onDone = () => {}) {
 
 function continueCheckout(control) {
   if (!inCheckout() || !orderItems().length || app.querySelector('.checkout-place.is-in-motion')) return;
-  if (!checkoutDraft.address.name) {
+  if (!checkoutDraft.address.name || (live && !/^[6-9]\d{9}$/.test(checkoutDraft.address.phone))) {
     resumePaymentAfterAddress = true;
     actions['edit-address']();
     return;
@@ -873,7 +873,7 @@ const actions = {
       render();
     }
   },
-  'confirm-payment': () => { if (!sandbox && inPayment()) completeOrder(); },
+  'confirm-payment': () => { if (!sandbox && !live && inPayment()) completeOrder(); },
   'checkout-promo': (_value, control) => openPromoEditor(control.form),
   'copy-order': async value => {
     const id = orderDisplayId(value);
@@ -971,6 +971,7 @@ setInterval(()=>{ if(state.tab==='Orders' && !document.hidden) void refreshOrder
 
 async function completeOrder() {
   const items = orderItems();
+  if (live && checkoutDraft.payment !== 'cod') return;
   if (submittingOrder || !items.length || !checkoutDraft.address.name) return;
   if (checkoutDraft.payment === 'cod' ? !inCheckout() : !inPayment()) return;
   submittingOrder=true;
@@ -982,6 +983,11 @@ async function completeOrder() {
   try { if (!sandbox) remote=await submitCustomerOrder({...payload,request_key:checkoutRequest.id}); }
   catch(error) { announce(error.message); render(); return; }
   finally { submittingOrder=false; }
+  if (live && !remote) {
+    announce('Sign in before placing an order.');
+    render();
+    return;
+  }
   checkoutRequest=undefined;
   const number=remote?.number ?? String(1001 + state.orders.filter(order=>!order.status).length);
   state.orders.unshift(remote ?? {
@@ -990,6 +996,11 @@ async function completeOrder() {
     createdAt: new Date().toISOString(),
     items: items.map(item => ({id:item.id,name:find(item.id).name,quantity:item.quantity})),
   });
+  if (live && checkoutDraft.items === null && !refreshCart()) {
+    state.cart = state.cart.filter(item=>!find(item.id));
+    activePromo='';
+    persistCart();
+  }
   showConfirmation(number);
 }
 function showConfirmation(number) {

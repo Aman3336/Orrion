@@ -23,6 +23,7 @@ export function productImage(value) {
 }
 
 const payments = {
+  cashfree:'Paid via Cashfree',
   cod:'Cash on delivery',
   card:'Card · demo payment',
   upi:'UPI · demo payment',

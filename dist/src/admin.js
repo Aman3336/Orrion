@@ -271,9 +271,9 @@ function showOrder(id) {
   dialog.innerHTML=`<button type="button" data-action="close" aria-label="Close">×</button>
     <h2>${orderCode(order.id)}</h2><p>${date(order.created_at)} · ${esc(order.status)}</p>
     <div class="admin-list">${order.items.map(item=>`<article>${cleanMedia(item.image)?`<img src="${esc(item.image)}" alt="">`:''}<span>${esc(item.name)} · ×${Number(item.quantity)}</span><b>${money(item.price)}</b></article>`).join('')}</div>
-    <h3>Customer details</h3><dl class="admin-info">${field('Account holder',customer?.name||address.name)}${field('Mobile number',customer?.phone)}
+    <h3>Customer details</h3><dl class="admin-info">${field('Account holder',customer?.name||address.name)}${field('Mobile number',address.phone||customer?.phone)}
     ${field('Email',customer?.email)}${field('Delivery address',[address.street,address.city,address.pin].join(', '))}
-    ${field('Payment type',({cod:'Cash on delivery',card:'Card (demo)',upi:'UPI (demo)',wallet:'Wallet (demo)'})[order.payment])}</dl>
+    ${field('Payment type',({cashfree:'Paid via Cashfree',cod:'Cash on delivery',card:'Card (demo)',upi:'UPI (demo)',wallet:'Wallet (demo)'})[order.payment])}${order.payment==='cashfree'?field('Payment link ID',address.link)+field('Delivery',address.delivery):''}</dl>
     <form data-form="status"><label>Order status<select name="status" required><option value="">Choose status</option>
     ${statuses.map(value=>`<option ${value===order.status?'selected':''}>${value}</option>`).join('')}</select></label><button type="submit">Save</button><p data-dialog-status role="status"></p></form>`;
   if(!dialog.open)dialog.showModal();

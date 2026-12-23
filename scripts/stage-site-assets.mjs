@@ -9,6 +9,12 @@ for (const name of [
 ]) {
   await cp(new URL(name, dist), new URL(name, target), {recursive:true});
 }
-if (process.env.VERCEL_ENV === 'preview') {
-  await writeFile(new URL('src/payment-mode.js', target), 'export const sandbox = true;\n');
+const sandbox = process.env.VERCEL_ENV === 'preview';
+const live = process.env.VERCEL_ENV === 'production' && process.env.CASHFREE_ENV === 'production';
+if (live && (!process.env.CASHFREE_APP_ID || !process.env.CASHFREE_SECRET_KEY ||
+    /^(TEST|cfsk_ma_test_)/i.test(process.env.CASHFREE_SECRET_KEY) ||
+    !/^[a-f0-9]{64}$/.test(process.env.ORRION_PAYMENT_TOKEN))) {
+  throw Error('Live payment configuration is incomplete');
 }
+await writeFile(new URL('src/payment-mode.js',target),
+  `export const sandbox = ${sandbox};\nexport const live = ${live};\n`);

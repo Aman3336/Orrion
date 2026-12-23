@@ -6,6 +6,7 @@ export const orderDisplayId = number => '#ORR' + number;
 export function orderSuccessPage(order) {
   const test = order.sandbox === true;
   const cod = order.payment === 'cod';
+  const paid = order.payment === 'cashfree';
   const itemCount = order.items.reduce((total, item) => total + item.quantity, 0);
   return `<main class="order-success">
     <div class="success-scene">
@@ -25,12 +26,12 @@ export function orderSuccessPage(order) {
       <span class="success-mark">${icon('check')} ${test ? (cod ? 'Test checkout' : 'Cashfree sandbox') : 'Order confirmed'}</span>
       <div class="success-heading">
         <h1 class="orrion-title" tabindex="-1">${test ? (cod ? 'Test order placed' : 'Test payment verified') : 'Order placed'}</h1>
-        <p>${test ? 'No money was charged. This test order will not ship.' : cod ? 'Payment is due on delivery.' : 'Your demo payment has been confirmed.'}</p>
+        <p>${test ? 'No money was charged. This test order will not ship.' : cod ? 'Payment is due on delivery.' : paid ? 'Cashfree confirmed your payment.' : 'Your demo payment has been confirmed.'}</p>
       </div>
       <dl class="success-details">
         <div>${icon('bag')}<dt>Order ID</dt><dd>${orderDisplayId(order.number)}</dd>${button('copy','Copy order ID','copy-order',order.number)}</div>
         ${test ? '' : `<div>${icon('truck')}<dt>Estimated delivery</dt><dd>4–5 days</dd></div>`}
-        <div>${icon('card')}<dt>Payment status</dt><dd>${test ? (cod ? 'Test COD · No payment due' : 'Test payment confirmed') : cod ? 'Pay on delivery' : 'Demo payment confirmed'}</dd></div>
+        <div>${icon('card')}<dt>Payment status</dt><dd>${test ? (cod ? 'Test COD · No payment due' : 'Test payment confirmed') : cod ? 'Pay on delivery' : paid ? 'Paid via Cashfree' : 'Demo payment confirmed'}</dd></div>
       </dl>
     </section>
     <footer class="success-footer">
