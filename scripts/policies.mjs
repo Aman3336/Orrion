@@ -114,9 +114,42 @@ Check the label and condition of the package. If the seal is damaged, photograph
 If tracking says delivered but you have not received the parcel, check with household members, reception or building security. Then report the missing parcel with the delivery time and any courier reference. For a damaged, wrong or incomplete item, see our refund and replacement policy.`,
 };
 
+// Small engraved illustrations share one set of rings and metallic strokes.
+const artwork = {
+  'privacy-policy': `<path fill="url(#enamel)" d="M100 41Q122 56 146 59V93Q146 130 100 157Q54 130 54 93V59Q78 56 100 41Z"/>
+    <path opacity=".6" stroke-width="1" d="M100 49Q119 61 139 65V93Q139 125 100 149Q61 125 61 93V65Q81 61 100 49Z"/>
+    <rect x="80" y="90" width="40" height="31" rx="6"/><path d="M88 90v-9a12 12 0 0 1 24 0v9M100 104v6"/><circle cx="100" cy="103" r="2" fill="#ffda92"/>`,
+  'terms-and-conditions': `<path fill="url(#enamel)" d="M65 46h57l19 19v81H65z"/><path d="M122 46v20h19M78 70h27M78 84h44M78 97h28M78 132c16-23 4 10 19-3l6 3"/>
+    <path fill="url(#enamel)" d="M110 128l4-17 36-43q4-5 10 0t1 10l-36 44z"/><path d="M114 111l11 11m18-44 11 10"/>`,
+  'refund-and-replacement': `<path fill="url(#enamel)" d="M100 62l39 20v39l-39 21-39-21V82z"/><path d="M61 82l39 21 39-21m-39 21v39m-20-70 39 21v13"/>
+    <path d="M42 111a59 59 0 0 1 94-58m-15 1 16-1-3-16m24 52a59 59 0 0 1-94 58m15-1-16 1 3 16"/>`,
+  'payment-and-delivery': `<path fill="url(#enamel)" d="M47 65h72v58H47zm72 16h21l19 23v19h-40z"/>
+    <path d="M134 81v23h25M64 81h29m-29 11h16M33 102h27M38 111h15"/>
+    <circle fill="url(#enamel)" cx="71" cy="125" r="11"/><circle fill="url(#enamel)" cx="138" cy="125" r="11"/><path d="M69 125h4m63 0h4"/>`,
+};
+
+function emblem(slug) {
+  return `<svg class="emblem" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="url(#foil)" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="foil" x2="1" y2=".8"><stop stop-color="#ffecb8"/><stop offset=".35" stop-color="#e8a96a"/><stop offset=".6" stop-color="#fff2c7"/><stop offset="1" stop-color="#ce8449"/></linearGradient>
+    <linearGradient id="enamel" x2=".6" y2="1"><stop stop-color="#aa4f4b"/><stop offset="1" stop-color="#460d21"/></linearGradient>
+    <path id="star" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8" fill="#ffe5ab" stroke="none"/>
+  </defs>
+  <circle cx="100" cy="100" r="84" opacity=".68" stroke-width=".65"/>
+  <circle cx="100" cy="100" r="76" opacity=".58" stroke-dasharray="1 5"/>
+  <ellipse cx="100" cy="100" rx="110" ry="58" transform="rotate(-36 100 100)" stroke-width=".65" opacity=".5"/>
+  <use href="#star" x="34" y="48"/><use href="#star" x="156" y="163"/><use href="#star" x="183" y="84"/>
+  <g stroke-width="2.6">${artwork[slug]}</g></svg>`;
+}
+
+const number = i => String(i+1).padStart(2,'0');
+
 export function policyPage([slug,title],origin) {
   const [intro,...sections] = copy[slug].split('\n\n');
   const parts = sections.map(section=>section.split('\n'));
+  const headings = [...parts.map(([heading])=>heading),'Contact and complaints'];
+  const labels = ['Privacy','Terms','Returns','Delivery'];
+  const split = title.lastIndexOf(' ');
   return `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -125,21 +158,41 @@ export function policyPage([slug,title],origin) {
 <title>${title} | ORRION</title>
 <link rel="canonical" href="${origin}/${slug}/">
 <link rel="icon" href="/assets/orrion-icon.svg">
+<link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/policies.css">
 <link rel="stylesheet" href="/src/footer.css">
+<script defer src="/src/policy-reader.js"></script>
 </head>
 <body id="top">
-<header><a href="/?shop=1" aria-label="ORRION home"><img alt="ORRION" src="/assets/orrion-lockup.svg" width="130" height="32"></a><a href="/orders/">My orders</a></header>
+<header class="mast wrap">
+<a href="/?shop=1" aria-label="Back to shop"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Shop</span></a>
+<a href="/?shop=1" aria-label="ORRION home"><img alt="ORRION" src="/assets/orrion-lockup.svg" width="130" height="32"></a>
+<a href="/orders/" aria-label="My orders"><span>My orders</span><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg></a>
+</header>
 <main>
-<div class="intro"><small>ORRION &nbsp; / &nbsp; Customer care</small>
-<h1>${title}</h1><p>${intro}</p></div>
-<nav aria-label="Contents"><h2>On this page</h2><ol>${parts.map(([name],i)=>`<li><a href="#section-${i+1}">${name}</a></li>`).join('')}</ol></nav>
-${parts.map(([name,...lines],i)=>`<section id="section-${i+1}"><h2>${name}</h2>${lines.map(line=>`<p>${line}</p>`).join('')}</section>`).join('\n')}
-<section id="contact"><h2>Contact and complaints</h2>
+<div class="banner"><div class="wrap">
+<div><div class="eyebrow">Customer care</div>
+<h1>${title.slice(0,split)} <em>${title.slice(split+1)}</em></h1>
+</div>
+${emblem(slug)}
+</div></div>
+<nav class="switcher wrap" aria-label="Choose a policy">${policies.map(([path,name],i)=>`<a href="/${path}/" aria-label="${name}"${path===slug?' aria-current="page"':''}>${labels[i]}</a>`).join('')}</nav>
+<div class="reader wrap">
+<aside>
+<button type="button" hidden aria-expanded="false" aria-controls="contents"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>On this page<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<nav id="contents" aria-label="On this page"><div class="eyebrow">On this page</div>
+${headings.map((name,i)=>`<a href="#${i===parts.length?'contact':'section-'+(i+1)}"><span>${number(i)}</span>${name}</a>`).join('\n')}
+</nav>
+</aside>
+<article>
+<p class="intro">${intro}</p>
+${parts.map(([name,...lines],i)=>`<section id="section-${i+1}" tabindex="-1"><h2><span aria-hidden="true">${number(i)}</span>${name}</h2>${lines.map(line=>`<p>${line}</p>`).join('')}</section>`).join('\n')}
+<section id="contact" tabindex="-1"><h2><span aria-hidden="true">${number(parts.length)}</span>Contact and complaints</h2>
 <address>ORRION<br>Sector 16, Delhi, India<br><a href="mailto:weorrion@proton.me">weorrion@proton.me</a></address>
 <p>For a complaint, put “Grievance” in the subject and describe the issue and the outcome you seek. Include your order number if relevant. India’s e-commerce rules require acknowledgement of a consumer complaint within 48 hours and redress within one month of receipt.</p>
 <p>For independent assistance, visit the <a href="https://consumerhelpline.gov.in/public/">National Consumer Helpline</a> or call <a href="tel:1915">1915</a>.</p>
 </section>
+</article></div>
 </main>
 ${storefrontFooter(slug)}
 </body></html>\n`.replaceAll('email weorrion@proton.me','email <a href="mailto:weorrion@proton.me">weorrion@proton.me</a>');

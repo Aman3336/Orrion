@@ -1,5 +1,5 @@
 {
-  "dist/index.html": "3d9e9f3e3aa2171575b22d5e7e93fba0b6e6caa8547a2a7c35064e48696a2a5e",
+  "dist/index.html": "527587f6b3b5ba972e6bca55c8bda40f59d911666e9ad9666296c65a16f94e05",
   "dist/src/styles.css": "827369464d5e6728d15c3f0ac35b5cfa2e3206ad61466f57b6640aab022b957f",
   "dist/src/views.js": "63b742ecb278d3ea7e2f9bd5077362ccb926208a969983cf4e6201f63dbb5fc2",
   "dist/src/icons.js": "479d6e36f66328672de2f07a13bcf2052205da7217a157a4beb894f47594ef7c",
@@ -182,12 +182,13 @@
   "dist/assets/auth-signin-autumn.webp": "c7c0d14a283c12d6917ecd9377d9384f50d9443b5c8a7ead3375c821878dba6e",
   "dist/assets/auth-signup-autumn.webp": "e981b826d8eec262b33b4deaedca480d4a16cb337ba4d5aea3dba2f5c0ce8f04",
   "dist/src/auth-viewport.js": "b415333704364203ca3c3c8cb7bc42b67dd98a5d7c6020f937eb6232d1dd6f02",
-  "dist/orders/index.html": "4ac824b87d3dc19d162625a8a905524ff02002bf92afacda94f5d9a7c181c144",
+  "dist/orders/index.html": "07485c7489be1f301af9f56f217dac64db1b70d53e41159549f86d64e366163f",
   "dist/src/craft.js": "5de237dd391b4ab294c0398803c59eeebb946286204728820ba00202a495096e",
   "dist/assets/maple-access.webp": "7f6e2f285a8bc62afdb421271553415e02c46b2705b1c5f71abd16ae078ead67",
-  "dist/src/policies.css": "60d41e2c802e41b8a4ee6781d8e5416b775d2cabd9669de1a409da337f3b254b",
+  "dist/src/policies.css": "034100e17a9bd2c0cde45f9f19dfc40f59c737ca04185b14e4851d038208982f",
   "dist/src/policy-links.js": "355ecaccbdce58b85d62a001c0b5dfe96ec0b605a5b42fafad6339198c876bba",
-  "scripts/policies.mjs": "2cdef2c6dfd77b928178cdebf87262f8789cdfb46beae15cf9aaa05e1a5a05d1",
+  "scripts/policies.mjs": "679db8a392f53938ebdbdab0c89942fd430d8db6af685d02d760601021d6bb5a",
   "dist/src/footer.css": "c2168bd5bf96d820bfa7cf1465574163fbb11df3ee0c36a4ddadb70b238f143a",
-  "dist/src/footer.js": "d8183f9fc49996d2818e472f4088446ffc936023af609005bb460319db17f0a4"
+  "dist/src/footer.js": "d8183f9fc49996d2818e472f4088446ffc936023af609005bb460319db17f0a4",
+  "dist/src/policy-reader.js": "9d086b3dfda6477f282077c44d0e994569ae87bd50fd523979745e97bbec2900"
 }
