@@ -3,7 +3,8 @@
 // https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
 // https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0
 // https://consumerhelpline.gov.in/public/
-import { policies, policyLinks } from '../dist/src/policy-links.js';
+import { storefrontFooter } from '../dist/src/footer.js';
+import { policies } from '../dist/src/policy-links.js';
 
 const copy = {
 'privacy-policy': `You can browse ORRION without signing in. When you create an account, save a favourite or place an order, different parts of the store use different information. This page explains what stays in your browser, what goes to our service providers and how to make a privacy request.
@@ -125,6 +126,7 @@ export function policyPage([slug,title],origin) {
 <link rel="canonical" href="${origin}/${slug}/">
 <link rel="icon" href="/assets/orrion-icon.svg">
 <link rel="stylesheet" href="/src/policies.css">
+<link rel="stylesheet" href="/src/footer.css">
 </head>
 <body id="top">
 <header><a href="/?shop=1" aria-label="ORRION home"><img alt="ORRION" src="/assets/orrion-lockup.svg" width="130" height="32"></a><a href="/orders/">My orders</a></header>
@@ -137,9 +139,9 @@ ${parts.map(([name,...lines],i)=>`<section id="section-${i+1}"><h2>${name}</h2>$
 <address>ORRION<br>Sector 16, Delhi, India<br><a href="mailto:weorrion@proton.me">weorrion@proton.me</a></address>
 <p>For a complaint, put “Grievance” in the subject and describe the issue and the outcome you seek. Include your order number if relevant. India’s e-commerce rules require acknowledgement of a consumer complaint within 48 hours and redress within one month of receipt.</p>
 <p>For independent assistance, visit the <a href="https://consumerhelpline.gov.in/public/">National Consumer Helpline</a> or call <a href="tel:1915">1915</a>.</p>
-<a href="#top">Back to top</a></section>
+</section>
 </main>
-<footer>${policyLinks(slug)}<a href="/?shop=1">Return to ORRION</a></footer>
+${storefrontFooter(slug)}
 </body></html>\n`.replaceAll('email weorrion@proton.me','email <a href="mailto:weorrion@proton.me">weorrion@proton.me</a>');
 }
 export { policies };

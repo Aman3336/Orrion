@@ -1,4 +1,4 @@
-import { policyLinks } from './policy-links.js';
+import { storefrontFooter } from './footer.js';
 import {live,codOnly} from './payment-mode.js';
 import { assetPath, countRatings, escapeHtml, inventoryMedia, listingPhoto } from './inventory-data.js';
 import { browsePaths, categories, descriptionParagraphs, productPath } from './catalogue.js';
@@ -170,19 +170,6 @@ function springHeader(notifications, cartCount) {
     </button>
     <div class="site-actions"><div class="toolbar-actions"><div class="cart-head">${button('cart',`Cart, ${cartCount} items`,'cart')}<span>${cartCount}</span></div></div></div>
   </div>`;
-}
-
-function storefrontFooter() {
-  return `<footer class="orrion-footer">
-    <div class="footer-main"><a class="footer-brand" href="/" data-action="tab" data-value="Home" aria-label="ORRION home"><span class="orrion-lockup" role="img" aria-label="ORRION"></span></a>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="/categories/" data-action="tab" data-value="Categories">Explore</a>
-      <button type="button" data-action="tab" data-value="Orders">Orders</button>
-      <a href="/account/">Account</a>
-    </nav></div>
-    ${policyLinks()}
-    <div class="footer-bottom"><span>© ORRION</span><p class="footer-credit">Designed and Developed By the <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Rynovel</a> ❤️</p></div>
-  </footer>`;
 }
 
 export function hub(state, cartCount) {

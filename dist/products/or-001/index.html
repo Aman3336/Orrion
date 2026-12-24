@@ -31,14 +31,15 @@
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="modulepreload" href="/src/catalogue-live.js?v=231">
 <link rel="modulepreload" href="/src/views.js?v=232">
-<link rel="modulepreload" href="/src/app.js?v=7105768fb729">
+<link rel="modulepreload" href="/src/app.js?v=3032fe884499">
 <script>
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=7105768fb729',location.origin)})).catch(()=>null);
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=3032fe884499',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=7105768fb729">
+<link rel="stylesheet" href="./src/styles.css?v=3032fe884499">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
+<link rel="stylesheet" href="/src/footer.css?v=3032fe884499">
 </head>
 <body>
 
@@ -238,14 +239,37 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
   </article></div></section>
   </div>
     <footer class="orrion-footer">
-    <div class="footer-main"><a class="footer-brand" href="/" data-action="tab" data-value="Home" aria-label="ORRION home"><span class="orrion-lockup" role="img" aria-label="ORRION"></span></a>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="/categories/" data-action="tab" data-value="Categories">Explore</a>
-      <button type="button" data-action="tab" data-value="Orders">Orders</button>
-      <a href="/account/">Account</a>
-    </nav></div>
-    <nav class="policy-links" aria-label="Store policies"><a href="/privacy-policy/" aria-label="Privacy Policy">Privacy</a><a href="/terms-and-conditions/" aria-label="Terms and Conditions">Terms</a><a href="/refund-and-replacement/" aria-label="Refund and Replacement Policy">Refunds & replacements</a><a href="/payment-and-delivery/" aria-label="Payment and Delivery Policy">Payment & delivery</a></nav>
-    <div class="footer-bottom"><span>© ORRION</span><p class="footer-credit">Designed and Developed By the <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Rynovel</a> ❤️</p></div>
+    <div class="footer-signature">
+      <a class="footer-brand" href="/?shop=1" data-action="tab" data-value="Home" aria-label="ORRION home">
+        <img src="/assets/orrion-lockup.svg" width="154" height="37" alt="ORRION" loading="lazy">
+      </a>
+      <p>Viral finds, trending gadgets & gifts</p>
+    </div>
+    <div class="footer-columns">
+      <div><h2>Shop</h2>
+        <nav aria-label="Shop">
+          <a href="/products/" data-action="tab" data-value="Products">All products</a>
+          <a href="/categories/" data-action="tab" data-value="Categories">Categories</a>
+          <a href="/orders/" data-action="tab" data-value="Orders">My orders</a>
+          <a href="/account/">My account</a>
+        </nav>
+      </div>
+      <div><h2>Policies</h2><nav class="policy-links" aria-label="Store policies"><a href="/privacy-policy/" aria-label="Privacy Policy">Privacy</a><a href="/terms-and-conditions/" aria-label="Terms and Conditions">Terms</a><a href="/refund-and-replacement/" aria-label="Refund and Replacement Policy">Refunds & replacements</a><a href="/payment-and-delivery/" aria-label="Payment and Delivery Policy">Payment & delivery</a></nav></div>
+    </div>
+    <div class="footer-care">
+      <div><h2>Customer care</h2>
+        <a href="mailto:weorrion@proton.me">weorrion@proton.me
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <a class="footer-top" href="#top" data-action="back-to-top" aria-label="Back to top">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>
+      </a>
+    </div>
+    <div class="footer-base">
+      <span>© ORRION</span>
+      <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Design & development by <strong>Rynovel</strong></a>
+    </div>
   </footer>
     <div class="detail-actions">
       <button type="button" class="icon-button" aria-label="Save Super Mario Question Block Lamp" data-action="favorite" data-value="OR-001" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20.8 5.9a5.4 5.4 0 0 0-8.8 1 5.4 5.4 0 0 0-8.8-1c-5 5 3.3 11 8.8 15 5.5-4 13.8-10 8.8-15Z"/></svg></button>
@@ -283,6 +307,6 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
 <script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=7105768fb729"></script>
+<script type="module" src="./src/app.js?v=3032fe884499"></script>
 </body>
 </html>

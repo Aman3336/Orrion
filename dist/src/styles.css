@@ -1162,19 +1162,6 @@ dialog[open] { animation: dialog-enter 170ms var(--ease-out) both; }
  .featured-film.film-manual .film-scene img { animation:none; }
  @keyframes orrion-dissolve { from { opacity:.5; } to { opacity:1; } }
 }
-/* A compact, borderless brand footer. */
-.orrion-footer { display:grid; justify-items:center; text-align:center; gap:12px; margin:clamp(28px,8vw,44px) 0 0; padding:32px 6% 26px; background:#682a25; color:#fbf3ec; border-radius:24px 24px 0 0; }
-.footer-brand { display:inline-flex; gap:9px; align-items:center; text-decoration:none; color:#fbf3ec; letter-spacing:.24em; font-size:1.08rem; font-weight:650; min-height:38px; }
-.footer-brand img { width:30px; height:30px; object-fit:contain; }
-.footer-tagline { color:#e6dad3; font-size:.82rem; line-height:1.5; margin:0; }
-.footer-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 20px; margin:3px 0 4px; }
-.footer-links a,.footer-links button { display:inline-flex; align-items:center; min-height:40px; color:#fbf3ec; text-decoration:none; font-size:.82rem; font-weight:550; }
-.footer-links :is(a,button):hover,.footer-credit a:hover { text-decoration:underline; text-underline-offset:4px; }
-.orrion-footer :is(a,button):focus-visible { outline:2px solid #eae0da; outline-offset:3px; border-radius:5px; }
-.footer-bottom { display:grid; gap:6px; color:#e5d8d0; font-size:.72rem; }
-.footer-credit { font-size:.79rem; color:#ebe1db; }
-.footer-credit a { color:#fff; font-weight:750; text-decoration:none; }
-@media(max-width:340px){.footer-links{gap:0 13px}}
  
 /* Horizontal banner gestures leave normal vertical scrolling untouched. */
 orrion-hero { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
@@ -1250,7 +1237,6 @@ orrion-hero .film-scene img { -webkit-user-drag:none; }
 .home-page .spring-top .spring-categories {background:linear-gradient(180deg,#f8d9c6 0%,#fae0d0 45%,#fbf3ec 100%);}
 
 /* Maple spring brand palette: gold hardware, burgundy accents, warm ivory. */
-.footer-brand img {filter:brightness(0) saturate(100%) invert(86%) sepia(25%) saturate(635%) hue-rotate(352deg);}
 .success-art img {filter:sepia(.20) hue-rotate(-30deg) saturate(1.12);}
 
 /* Rich spring shading — stronger maple tones and luminous honey accents. */
@@ -1278,7 +1264,6 @@ orrion-hero .film-scene img { -webkit-user-drag:none; }
 .detail-actions .detail-add[aria-pressed=true],.showcase-photo .quick-cart[aria-pressed=true] {background:#57231f;color:#fff5e7;}
 .order,.panel-button {background:var(--spring-panel);}
 .success-track,.success-footer .success-track {background:var(--spring-gold);color:#3e231a;}
-.orrion-footer {background:var(--spring-maple);}
 @media (hover:hover) {.primary:hover,.spring-shop:hover,.checkout-place:hover {filter:brightness(1.06) saturate(1.1);}}
 
 /* Maple atelier — wine, rosewood and antique copper inspired by the hero. */
@@ -1307,7 +1292,6 @@ body {background:radial-gradient(ellipse at 30% 10%,#f7e6dc,#c18b82 100%) fixed;
 .product-intro .viral,.collection-rating {background:#f3ddd3;color:#741831;border-color:#e6c7bc;}
 .detail-actions .detail-add {background:#f1ded6;color:#741831;border-color:#e6c9bc;}
 .detail-actions .detail-add[aria-pressed=true] {background:var(--spring-maple);color:#ffffff;}
-.orrion-footer {background:url('../assets/maple-watermark.svg') right top / 43% auto no-repeat,url('../assets/maple-watermark.svg') left bottom / 38% auto no-repeat,var(--spring-maple);}
 
 /* Spring canopy and snow surfaces */
 :root {--spring-gold:linear-gradient(115deg,#ffebaa,#ffbd58);--ink:#281823}
@@ -1323,7 +1307,7 @@ body {background:#fcfdff}
 .home-page .spring-top .spring-categories {padding-top:4cqw;background:linear-gradient(#fff1ed,var(--cream) 92%)}
 .home-page .spring-top .spring-categories img {width:86%;height:clamp(57px,17.3cqw,102px)}
 .home-page .spring-top .spring-categories button {color:#391523}
-.receipt-heading::after,.orrion-footer::after {content:"";display:inline-block;width:31px;height:24px;margin-left:6px;background:url('../assets/maple-pair.svg') center/contain no-repeat;vertical-align:middle;pointer-events:none}
+.receipt-heading::after {content:"";display:inline-block;width:31px;height:24px;margin-left:6px;background:url('../assets/maple-pair.svg') center/contain no-repeat;vertical-align:middle;pointer-events:none}
 
 /* The garden sits behind the product layers and stays still during each swap. */
 .home-page .spring-film :is(.film-backdrop, .film-canopy) {
@@ -1916,43 +1900,6 @@ body {background:#fcfdff}
 #app .product-panel .orrion-title { --title-paper: var(--cream); }
 #app .success-heading .orrion-title { --title-line: #ecae8e; color: #fff4e7; }
 
-/* Matte footer extends to the browser edges while links stay in the storefront column. */
-#app .orrion-footer {
-  display: block;
-  margin: clamp(25px, 6vw, 36px) 0 0;
-  padding: 10px 5% 11px;
-  border-radius: 0;
-  background: #573338;
-  box-shadow: 0 0 0 100vmax #573338;
-  clip-path: inset(0 -100vmax);
-  color: #fff6f1;
-}
-#app .hub[data-tab="Orders"] .orrion-footer { display: none; }
-#app .orrion-footer::after { content: none; }
-.footer-main {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 9px;
-}
-#app .footer-brand { font-size: .83rem; letter-spacing: .17em; gap: 5px; min-height: 44px; }
-#app .footer-brand img { width: 23px; height: 23px; }
-#app .footer-links { margin: 0; gap: 0 clamp(7px, 3vw, 18px); }
-#app .footer-links :is(a, button) { min-height: 44px; font-size: .73rem; }
-#app .footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 8px;
-  row-gap: 4px;
-  align-items: center;
-  border-top: 1px solid #fff5ec32;
-  padding-top: 8px;
-  text-align: left;
-}
-#app .footer-credit { font-size: .7rem; }
-
 /* Carry the warm light below the stone through the category rail. */
 .home-page .spring-top {background:#f9dacb}
 .home-page .spring-top .spring-categories {background:linear-gradient(#f9dacb,#fce6dc 54%,var(--cream))}
@@ -2139,7 +2086,6 @@ body {background:#fcfdff}
 #app .hub[data-tab="Orders"] { padding-bottom: calc(91px + env(safe-area-inset-bottom)); }
 #app.footer-in-view .detail-actions { visibility: hidden; }
 #app .hub .orrion-footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-#app .orrion-footer { padding-bottom: max(11px, env(safe-area-inset-bottom)); }
 
 /* The active tab has a shared moving background. */
 #app .nav .dock-indicator {
@@ -2505,7 +2451,6 @@ span.orrion-lockup {
 }
 .product-header span.orrion-lockup,.signin-reference-brand span.orrion-lockup {background:#421d35}
 .home-page .spring-top span.orrion-lockup {width:clamp(135px,39vw,184px);background:#ffdfa1}
-.footer-brand span.orrion-lockup {width:clamp(92px,27vw,125px)}
 .signin-reference-brand span.orrion-lockup {width:clamp(135px,40vw,192px)}
 .admin-brand span.orrion-lockup {width:clamp(105px,30vw,149px)}
 .hub[data-tab="Orders"] span.orrion-lockup {background:#421d35}
@@ -2958,6 +2903,5 @@ html.orrion-opening-active .orrion-opening {
 }
 .checkout-page .policy-links {padding-bottom:10px}
 .delivery-policies {color:#751535;margin-top:10px}
-.orrion-footer .policy-links {color:#fff8ef;width:100%;border-top:1px solid #fff3;padding:5px 0}
 .success-brand {display:block;margin:0 auto 14px;width:fit-content}
 .success-brand span.orrion-lockup {background:white;width:104px;filter:drop-shadow(0 1px 3px #25121b)}

@@ -798,6 +798,10 @@ function dismissPromoOutside(event) {
 }
 
 const actions = {
+  'back-to-top': () => {
+    app.querySelector('.site-header :is(button,a)')?.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  },
   tab: value => value === 'Account' ? chooseTab(value) : changeTab(state.tab, value, () => chooseTab(value)),
   category: (value, control) => {
     const offset = control.parentElement.scrollLeft;
