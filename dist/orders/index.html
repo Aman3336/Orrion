@@ -30,15 +30,44 @@
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="modulepreload" href="/src/catalogue-live.js?v=231">
 <link rel="modulepreload" href="/src/views.js?v=234">
-<link rel="modulepreload" href="/src/app.js?v=495cbc02710c">
+<link rel="modulepreload" href="/src/app.js?v=195c5b38726c">
 <script>
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=495cbc02710c',location.origin)})).catch(()=>null);
+// The static storefront may be usable before live inventory resolves.
+// Retain only cart interactions and replay against the current product controls.
+(() => {
+  const entry = location.href;
+  const pending = [];
+  function remember(event) {
+    const button = event.target.closest('button[data-action]');
+    if (!button || button.disabled || event.defaultPrevented) return;
+    const {action,value} = button.dataset;
+    if (!['color','product-quantity','add','quick-add','cart'].includes(action)) return;
+    if (pending.some(item => item.action === 'cart')) return;
+    if (['add','quick-add'].includes(action) && pending.some(item => item.action === action && item.value === value)) return;
+    pending.push({action,value,label:button.getAttribute('aria-label'),button});
+    button.setAttribute('aria-busy','true');
+  }
+  document.addEventListener('click',remember);
+  window.__orrionCartReady = () => {
+    document.removeEventListener('click',remember);
+    delete window.__orrionCartReady;
+    for (const {action,value,label,button} of pending) {
+      button.removeAttribute('aria-busy');
+      if (entry !== location.href) continue;
+      const control = button.isConnected ? button : Array.from(document.querySelectorAll('#app button[data-action="'+action+'"]'))
+        .find(node => node.dataset.value === value);
+      if (!control || (action === 'color' && control.getAttribute('aria-label') !== label)) break;
+      control.click();
+    }
+  };
+})();
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=195c5b38726c',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=495cbc02710c">
+<link rel="stylesheet" href="./src/styles.css?v=195c5b38726c">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
-<link rel="stylesheet" href="/src/footer.css?v=495cbc02710c">
+<link rel="stylesheet" href="/src/footer.css?v=195c5b38726c">
 </head>
 <body>
 
@@ -110,6 +139,6 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
 <script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=495cbc02710c"></script>
+<script type="module" src="./src/app.js?v=195c5b38726c"></script>
 </body>
 </html>

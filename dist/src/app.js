@@ -1416,3 +1416,4 @@ if (state.tab === 'Orders') {
 }
 if (successRoute()) void refreshOrders().then(()=>{ if(successRoute()&&completedOrder()) render(); });
 if (inCatalogue()) document.querySelector('#catalogue')?.scrollIntoView({behavior:'instant'});
+window.__orrionCartReady?.();

@@ -2947,3 +2947,4 @@ body:has(.floating-cart) #toast {
 @media (prefers-reduced-motion:no-preference) {
   #app .floating-cart .icon-button:active {scale:.92}
 }
+#app button[data-action][aria-busy=true] {opacity:.65;cursor:progress}
