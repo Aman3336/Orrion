@@ -30,16 +30,16 @@
   })()</script>
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="modulepreload" href="/src/catalogue-live.js?v=231">
-<link rel="modulepreload" href="/src/views.js?v=232">
-<link rel="modulepreload" href="/src/app.js?v=9c7eb045c587">
+<link rel="modulepreload" href="/src/views.js?v=234">
+<link rel="modulepreload" href="/src/app.js?v=495cbc02710c">
 <script>
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=9c7eb045c587',location.origin)})).catch(()=>null);
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=495cbc02710c',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=9c7eb045c587">
+<link rel="stylesheet" href="./src/styles.css?v=495cbc02710c">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
-<link rel="stylesheet" href="/src/footer.css?v=9c7eb045c587">
+<link rel="stylesheet" href="/src/footer.css?v=495cbc02710c">
 </head>
 <body>
 
@@ -47,7 +47,10 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
     <header class="product-header">
       <div class="site-header"><a class="icon-button" href="/" data-action="back" aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg></a><button data-action="tab" data-value="Home" aria-label="Orrion home" class="checkout-brand"><span class="orrion-lockup" role="img" aria-label="ORRION"></span></button><div class="site-actions"><div class="product-header-actions">
         <button type="button" class="icon-button" aria-label="Share product" data-action="share" data-value="OR-023" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/></svg></button>
-        <button type="button" class="icon-button" aria-label="View cart" data-action="cart" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>
+        <div class="cart-head" data-cart-control>
+    <button type="button" class="icon-button" aria-label="Cart, 0 items" data-action="cart" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>
+    <span aria-hidden="true" hidden>0</span>
+  </div>
       </div></div></div>
     </header>
     <section class="gallery" aria-label="Pocket Thermal Sticker Printer gallery">
@@ -271,6 +274,10 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
       <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Design & development by <strong>Rynovel</strong></a>
     </div>
   </footer>
+    <div class="floating-cart" data-cart-control>
+    <button type="button" class="icon-button" aria-label="Cart, 0 items" data-action="cart" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>
+    <span aria-hidden="true" hidden>0</span>
+  </div>
     <div class="detail-actions">
       <button type="button" class="icon-button" aria-label="Save Pocket Thermal Sticker Printer" data-action="favorite" data-value="OR-023" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20.8 5.9a5.4 5.4 0 0 0-8.8 1 5.4 5.4 0 0 0-8.8-1c-5 5 3.3 11 8.8 15 5.5-4 13.8-10 8.8-15Z"/></svg></button>
       <button class="detail-add" type="button" aria-label="Add to cart" aria-pressed="false" data-action="add" data-value="OR-023"><span class="detail-cart-stage" aria-hidden="true">
@@ -307,6 +314,6 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
 <script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=9c7eb045c587"></script>
+<script type="module" src="./src/app.js?v=495cbc02710c"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ import { animateOrderSuccess, orderSuccessPage, orderDisplayId } from './success
 import './hero.js?v=230';
 import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoSummary } from './checkout.js';
 import { cartPage, promoCode, isPromoCode } from './cart.js';
-import { button, detail, hub, image, money, results, warmListing } from './views.js?v=232';
+import { button, cartBadge, cartLabel, detail, hub, image, money, results, warmListing } from './views.js?v=234';
 
 import { sandbox, live, codOnly } from './payment-mode.js';
 import { mountPayment, pendingAttempt } from './cashfree.js';
@@ -436,6 +436,7 @@ function render({progressive = false, restore = false, preservePromo = false, re
     if (!reuseInitialMarkup || app.firstElementChild?.dataset.productId !== product.id) {
       app.innerHTML = detail(product,state,framesFor(product),relatedProducts(products,product));
     }
+    refreshCartBadge(false);
     syncQuickCart();
     app.querySelectorAll('[data-action="favorite"]').forEach(control => {
       control.setAttribute('aria-pressed', String(state.favorites.includes(control.dataset.value)));
@@ -705,16 +706,16 @@ function updateCartBadge(message) {
   refreshCartBadge();
 }
 
-function refreshCartBadge() {
-  const counter = app.querySelector('.cart-head');
-  if (counter) {
-    const count = cartCount();
-    const badge = counter.querySelector('span');
-    if (badge.textContent !== String(count)) {
-      badge.textContent = count;
-      pop(badge);
-    }
-    counter.querySelector('button').setAttribute('aria-label', `Cart, ${count} items`);
+function refreshCartBadge(animate = true) {
+  const count = cartCount();
+  const text = cartBadge(count);
+  for (const control of app.querySelectorAll('[data-cart-control]')) {
+    const badge = control.querySelector('span');
+    badge.hidden = count === 0;
+    control.querySelector('button').setAttribute('aria-label',cartLabel(count));
+    if (badge.textContent === text) continue;
+    badge.textContent = text;
+    if (animate && count) pop(badge);
   }
 }
 

@@ -162,13 +162,23 @@ function forestBanner() {
   </orrion-hero>`;
 }
 
+export const cartLabel = count => `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
+export const cartBadge = count => count > 99 ? '99+' : String(count);
+
+function cartControl(count = 0, floating = false) {
+  return `<div class="${floating ? 'floating-cart' : 'cart-head'}" data-cart-control>
+    ${button('cart',cartLabel(count),'cart')}
+    <span aria-hidden="true"${count ? '' : ' hidden'}>${cartBadge(count)}</span>
+  </div>`;
+}
+
 function springHeader(notifications, cartCount) {
   return `<div class="site-header">
     ${notifications}
     <button data-action="tab" data-value="Home" class="checkout-brand" aria-label="Orrion home">
       <span class="orrion-lockup" role="img" aria-label="ORRION"></span>
     </button>
-    <div class="site-actions"><div class="toolbar-actions"><div class="cart-head">${button('cart',`Cart, ${cartCount} items`,'cart')}<span>${cartCount}</span></div></div></div>
+    <div class="site-actions"><div class="toolbar-actions">${cartControl(cartCount)}</div></div>
   </div>`;
 }
 
@@ -179,7 +189,7 @@ export function hub(state, cartCount) {
   return `<main class="hub ${home ? 'home-page' : ''}" data-tab="${state.tab}">
     <div class="hub-top${home ? ' spring-top' : ''}">
       <header class="hub-brand-row">${home || orders ? springHeader(orders ? button('search','Search orders','search-orders','','aria-expanded="false" aria-controls="order-search"') : notifications,cartCount) : siteHeader(`<div class="toolbar-actions">${notifications}
-      <div class="cart-head">${button('cart',`Cart, ${cartCount} items`,'cart')}<span>${cartCount}</span></div></div>`, button('back','Back','back'), true)}</header>
+      ${cartControl(cartCount)}</div>`, button('back','Back','back'), true)}</header>
       ${home ? forestBanner() : ''}
       ${orders ? '<div id="order-search" class="search" hidden><input type="search" id="query" aria-label="Search orders" placeholder="Search by order ID or product"></div>' : `<div class="search">${icon('search')}<input type="search" id="query" placeholder="${home ? 'Search Products' : 'Search viral products...'}" aria-label="Search viral products" autocomplete="off">${home ? `<button type="button" class="icon-button search-maple" aria-label="Find by product code" data-action="scan">${mapleLeaf}</button>` : button('scan','Find by product code','scan')}</div>`}
       ${home ? categoryList(state) : ''}
@@ -190,6 +200,7 @@ export function hub(state, cartCount) {
       <section id="results" aria-live="polite"></section>
     </div>
     ${storefrontFooter()}
+    ${cartControl(cartCount,true)}
     ${navigation(state.tab)}
   </main>`;
 }
@@ -617,7 +628,7 @@ export function detail(product,state,frames,related = []) {
     <header class="product-header">
       ${siteHeader(`<div class="product-header-actions">
         ${button('share','Share product','share',product.id)}
-        ${button('cart','View cart','cart')}
+        ${cartControl()}
       </div>`, '<a class="icon-button" href="/" data-action="back" aria-label="Back">' + icon('back') + '</a>', true)}
     </header>
     <section class="gallery" aria-label="${escapeHtml(product.name)} gallery">
@@ -674,6 +685,7 @@ export function detail(product,state,frames,related = []) {
     </section>
     ${productSections(product,related)}
     ${storefrontFooter()}
+    ${cartControl(0,true)}
     <div class="detail-actions">
       ${heart(product,state)}
       <button class="detail-add" type="button" aria-label="Add to cart" aria-pressed="false" data-action="add" data-value="${product.id}">${detailCartMotion}</button>

@@ -29,23 +29,26 @@
   })()</script>
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="modulepreload" href="/src/catalogue-live.js?v=231">
-<link rel="modulepreload" href="/src/views.js?v=232">
-<link rel="modulepreload" href="/src/app.js?v=9c7eb045c587">
+<link rel="modulepreload" href="/src/views.js?v=234">
+<link rel="modulepreload" href="/src/app.js?v=495cbc02710c">
 <script>
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=9c7eb045c587',location.origin)})).catch(()=>null);
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=495cbc02710c',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=9c7eb045c587">
+<link rel="stylesheet" href="./src/styles.css?v=495cbc02710c">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
-<link rel="stylesheet" href="/src/footer.css?v=9c7eb045c587">
+<link rel="stylesheet" href="/src/footer.css?v=495cbc02710c">
 </head>
 <body>
 
 <div id="app"><main class="hub " data-tab="Products">
     <div class="hub-top">
       <header class="hub-brand-row"><div class="site-header"><button type="button" class="icon-button" aria-label="Back" data-action="back" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button data-action="tab" data-value="Home" aria-label="Orrion home" class="checkout-brand"><span class="orrion-lockup" role="img" aria-label="ORRION"></span></button><div class="site-actions"><div class="toolbar-actions"><div class="bell"><button type="button" class="icon-button" aria-label="Notifications" data-action="notifications" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12c1 2 3 2 4 0"/></svg></button><i></i></div>
-      <div class="cart-head"><button type="button" class="icon-button" aria-label="Cart, 0 items" data-action="cart" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button><span>0</span></div></div></div></div></header>
+      <div class="cart-head" data-cart-control>
+    <button type="button" class="icon-button" aria-label="Cart, 0 items" data-action="cart" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>
+    <span aria-hidden="true" hidden>0</span>
+  </div></div></div></div></header>
 
       <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="query" placeholder="Search viral products..." aria-label="Search viral products" autocomplete="off"><button type="button" class="icon-button" aria-label="Find by product code" data-action="scan" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3m3-4h10"/></svg></button></div>
 
@@ -3521,12 +3524,16 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
       <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Design & development by <strong>Rynovel</strong></a>
     </div>
   </footer>
+    <div class="floating-cart" data-cart-control>
+    <button type="button" class="icon-button" aria-label="Cart, 0 items" data-action="cart" data-value="" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>
+    <span aria-hidden="true" hidden>0</span>
+  </div>
     <nav class="nav" aria-label="Main navigation"><span class="dock-indicator" style="--dock-index:2" aria-hidden="true"></span><button type="button" data-action="tab" data-value="Home" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button><a href="/categories/" data-action="tab" data-value="Categories" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a><a href="/products/" data-action="tab" data-value="Products" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h14l2 14H3zm4 0V5a3 3 0 0 1 6 0v2"/></svg><span>Products</span></a><a href="/orders/" data-action="tab" data-value="Orders" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 9 5v9l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v9M7.5 5.5l9 5"/></svg><span>Orders</span></a><a href="/account/" data-action="tab" data-value="Account" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/></svg><span>Account</span></a></nav>
   </main></div>
 <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
 <script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=9c7eb045c587"></script>
+<script type="module" src="./src/app.js?v=495cbc02710c"></script>
 </body>
 </html>
