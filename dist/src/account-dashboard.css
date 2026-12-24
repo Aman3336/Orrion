@@ -363,7 +363,7 @@
   background:url('../assets/maple-watermark.svg') right 3% top 38% / 75% auto no-repeat;
   opacity:.45;pointer-events:none;
 }
-/* A quiet, light navigation bar and one self-contained identity card.
+/* Light navigation bar and open profile layout.
    All profile controls have independent hit targets; there is no overlap
    between the header, heading, avatar, card or menu. */
 .account-dashboard .account-header {
@@ -381,7 +381,7 @@
   height:40px;padding:0;filter:none;text-shadow:none;
 }
 .account-dashboard .account-brand .orrion-lockup {
-  --brand-ink:#4a1f2b;
+  --brand-ink:#000;
   --brand-bird-width:27px;
   --brand-word-width:99px;
   --brand-gap:8px;
@@ -405,131 +405,57 @@
   padding:13px clamp(16px,4.5vw,26px) 0;
   min-height:0;
 }
+
+#app .account-dashboard .account-brand span.orrion-lockup {--brand-ink:#000;color:#000}
 .account-dashboard .profile-page-title {
   position:relative;width:auto;height:auto;overflow:visible;clip-path:none;
-  color:#4a1f2b;margin:0 0 13px;padding:0 1px;
-  line-height:1.2;
-  font-family:inherit;font-size:clamp(1.45rem,5.8vw,1.95rem);
-  letter-spacing:-.045em;font-weight:700;text-align:left;
-  text-shadow:none;
+  margin:0;text-align:center;color:#802238;font:italic 500 1.6rem/1.2 Georgia,serif;
 }
 .account-dashboard .profile-identity {
-  margin:0;display:grid;grid-template-columns:clamp(72px,20vw,105px) minmax(0,1fr);
-  align-items:center;gap:clamp(15px,4.5vw,24px);text-align:left;
-  min-height:138px;
-  padding:clamp(17px,5vw,25px);border-radius:24px 24px 24px 8px;
-  background:linear-gradient(118deg,#321b2b 0%,#4a1f2b 58%,#663543 100%);
-  border:1px solid #794e4d;
-  box-shadow:0 8px 22px #4a1f2b22,inset 0 1px 0 #e9ce9638;
-  overflow:hidden;isolation:isolate;
+  display:grid;justify-items:center;text-align:center;
+  margin:18px auto 0;gap:14px;overflow:visible;
 }
-.account-dashboard .profile-identity::before {
-  content:"";position:absolute;z-index:-1;inset:0;
-  /* A cropped, soft autumn canopy adds depth only at the far edge. */
-  background:linear-gradient(90deg,#4a1f2b00 0%,#4a1f2b44 45%,#4022361a),
-    url('../assets/spring-canopy.webp') right top 16% / auto 175% no-repeat;
-  mask-image:linear-gradient(90deg,transparent 42%,#000 100%);
-  opacity:.20;pointer-events:none;
-}
-.account-dashboard .profile-identity::after {
-  content:"";position:absolute;z-index:-1;inset:6px;
-  border:1px solid #d8b46724;border-radius:18px 18px 18px 4px;
-  pointer-events:none;
-}
-.account-dashboard .profile-avatar-wrap {
-  width:100%;margin:0;animation:none!important;
-}
+.account-dashboard .profile-avatar-wrap {width:clamp(82px,23vw,114px);margin:auto}
 #app .account-dashboard .profile-avatar {
-  border:2px solid #e0bf7a;
-  box-shadow:0 0 0 4px #e0bf7a20,0 6px 16px #180f1766;
-  background:linear-gradient(135deg,#f3ddd0,#bc938b);
+  border:3px solid white;box-shadow:0 0 0 1px #c58b63,0 7px 20px #6c2b211c;
+  background:linear-gradient(135deg,#fff0dc,#d9b3af);
 }
-.account-dashboard .profile-photo-button {
-  right:-11px;bottom:-10px;width:44px;height:44px;
-}
-.account-dashboard .profile-photo-button::before {
-  inset:8px;border:1px solid #e5c585;background:#f7e4b1;
-  box-shadow:0 2px 7px #180f1788;
-}
-.account-dashboard .profile-photo-button svg {width:15px;height:15px;color:#4a1f2b;}
-.profile-person {min-width:0;display:grid;justify-items:start;gap:4px;}
-.account-dashboard .profile-name {
-  margin:0;font-size:clamp(1.13rem,5.2vw,1.65rem);
-  font-weight:750;letter-spacing:-.035em;line-height:1.18;
-  color:#fff9f0;overflow-wrap:anywhere;
-}
-.account-dashboard .profile-contact {
-  margin:0;font-size:clamp(.79rem,3.4vw,.95rem);line-height:1.4;
-  overflow-wrap:anywhere;color:#efded9;
-}
+.account-dashboard .profile-photo-button {right:-10px;bottom:-8px;width:44px;height:44px}
+.account-dashboard .profile-photo-button::before {inset:8px;background:#741831;border:2px solid white}
+.account-dashboard .profile-photo-button svg {color:#fff}
+.profile-person {min-width:0;max-width:100%;overflow-wrap:anywhere}
+.account-dashboard .profile-name {margin:0;color:#351921;font-size:clamp(1.25rem,5vw,1.6rem);letter-spacing:-.04em}
+.account-dashboard .profile-contact {margin:4px 0;font-size:.84rem;color:#70525a}
 .account-dashboard .profile-edit-shortcut {
-  position:static;display:inline-flex;gap:7px;align-items:center;
-  width:auto;height:auto;min-height:36px;margin-top:6px;padding:0 12px;
-  color:#f8dfa8;background:#fff8ea0a;border:1px solid #d8b46770;
-  border-radius:10px 10px 10px 4px;font-size:.78rem;font-weight:650;
+  position:static;display:inline-flex;align-items:center;gap:6px;min-height:40px;width:auto;
+  color:#851e3b;background:none;font-size:.82rem;font-weight:650;
 }
-.account-dashboard .profile-edit-shortcut:hover {background:#fff8ea18;color:#fff5d9;}
-.account-dashboard .profile-edit-shortcut svg {width:14px;height:14px;}
-.account-dashboard .profile-tools {
-  margin:20px 0 0;padding:0;
+.account-dashboard .profile-edit-shortcut svg {width:15px}
+.account-dashboard .profile-tools {margin:14px 0 0;padding:0}
+.account-dashboard .profile-menu {grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 0;background:none}
+#app .account-dashboard .profile-option {
+  flex-direction:column;justify-content:center;gap:9px;padding:0;min-height:68px;
+  font-size:clamp(.65rem,2.95vw,.82rem);font-weight:600;text-align:center;
+  color:#432130;background:none;box-shadow:none;border:0;
 }
-.account-dashboard .profile-branch {display:none;}
-.account-dashboard .profile-menu {
-  gap:10px;background:none;
-}
-.account-dashboard .profile-option {
-  min-height:clamp(65px,17vw,86px);gap:9px;padding:10px;
-  border-radius:15px 15px 15px 6px;
-  color:#4a1f2b;background:linear-gradient(145deg,#fff,#fcf8f5);
-  border:1px solid #efded5;
-  box-shadow:0 3px 12px #4a1f2b09,inset 0 1px #fff;
-  font-size:clamp(.8rem,3.15vw,.99rem);font-weight:650;line-height:1.18;
-}
-.account-dashboard .profile-option-icon {
-  display:grid;place-items:center;flex:none;width:clamp(34px,9.8vw,46px);
-  aspect-ratio:1;
-  color:#5b1e2d;background:linear-gradient(145deg,#f7e8d9,#e9cec0);
-  border:1px solid #e5c8ab;border-radius:11px 11px 11px 4px;
-  box-shadow:inset 0 1px #fff9,0 2px 5px #4a1f2b0c;
-}
-.account-dashboard .profile-option svg {width:21px;height:21px;flex:none;color:inherit;}
-.account-dashboard .profile-option-label {min-width:0;overflow-wrap:anywhere;}
-.account-dashboard .profile-option:first-child {
-  background:linear-gradient(120deg,#4a1f2b,#653043);
-  color:#fff8ed;border-color:#723445;box-shadow:0 5px 14px #4a1f2b28;
-}
-.account-dashboard .profile-option:first-child .profile-option-icon {
-  color:#f7dda0;background:#ffffff13;border-color:#d8b46760;box-shadow:inset 0 1px #fff2;
-}
-#app .account-dashboard .profile-option:hover {
-  box-shadow:0 5px 14px #4a1f2b18,inset 0 0 0 1px #d8b46777;
-}
-#app .account-dashboard .profile-option:active {scale:.98;box-shadow:inset 0 2px 8px #4a1f2b19;}
+.profile-option-icon {display:grid;place-items:center;color:#801c37}
+.account-dashboard .profile-option svg {width:clamp(24px,6.6vw,32px);height:auto;color:inherit}
+#app .account-dashboard .profile-option:is(:hover,:focus-visible) {color:#9c203a}
 .account-dashboard .profile-address {
-  min-height:108px;margin-top:17px;padding:17px 88px 17px 16px;
-  align-items:center;border-radius:20px 20px 20px 7px;
-  background:#fdf6f0;border:1px solid #eadbd2;box-shadow:0 4px 12px #4a1f2b0a;
+  margin-top:22px;min-height:85px;align-items:center;padding:16px 0 16px 48px;
+  border:0;border-radius:0;border-block:1px solid #eadbd2;background:none;box-shadow:none;
 }
-.account-dashboard .profile-address::before {
-  background:linear-gradient(90deg,#fff9f5 4%,#fff9f5e8 43%,#f7ebe33c 75%),
-    url('../assets/profile-map.webp') center / cover no-repeat;
-}
-.account-dashboard .profile-address-copy {max-width:100%;gap:6px;}
-.account-dashboard .profile-address-copy strong {font-size:1rem;letter-spacing:-.02em;}
-.account-dashboard .profile-address-copy > span {font-size:.82rem;line-height:1.35;}
-.account-dashboard .profile-address-pin {
-  left:auto;right:15px;top:50%;transform:translateY(-50%);width:52px;
-  border:1px solid #d8b467;background:#4a1f2b;color:#f7dda0;
-  box-shadow:0 0 0 5px #d8b46730,0 5px 14px #4a1f2b30;
-}
-.account-dashboard [data-account-form="signout"] {margin:18px 0 0;}
+.account-dashboard .profile-address::before {content:none}
+.account-dashboard .profile-address-copy {max-width:100%;gap:6px}
+.account-dashboard .profile-address-copy strong {font-size:1rem}
+.account-dashboard .profile-address-copy>span {font-size:.84rem}
+.account-dashboard .profile-address-pin {left:19px;width:32px;background:none;border:0;color:#801c37}
+.account-dashboard .profile-address-pin svg {width:26px}
 .account-dashboard .account-signout {
-  width:100%;min-height:46px;border-radius:13px 13px 13px 5px;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  color:#5b1e2d;border:1px solid #b38d83;background:#fff;
-  box-shadow:0 3px 9px #4a1f2b09;font-size:.9rem;font-weight:700;
+  display:flex;align-items:center;gap:7px;color:#802238;font-size:.86rem;
+  background:none;border:none;box-shadow:none;border-radius:0;
 }
-.account-dashboard .account-signout svg {width:18px;height:18px;}
+.account-dashboard .account-signout svg {width:18px;height:18px}
 .account-dashboard .profile-dialog {
   border-color:#e2c9ba;border-radius:23px 23px 23px 9px;
   background:#fffaf6;box-shadow:0 20px 64px #36142455;
@@ -541,8 +467,3 @@
 .account-dashboard .account-placeholder-name,.account-dashboard .account-placeholder-contact {background:#fff4e955;}
 .account-dashboard .account-placeholder-name {max-width:145px;}
 .account-dashboard .account-placeholder-contact {max-width:180px;}
-@media (max-width:350px) {
-  .account-dashboard .profile-option {gap:7px;padding:8px;font-size:.75rem;}
-  .account-dashboard .profile-option-icon {width:32px;}
-  .account-dashboard .profile-menu {gap:8px;}
-}

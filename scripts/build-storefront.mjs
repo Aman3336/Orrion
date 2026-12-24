@@ -1,3 +1,4 @@
+import { policies, policyPage } from './policies.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -75,7 +76,12 @@ await Promise.all(products.map(async product => {
   await writeFile(join(directory,'index.html'),renderDocument(body,product));
 }));
 
-const locations = ['/', ...Object.entries(browsePaths).filter(([tab])=>tab !== 'Orders').map(([,path])=>path), ...products.map(product => productPath(product.id))];
+for (const policy of policies) {
+  const directory = join(dist,policy[0]);
+  await mkdir(directory,{recursive:true});
+  await writeFile(join(directory,'index.html'),policyPage(policy,storefront));
+}
+const locations = ['/', ...policies.map(([slug])=>`/${slug}/`), ...Object.entries(browsePaths).filter(([tab])=>tab !== 'Orders').map(([,path])=>path), ...products.map(product => productPath(product.id))];
 const entries = locations.map(path => `  <url><loc>${escape(new URL(path,storefront).href)}</loc></url>`).join('\n');
 await writeFile(join(dist,'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);

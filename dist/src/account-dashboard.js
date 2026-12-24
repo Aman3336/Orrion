@@ -1,3 +1,4 @@
+import { policyLinks } from './policy-links.js';
 import { icon } from './icons.js';
 import { savedAvatarStyle, savedProfilePhoto, useAccountAvatar } from './account-photo.js';
 
@@ -19,12 +20,12 @@ export const profileIcon = name => paths[name]
 export const profileMenu = [
   ['orders','Orders','orders'],
   ['wishlist','Wishlist','heart','/?shop=1#saved'],
-  ['password','Change Password','password'],
+  ['password','Password','password'],
   ['returns','Returns','returns'],
-  ['settings','Account settings','settings'],
-  ['notifications','Notifications','bell'],
+  ['settings','Settings','settings'],
+  ['notifications','Alerts','bell'],
   ['track','Track order','track'],
-  ['support','Help & support','support'],
+  ['support','Support','support'],
 ];
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -79,7 +80,7 @@ export function profileMarkup(user, signOut) {
     </div>
   </div>
   <div class="profile-tools">
-    <img class="profile-branch" src="/assets/cart-tree.svg" alt="">
+
     <nav class="profile-menu" aria-label="Account options">
       ${profileMenu.map(([id,label,glyph,href]) => {
         const content = `<span class="profile-option-icon">${profileIcon(glyph)}</span><span class="profile-option-label">${label}</span>`;
@@ -94,7 +95,8 @@ export function profileMarkup(user, signOut) {
       ? fullAddress.map(line => `<span>${escape(line)}</span>`).join('') : 'Add a delivery address'}</span></span>
     <span class="profile-address-pin">${icon('pin')}</span>
   </button>
-  ${signOut}`;
+  ${signOut}
+  ${policyLinks()}`;
 }
 
 export function orderListMarkup(orders) {

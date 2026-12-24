@@ -3,7 +3,7 @@ import { watchAuthViewport } from './auth-viewport.js?v=1';
 import { revealPageContent } from './page-motion.js';
 import { applySiteContent, loadSiteContent } from './site-content.js';
 import { beginWelcome } from './account-welcome.js?v=session-223';
-import { orderListMarkup, profileIcon, profileMarkup, profileMenu, readProfileStore } from './account-dashboard.js?v=profile-229';
+import { orderListMarkup, profileIcon, profileMarkup, profileMenu, readProfileStore } from './account-dashboard.js?v=profile-233';
 import { listCustomerOrders } from './shop-data.js';
 import { avatarStyles, removeProfilePhoto, saveAvatarStyle, savedAvatarStyle, savedProfilePhoto, saveProfilePhoto, useAccountAvatar } from './account-photo.js?v=gallery';
 
@@ -188,8 +188,8 @@ function profilePanelContent(name) {
     ].join('') + action('Save address','address'));
   }
   if (name === 'notifications') return '<p>Today’s Viral Picks are ready to explore.</p><a href="/?shop=1">Explore Viral Finds</a>';
-  if (name === 'returns') return '<p>Open Orders to find the order and its status before requesting a return.</p><button class="profile-dialog-link" type="button" data-profile-panel="orders">View orders</button>';
-  if (name === 'support') return '<p>Find order status under Track order. For returns, keep the order number handy.</p><button class="profile-dialog-link" type="button" data-profile-panel="track">Track an order</button>';
+  if (name === 'returns') return '<p>Find your order number, then read our <a href="/refund-and-replacement/">refund and replacement policy</a> and <a href="mailto:weorrion@proton.me?subject=Return">email ORRION</a>.</p><button class="profile-dialog-link" type="button" data-profile-panel="orders">View orders</button>';
+  if (name === 'support') return '<p>For order questions or complaints, email <a href="mailto:weorrion@proton.me">weorrion@proton.me</a> with your order number.</p><button class="profile-dialog-link" type="button" data-profile-panel="track">Track an order</button>';
   return '<div class="profile-order-results" aria-live="polite"><p>Loading orders…</p></div>';
 }
 

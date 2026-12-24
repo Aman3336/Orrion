@@ -1,7 +1,7 @@
 import { assetPath } from './inventory-data.js';
 import { browsePaths, productPath } from './catalogue.js';
 
-export const storefront = 'https://orrion-viral-finds.timelesshawk2.chatgpt.site';
+export const storefront = 'https://weorrion.com';
 const homeTitle = 'ORRION | Viral Finds, Trending Gadgets & Gifts';
 const homeDescription = 'Explore ORRION’s curated catalogue of trending gadgets, collectible figures, ambient lighting and gift ideas. Browse product photos, details and prices in rupees.';
 const browseMetadata = {

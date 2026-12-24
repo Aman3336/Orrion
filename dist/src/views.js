@@ -1,3 +1,4 @@
+import { policyLinks } from './policy-links.js';
 import {live,codOnly} from './payment-mode.js';
 import { assetPath, countRatings, escapeHtml, inventoryMedia, listingPhoto } from './inventory-data.js';
 import { browsePaths, categories, descriptionParagraphs, productPath } from './catalogue.js';
@@ -179,6 +180,7 @@ function storefrontFooter() {
       <button type="button" data-action="tab" data-value="Orders">Orders</button>
       <a href="/account/">Account</a>
     </nav></div>
+    ${policyLinks()}
     <div class="footer-bottom"><span>© ORRION</span><p class="footer-credit">Designed and Developed By the <a href="https://rynovel.com" target="_blank" rel="noopener noreferrer">Rynovel</a> ❤️</p></div>
   </footer>`;
 }
@@ -527,8 +529,8 @@ const deliveryNotes = [
 ];
 const productQuestions = [
   ['Is Cash on Delivery available?', codOnly ? 'Yes. Sign in to order and pay on delivery.' : live ? 'Choose COD at checkout, or pay online through Cashfree.' : 'Cash on Delivery is shown as a payment option in the demo checkout.'],
-  ['How long does delivery take?', 'The estimate is 3–7 business days after dispatch. Actual timings depend on the delivery address.'],
-  ['Can I return it?', live ? 'See the return terms for this product before ordering.' : 'The demo store shows a 7-day return window after delivery.'],
+  ['How long does delivery take?', 'Allow 3–5 business days for standard delivery or 1–2 for express after dispatch, subject to your location.'],
+  ['Can I return it?', live ? 'Email weorrion@proton.me within 7 days of delivery to request a return. See our refund policy for details.' : 'The demo store shows a 7-day return window after delivery.'],
   ['Can I cancel my order?', live ? 'Contact support with your order ID to request cancellation before dispatch.' : 'A real order can be cancelled before dispatch if the store supports it. Orders placed here are demos.'],
 ];
 const productFacts = rows => `<dl class="product-facts">${rows.map(([label,value,markup]) => `<div><dt>${escapeHtml(label)}</dt><dd>${markup ? value : escapeHtml(value)}</dd></div>`).join('')}</dl>`;
@@ -596,6 +598,7 @@ function productSections(product,related) {
         <div><input id="delivery-pin" name="pin" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="6-digit PIN" aria-describedby="delivery-result" required><button class="primary" type="submit">Check</button></div>
         <p id="delivery-result" role="status" aria-live="polite"></p>
       </form>
+      <div class="delivery-policies"><a href="/payment-and-delivery/">Payment & delivery</a><a href="/refund-and-replacement/">Refunds & replacements</a></div>
       <ul class="delivery-notes">${deliveryNotes.map(([glyph,label]) => `<li>${icon(glyph)}<span>${label}</span></li>`).join('')}</ul>
     </section>
     <section class="product-panel product-ratings-panel">

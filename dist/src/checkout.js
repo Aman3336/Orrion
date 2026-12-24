@@ -1,3 +1,4 @@
+import { policyLinks } from './policy-links.js';
 import { cartArtwork, cartArtworkFallback } from './catalogue.js';
 import { promoBird, promoPerch, terminalMotion } from './motion.js';
 import { icon } from './icons.js';
@@ -134,6 +135,7 @@ export function checkoutPage(draft, items, find, promo) {
             `<button type="button" data-action="checkout-payment" data-value="${id}" aria-pressed="${codOnly || draft.payment === id}">${id === 'upi' ? '<i class="checkout-upi" aria-hidden="true"></i>' : icon(glyph)}<span>${id === 'cod' && !codOnly ? 'COD' : label}</span></button>`).join('')}
         </div>
       </section>
+      ${policyLinks()}
       <div class="checkout-summary-panel">
         <footer class="checkout-footer" aria-labelledby="checkout-summary">
           <h2 class="orrion-title" id="checkout-summary">Order summary</h2>

@@ -2,7 +2,7 @@ import { changeTab, slideRoute, cancelRouteSlide, pop, moveFilter, revealRoute, 
 import { openingActive, openingReady, openingFailed } from './intro.js?v=230';
 import { mountOrderCarousel, showCarouselOrder } from './order-carousel.js';
 import { motionEnabled as shopMotion } from './page-motion.js';
-import { cardPhoto, describeProductOrigin, resolveProductOrigin, galleryPhotoElement, transitionProduct, cancelProductTransition, productTransitionRunning } from './product-transition.js?v=230';
+import { cardPhoto, describeProductOrigin, resolveProductOrigin, galleryPhotoElement, transitionProduct, cancelProductTransition, productTransitionRunning } from './product-transition.js?v=233';
 import { loadCatalogue } from './catalogue-live.js?v=231';
 import { escapeHtml, inventoryMedia } from './inventory-data.js';
 import { applySiteContent, loadSiteContent } from './site-content.js?v=orders-222';
@@ -385,7 +385,7 @@ function render({progressive = false, restore = false, preservePromo = false, re
   unmountPayment = undefined;
   if (!sharedProduct) cancelProductTransition();
   const previousTotal = app.querySelector('.basket-total dd, .checkout-submit strong')?.textContent;
-  const indicator = app.querySelector('.dock-indicator');
+  const indicator = !sharedProduct && app.querySelector('.dock-indicator');
   const previousIndicator = indicator && {
     element: indicator,
     left: indicator.getBoundingClientRect().left,
@@ -442,7 +442,7 @@ function render({progressive = false, restore = false, preservePromo = false, re
     });
     const track = app.querySelector('.track');
     if (track) {
-      setFrame(state.frame,'instant');
+      if (state.frame || reuseInitialMarkup) setFrame(state.frame,'instant');
       track.addEventListener('scroll', () => syncFrame(track,true), {passive:true});
       track.addEventListener('keydown', event => {
         if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
@@ -1091,6 +1091,7 @@ app.addEventListener('pointerdown', event => {
     photo.srcset = srcset;
   }
   photo.src = src;
+  photo.decode?.().catch(()=>{});
 },{passive:true});
 
 document.addEventListener('focusin', dismissPromoOutside);
@@ -1188,7 +1189,7 @@ document.addEventListener('submit', event => {
     const valid = /^[1-9][0-9]{5}$/.test(pin.value.trim());
     pin.setAttribute('aria-invalid', String(!valid));
     message.textContent = valid
-      ? 'Estimate: 3–7 business days after dispatch.'
+      ? 'Standard delivery takes an estimated 3–5 business days after dispatch.'
       : 'Enter a valid 6-digit Indian PIN code.';
     if (!valid) pin.focus();
     else if (shopMotion()) message.animate([{opacity:0,translate:'0 3px'},{opacity:1,translate:'none'}],{duration:220,easing:'ease-out'});

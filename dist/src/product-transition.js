@@ -9,9 +9,9 @@ const dimensions = element => {
 const usable = r => r.width > 2 && r.height > 2;
 const ready = img => img?.complete && img.naturalWidth > 0;
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ease = 'cubic-bezier(.25,.22,.25,1)';
-const duration = 345;
-const revealDuration = 110;
+const ease = 'cubic-bezier(.2,.65,.19,1)';
+const duration = 335;
+const revealDuration = 145;
 
 function photoFor(control) {
   const card = control?.closest('.showcase-card, .basket-item');
@@ -122,12 +122,11 @@ export function transitionProduct({source, update, target, reverse = false}) {
   first.el.style.transform = planeTransform(start,start.rect);
   stage.append(first.el);
   document.body.append(veil,stage);
-  const w = stage.clientWidth, h = stage.clientHeight;
-  stage.style.clipPath = clip(start,w,h);
+  let w, h;
   root.classList.add('orrion-product-flight-active');
   root.classList.toggle('orrion-product-flight-back',reverse);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let cancelled = false, updated = false, timer, raf, animations = [];
+  let cancelled = false, updated = false, timer, animations = [];
   let destination, next;
   function animate(el,frames,options) {
     const a = el.animate(frames,{fill:'both',...options});
@@ -141,8 +140,8 @@ export function transitionProduct({source, update, target, reverse = false}) {
     if (cancelled) return;
     cancelled = true;
     clearTimeout(timer);
-    cancelAnimationFrame(raf);
     for (const a of animations) a.cancel();
+    destination?.classList.remove('flight-destination');
     stage.remove();
     veil.remove();
     window.removeEventListener('resize',onResize);
@@ -171,18 +170,29 @@ export function transitionProduct({source, update, target, reverse = false}) {
   veil.style.opacity = '1';
   timer = setTimeout(interrupt,2200);
 
-  function reveal() {
-    if (cancelled) return;
+  function reveal(delay = 0) {
     root.classList.add('orrion-product-flight-reveal');
-    // Keep the image fully opaque until the page is visible underneath it.
-    const uncovered = animate(veil,[{opacity:1},{opacity:0}],{duration:revealDuration,easing:'ease-out'});
-    uncovered.finished.then(async () => {
+    // Uncover the controls during the final stretch of the zoom. Never
+    // hold the input-blocking layer open for an image request.
+    const uncovered = animate(veil,[{opacity:1},{opacity:0}],{delay,duration:revealDuration,easing:'ease-out'});
+    uncovered.finished.then(() => {
       if (cancelled) return;
-      if (destination?.decode && !ready(destination)) {
-        await Promise.race([destination.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,200))]);
+      if (!reverse && destination?.tagName === 'IMG' && !ready(destination)) {
+        // Keep the decoded listing photo in the real gallery until its
+        // responsive image arrives, even on a slow cellular connection.
+        const photo = destination;
+        const original = photo.style.background;
+        photo.style.background = 'center / cover no-repeat url("' + start.src + '")';
+        const temporary = photo.style.background;
+        const restore = () => {
+          if (photo.style.background === temporary) photo.style.background = original;
+        };
+        photo.addEventListener('load',restore,{once:true});
+        photo.addEventListener('error',restore,{once:true});
       }
-      if (cancelled) return;
-      animate(stage,[{opacity:1},{opacity:0}],{duration:80,easing:'linear'}).finished.then(clean,()=>{});
+      destination?.classList.remove('flight-destination');
+      veil.style.pointerEvents = 'none';
+      animate(stage,[{opacity:1},{opacity:0}],{duration:55,easing:'linear'}).finished.then(clean,()=>{});
     },()=>{});
   }
 
@@ -190,6 +200,10 @@ export function transitionProduct({source, update, target, reverse = false}) {
     if (cancelled) return;
     updated = true;
     update(true);
+    // Measure the fixed layer with the newly rendered gallery in one layout.
+    w = stage.clientWidth;
+    h = stage.clientHeight;
+    stage.style.clipPath = clip(start,w,h);
     destination = target();
     if (!destination) { reveal(); return; }
     if (destination.tagName === 'IMG') {
@@ -200,6 +214,7 @@ export function transitionProduct({source, update, target, reverse = false}) {
     if (!end) { reveal(); return; }
     // One uninterrupted transform. Retain the original pixels underneath
     // the decoded target so opacity blending cannot expose the curtain.
+    destination.classList.add('flight-destination');
     const timing = {duration,easing:ease};
     const same = start.src === end.src && start.fit === end.fit &&
       start.padding === end.padding && start.position === end.position &&
@@ -209,29 +224,26 @@ export function transitionProduct({source, update, target, reverse = false}) {
       next.el.style.opacity = '0';
       stage.append(next.el);
     }
-    raf = requestAnimationFrame(() => {
-      if (cancelled) return;
-      clearTimeout(timer);
-      timer = setTimeout(interrupt,duration+revealDuration+650);
-      const move = (el,photo) => animate(el,[{transform:planeTransform(photo,start.rect)},
-        {transform:planeTransform(photo,end.rect)}],timing);
-      move(first.el,start);
-      const flight = animate(stage,[{clipPath:clip(start,w,h)},{clipPath:clip(end,w,h)}],timing);
-      if (next) {
-        move(next.el,end);
-        const blend = () => {
-          if (cancelled || flight.playState === 'finished') return;
-          const elapsed = Number(flight.currentTime) || 0;
-          const delay = Math.max(0,130-elapsed);
-          if (duration-elapsed-delay < 100) return;
-          animate(next.el,[{opacity:0},{opacity:1}],{duration:Math.min(170,duration-elapsed-delay),delay,easing:'ease-in-out'});
-        };
-        if (next.img.decode) next.img.decode().then(blend,()=>{});
-        else if (ready(next.img)) blend();
-        else next.img.addEventListener('load',blend,{once:true});
-      }
-      flight.finished.then(reveal,()=>{});
-    });
+    clearTimeout(timer);
+    timer = setTimeout(interrupt,duration+revealDuration+650);
+    const move = (el,photo) => animate(el,[{transform:planeTransform(photo,start.rect)},
+      {transform:planeTransform(photo,end.rect)}],timing);
+    move(first.el,start);
+    const flight = animate(stage,[{clipPath:clip(start,w,h)},{clipPath:clip(end,w,h)}],timing);
+    if (next) {
+      move(next.el,end);
+      const blend = () => {
+        if (cancelled || flight.playState === 'finished') return;
+        const elapsed = Number(flight.currentTime) || 0;
+        const delay = Math.max(0,76-elapsed);
+        if (duration-elapsed-delay < 55) return;
+        animate(next.el,[{opacity:0},{opacity:1}],{duration:Math.min(170,duration-elapsed-delay),delay,easing:'ease-in-out'});
+      };
+      if (next.img.decode) next.img.decode().then(blend,()=>{});
+      else if (ready(next.img)) blend();
+      else next.img.addEventListener('load',blend,{once:true});
+    }
+    reveal(duration - revealDuration);
   }
   begin();
 }

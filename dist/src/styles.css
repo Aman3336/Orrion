@@ -2558,13 +2558,13 @@ span.orrion-lockup {
 }
 /* Preserve the dark ink marks on light headers. */
 .home-page .spring-top .site-header span.orrion-lockup::before,
-:is(.account-header,.admin-header) span.orrion-lockup::before {
+.admin-header span.orrion-lockup::before {
   -webkit-mask: none;
   mask: none;
   background: url('/assets/orrion-header-bird.svg') center / contain no-repeat;
 }
 .home-page .spring-top .site-header span.orrion-lockup::after,
-:is(.account-header,.admin-header) span.orrion-lockup::after {
+.admin-header span.orrion-lockup::after {
   background: linear-gradient(#fff5ce 7%,#edbc73 48%,#ffecb3 68%,#e5aa60);
 }
 .home-page .spring-top .site-header span.orrion-lockup {
@@ -2584,6 +2584,7 @@ span.orrion-lockup {
 }
 .hub[data-tab="Orders"] .site-header span.orrion-lockup {--brand-gap:6px}
 .account-header span.orrion-lockup {
+  --brand-ink:#000;
   --brand-bird-width:24px;
   --brand-word-width:clamp(76px,21vw,96px);
   --brand-gap:6px;
@@ -2945,3 +2946,18 @@ html.orrion-opening-active .orrion-opening {
     #app .showcase-photo > a:hover img {scale:1.035}
   }
 }
+.flight-destination {visibility:hidden!important}
+.policy-links,.delivery-policies {
+  display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;
+  font-size:.78rem;line-height:1.4;text-align:center;
+}
+.policy-links a,.delivery-policies a {display:inline-flex;align-items:center;min-height:40px;color:inherit;text-underline-offset:3px}
+.account-dashboard .policy-links,.checkout-page .policy-links {
+  display:grid;grid-template-columns:auto auto;justify-items:center;
+  color:#67434a;margin:10px auto;max-width:380px;font-size:clamp(.69rem,3vw,.8rem)
+}
+.checkout-page .policy-links {padding-bottom:10px}
+.delivery-policies {color:#751535;margin-top:10px}
+.orrion-footer .policy-links {color:#fff8ef;width:100%;border-top:1px solid #fff3;padding:5px 0}
+.success-brand {display:block;margin:0 auto 14px;width:fit-content}
+.success-brand span.orrion-lockup {background:white;width:104px;filter:drop-shadow(0 1px 3px #25121b)}

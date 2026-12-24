@@ -1,0 +1,26 @@
+* {box-sizing:border-box}
+html {background:#fffcfa;color:#321c24;scroll-padding:24px}
+body {margin:0 auto;max-width:760px;font:1rem/1.72 system-ui,sans-serif;padding:env(safe-area-inset-top) clamp(21px,5vw,42px) 42px;overflow-wrap:anywhere}
+header,footer {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:.88rem}
+header img {display:block;filter:brightness(0)}
+header a,footer a,nav a {text-decoration:none}
+a {color:#861938;text-underline-offset:4px}
+a:hover,a:focus-visible,[aria-current] {text-decoration:underline}
+.intro {padding:42px 0 12px;background:url('/assets/maple-watermark.svg') right top / 220px auto no-repeat}
+small {font-size:.71rem;letter-spacing:.16em;text-transform:uppercase;color:#7a2439;font-weight:650}
+h1,h2 {font:500 clamp(2.55rem,8vw,4.1rem)/1.04 Georgia,serif;color:#5c1628;letter-spacing:-.04em;margin:16px 0 22px}
+h2 {font-size:clamp(1.6rem,4.5vw,2rem);line-height:1.17;letter-spacing:-.025em;margin:0 0 14px}
+p {margin:0 0 1em}
+.intro p {font-size:1.07rem}
+main nav,section,footer {border-top:1px solid #eedad2;padding:30px 0 18px}
+ol {margin:0;padding-left:1.6em}
+li {padding:4px 0}
+li::marker {color:#a85e38}
+address {font-style:normal;margin-bottom:1.3em}
+footer {display:grid;justify-content:start}
+.policy-links {display:flex;gap:12px 20px;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .intro {animation:arrive .36s ease-out}
+  @keyframes arrive {from {opacity:.6;transform:translateY(8px)}}
+}

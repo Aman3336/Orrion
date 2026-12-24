@@ -23,6 +23,7 @@ export function orderSuccessPage(order) {
       </span>
     </div>
     <section class="success-content">
+      <a href="/?shop=1" class="success-brand" aria-label="ORRION home"><span class="orrion-lockup"></span></a>
       <span class="success-mark">${icon('check')} ${test ? (cod ? 'Test checkout' : 'Cashfree sandbox') : 'Order confirmed'}</span>
       <div class="success-heading">
         <h1 class="orrion-title" tabindex="-1">${test ? (cod ? 'Test order placed' : 'Test payment verified') : 'Order placed'}</h1>
@@ -30,7 +31,7 @@ export function orderSuccessPage(order) {
       </div>
       <dl class="success-details">
         <div>${icon('bag')}<dt>Order ID</dt><dd>${orderDisplayId(order.number)}</dd>${button('copy','Copy order ID','copy-order',order.number)}</div>
-        ${test ? '' : `<div>${icon('truck')}<dt>Estimated delivery</dt><dd>4–5 days</dd></div>`}
+        ${test ? '' : `<div>${icon('truck')}<dt>Estimated delivery</dt><dd><a href="/payment-and-delivery/" style="color:inherit">Delivery times</a></dd></div>`}
         <div>${icon('card')}<dt>Payment status</dt><dd>${test ? (cod ? 'Test COD · No payment due' : 'Test payment confirmed') : cod ? 'Pay on delivery' : paid ? 'Paid via Cashfree' : 'Demo payment confirmed'}</dd></div>
       </dl>
     </section>
