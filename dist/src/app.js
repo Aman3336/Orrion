@@ -15,7 +15,7 @@ import { animateOrderSuccess, orderSuccessPage, orderDisplayId } from './success
 import './hero.js?v=230';
 import { checkoutAddressForm, checkoutPage, checkoutPricing, paymentPage, promoSummary } from './checkout.js';
 import { cartPage, promoCode, isPromoCode } from './cart.js';
-import { button, cartBadge, cartLabel, detail, hub, image, money, results, warmListing } from './views.js?v=234';
+import { button, cartBadge, cartLabel, detail, hub, image, money, results, warmListing } from './views.js?v=235';
 
 import { sandbox, live, codOnly } from './payment-mode.js';
 import { mountPayment, pendingAttempt } from './cashfree.js';
@@ -529,14 +529,53 @@ function openDialog(title, content, kind = '') {
   if (!dialog.open) { dialog.showModal(); animateDialogEntrance(dialog); }
 }
 
-function openCart() {
-  if (inCart()) return;
-  if (!productFromRoute() && !inCart()) homeScroll = window.scrollY;
-  slideRoute(()=>{
-    history.pushState({fromHub:true}, '', `/${location.search}#cart`);
-    window.scrollTo({top:0,behavior:'instant'});
-    render();
-  });
+let cartFlight;
+function cancelCartFlight() {
+  cartFlight?.cancel();
+}
+window.addEventListener('pagehide',cancelCartFlight);
+window.addEventListener('popstate',cancelCartFlight);
+
+async function openCart(_,button) {
+  if (inCart() || cartFlight) return;
+  cancelRouteSlide();
+  cancelProductTransition();
+  const entry = location.href;
+  const source = button?.closest('[data-cart-control]');
+  const mark = app.querySelector('.floating-cart .cart-mark');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (source && mark && !reduced.matches && !document.hidden && Element.prototype.animate) {
+    const rect = button.getBoundingClientRect();
+    const runner = document.createElement('div');
+    runner.className = 'cart-runner';
+    runner.setAttribute('aria-hidden','true');
+    runner.append(mark.cloneNode(true));
+    Object.assign(runner.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+    document.body.append(runner);
+    source.style.visibility = 'hidden';
+    const flight = cartFlight = runner.animate([
+      {transform:'translateX(0)',easing:'ease-out'},
+      {transform:'translateX(5px) rotate(5deg)',offset:.16,easing:'cubic-bezier(.43,0,.72,.55)'},
+      {transform:`translateX(-${rect.right + 2}px) rotate(-3deg)`}
+    ],{duration:380,fill:'both'});
+    const finish = () => flight.finish();
+    reduced.addEventListener('change',finish);
+    try {
+      await flight.finished;
+    } catch {
+      return;
+    } finally {
+      reduced.removeEventListener('change',finish);
+      runner.remove();
+      source.style.removeProperty('visibility');
+      cartFlight = null;
+    }
+    if (entry !== location.href || !source.isConnected) return;
+  }
+  if (!productFromRoute()) homeScroll = window.scrollY;
+  history.pushState({fromHub:true}, '', `/${location.search}#cart`);
+  window.scrollTo({top:0,behavior:'instant'});
+  render();
 }
 async function openCheckout(items = null) {
   const entry = location.href;
@@ -1108,6 +1147,7 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => {
   const target = event.target.closest('button[data-action], a[data-action]');
+  if (cartFlight && target?.dataset.action !== 'cart') cancelCartFlight();
   if (target?.matches('a')) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

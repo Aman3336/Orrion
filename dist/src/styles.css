@@ -97,7 +97,7 @@ h1, h2, p, figure { margin: 0; }
 .feed-title h2 { padding: 0; }
 .feed-title .icon-button { background: #fdf9f7; width: 36px; height: 36px; }
 .discount { background: #6d443c; color: #fdf9f7; border-radius: 6px; padding: 3px 5px; font-size: var(--type-micro); white-space: nowrap; font-weight: 680; }
-.nav { display: flex; position: fixed; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); width: min(calc(100% - 18px), 562px); padding: 6px; border-radius: 999px; border: 1px solid #fffdf8; background: #fcf8f5f2; box-shadow: 0 4px 18px #30222030; backdrop-filter: blur(10px); }
+.nav { display: flex; position: fixed; z-index: 3; inset: auto 0 0; border: 1px solid #fffdf8; background: #fcf8f5f2; box-shadow: 0 4px 18px #30222030; backdrop-filter: blur(10px); }
 .nav :is(button, a) { color: inherit; text-decoration: none; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 3px; justify-content: center; min-height: 48px; font-size: var(--type-micro); border-radius: 35px; }
 .nav :is(button, a)[aria-current] { background: #f2d9cc; color: #682a25; font-weight: 700; }
 .nav :is(button, a)[aria-current] svg { fill: #682a25; }
@@ -1915,29 +1915,30 @@ body {background:#fcfdff}
 /* Floating ivory dock with a paired leaf on the selected tab. */
 /* The five equal cells share one floating selection capsule. */
 #app .nav {
-  width: min(calc(100% - 24px), 508px);
-  --dock-inset: env(safe-area-inset-bottom, 0px);
-  padding: 5px 5px calc(5px + var(--dock-inset));
-  gap: 2px;
-  border: 0;
-  border-radius: 32px 32px 0 0;
-  background: linear-gradient(160deg,#fffdf9f7,#fff2eced);
-  z-index: 8;
+  --dock-inset:env(safe-area-max-inset-bottom,env(safe-area-inset-bottom,0px));
+  --gutter:max(0px,calc((100% - var(--app-width)) / 2),env(safe-area-inset-left),env(safe-area-inset-right));
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:6px var(--gutter) calc(6px + var(--dock-inset));
+  margin:0;
+  border:0;
+  border-top:1px solid #4c10251a;
+  border-radius:0;
+  background:linear-gradient(180deg,#fffefbfa,#fff6f2fa);
+  z-index:8;
 }
 #app .nav :is(a,button) {
-  position: relative;
-  min-width: 0;
-  padding: 5px 0;
-  min-height: 54px;
-  gap: 3px;
-  border-radius: 28px;
-  font-size: clamp(9px,2.6vw,11px);
-  font-weight: 600;
-  touch-action: manipulation;
+  position:relative;
+  min-width:0;
+  height:48px;
+  padding:0;
+  color:#000;
+  border-radius:24px;
+  touch-action:manipulation;
 }
-#app .nav svg {width:22px;height:22px;stroke-width:1.65}
-#app .nav [aria-current] {font-weight:750}
-#app .nav [aria-current] svg {color:#ffdfa3}
+#app .nav svg {width:24px;height:24px;stroke-width:1.8}
+#app .nav :is(a,button)[aria-current] {color:#fff}
+#app .nav :is(a,button) svg {color:inherit}
 #app .nav [aria-current] svg {stroke-width:2}
 
 /* Product typography and botanical stationery. */
@@ -1986,7 +1987,7 @@ body {background:#fcfdff}
 #app :is(.showcase-prices,.product-price-values) strong,
 #app .spring-categories button,
 #app .product-panel summary { color: var(--plum-ink); }
-#app .nav { color: #624d5e; }
+
 #app .nav [aria-current],
 #app .product-price .discount,
 #app .detail-actions .primary,
@@ -2093,24 +2094,15 @@ body {background:#fcfdff}
 #app .nav .dock-indicator {
   position: absolute;
   z-index: 0;
-  inset-block: 5px calc(5px + var(--dock-inset));
-  left: calc(5px + var(--dock-index) * ((100% - 18px) / 5 + 2px));
-  width: calc((100% - 18px) / 5);
+  grid-column:calc(var(--dock-index) + 1) / calc(var(--dock-index) + 2);
+  inset:6px 0 auto;
+  margin:auto;
+  height:48px;
+  width:min(64px,94%);
   border-radius: 28px;
   background: linear-gradient(150deg,#783b50,var(--plum-action) 62%,#36192f);
   box-shadow: inset 0 1px 1px #ffdfb785,0 3px 7px #37173133;
   pointer-events: none;
-}
-#app .nav .dock-indicator::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: calc(50% + 12px);
-  width: 5px;
-  height: 8px;
-  background: linear-gradient(145deg,#fff1ad,#d08b47);
-  border-radius: 100% 0;
-  transform: rotate(15deg);
 }
 #app .nav:has(.dock-indicator) [aria-current] {
   background: transparent;
@@ -2707,7 +2699,7 @@ html.orrion-opening-active .orrion-opening {
   to { transform: none; }
 }
 @keyframes dock-arrive {
-  from { color: #624d5e; transform: translateY(2px) scale(.94); }
+  from { transform: translateY(2px) scale(.94); }
   65% { transform: translateY(-1px) scale(1.04); }
   to { transform: none; }
 }
@@ -2927,14 +2919,33 @@ html.orrion-opening-active .orrion-opening {
 .detail .floating-cart {bottom:calc(90px + env(safe-area-inset-bottom))}
 #app .floating-cart .icon-button {
   display:grid;place-items:center;width:52px;height:52px;
-  border-radius:50%;border:1px solid #ffffff90;color:#ffebc2;
-  background:linear-gradient(145deg,#8f354d,#581732 62%,#36142a);
-  box-shadow:inset 0 0 0 3px #ffffff0c,0 5px 15px #34122d38,0 1px 3px #30112222;
+  color:#54132c;background:none;border:0;box-shadow:none;
   touch-action:manipulation;
 }
-#app .floating-cart svg {width:25px;height:25px;stroke-width:1.7}
+#app .floating-cart .cart-mark,.cart-runner .cart-mark {
+  width:39px;height:39px;overflow:visible;
+  filter:drop-shadow(0 2px 3px #31091838);
+}
+.cart-runner {
+  display:grid;place-items:center;position:fixed;z-index:10002;
+  color:#54132c;pointer-events:none;
+}
+.cart-runner::after {
+  content:"";position:absolute;left:84%;top:26%;height:44%;width:clamp(60px,20vw,110px);
+  background:linear-gradient(90deg,currentColor,transparent) 0 0/85% 2px,
+             linear-gradient(90deg,currentColor,transparent) 5px 50%/100% 3px,
+             linear-gradient(90deg,currentColor,transparent) 0 100%/63% 2px;
+  background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #fff);
+  transform-origin:left;animation:cart-wake .38s ease-in both;
+}
+@keyframes cart-wake {
+  0%,18% {opacity:0;transform:scaleX(.1)}
+  50% {opacity:1;transform:scaleX(.82)}
+  85% {opacity:1;transform:scaleX(1)}
+  100% {opacity:0;transform:scaleX(.5)}
+}
 #app .floating-cart span {
-  top:-4px;right:-4px;min-width:21px;height:21px;
+  top:-3px;right:-2px;min-width:21px;height:21px;
   background:#ffdea1;color:#45132b;font:800 11px/1 var(--site-font);
   font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px white,0 2px 5px #31132730;
 }

@@ -79,10 +79,10 @@ export function navigation(active) {
   return `<nav class="nav" aria-label="Main navigation">${indicator}${tabs.map(([label,glyph]) => {
     const path = label === 'Account' ? '/account/' : browsePaths[label];
     const current = active === label ? 'aria-current="page"' : '';
-    const content = `${icon(glyph)}<span>${label}</span>`;
+    const content = icon(glyph);
     return path
-      ? `<a href="${path}" data-action="tab" data-value="${label}" ${current}>${content}</a>`
-      : `<button type="button" data-action="tab" data-value="${label}" ${current}>${content}</button>`;
+      ? `<a href="${path}" data-action="tab" data-value="${label}" aria-label="${label}" ${current}>${content}</a>`
+      : `<button type="button" data-action="tab" data-value="${label}" aria-label="${label}" ${current}>${content}</button>`;
   }).join('')}</nav>`;
 }
 
@@ -165,9 +165,18 @@ function forestBanner() {
 export const cartLabel = count => `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
 export const cartBadge = count => count > 99 ? '99+' : String(count);
 
+// The contrasting edge keeps the basket legible over both photos and text.
+const basket = '<path d="M28 5h-4l-4 16H8L4 10h18M9 16h11"/><circle cx="10" cy="26" r="1.6"/><circle cx="19" cy="26" r="1.6"/>';
+const cartMark = `<svg class="cart-mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#fffaf5" stroke-width="5.8">${basket}</g>
+  <g stroke="currentColor" stroke-width="2.7">${basket}</g>
+</svg>`;
+
 function cartControl(count = 0, floating = false) {
   return `<div class="${floating ? 'floating-cart' : 'cart-head'}" data-cart-control>
-    ${button('cart',cartLabel(count),'cart')}
+    <button type="button" class="icon-button" aria-label="${cartLabel(count)}" data-action="cart">
+      ${floating ? cartMark : icon('cart')}
+    </button>
     <span aria-hidden="true"${count ? '' : ' hidden'}>${cartBadge(count)}</span>
   </div>`;
 }
