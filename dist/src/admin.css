@@ -431,3 +431,12 @@
 .admin-shell form button[type=submit],#admin-dialog form button[type=submit] {background:var(--spring-maple);color:#fff3e2;}
 .admin-body {--admin-focus:#98474e;--admin-wash:#f3ddd3;--admin-border:#efe2e6;}
 .admin-workspaces {background:url('../assets/maple-watermark.svg') right bottom / 36% auto no-repeat;}
+
+.dispatch-panel {margin:1rem 0;padding:1rem;background:#fff7ef;border-radius:16px;color:#472130}
+.dispatch-panel summary {font-weight:750;cursor:pointer}
+.dispatch-panel p {font-size:.86rem;line-height:1.5;margin:.75rem 0}
+#admin-dialog .dispatch-panel label {display:block;line-height:1.5}
+.dispatch-panel button {padding:12px 18px;margin-top:12px;border-radius:99px;color:white;background:#671c34}
+.dispatch-panel textarea {width:100%;min-height:13rem}
+#admin-dialog h2,.admin-list strong {overflow-wrap:anywhere}
+#admin-dialog #dispatch-confirm {display:inline-block;width:18px;height:18px;vertical-align:middle;accent-color:#671c34}

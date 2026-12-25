@@ -115,11 +115,11 @@ export function checkoutPage(draft, items, find, promo) {
       </form>
       <section class="checkout-panel" aria-labelledby="checkout-delivery-title">
         <h2 class="orrion-title" id="checkout-delivery-title">${icon('truck')} Delivery Options</h2>
-        <div class="checkout-delivery" role="group" aria-labelledby="checkout-delivery-title">
-          ${[['standard','Standard Delivery','3–5',standard],['express','Express Delivery','1–2',99]].map(([id,label,days,fee]) =>
+        <div class="checkout-delivery" ${live ? 'style="grid-template-columns:1fr"' : ''} role="group" aria-labelledby="checkout-delivery-title">
+          ${[['standard','Standard Delivery','3–5',standard],['express','Express Delivery','1–2',99]].filter(([id])=>!live || id==='standard').map(([id,label,days,fee]) =>
             `<button type="button" data-action="checkout-delivery" data-value="${id}" aria-pressed="${draft.delivery === id}">
               <span class="checkout-radio" aria-hidden="true"></span>
-              <span class="checkout-option-copy"><strong>${label}</strong><small>${days} business days</small></span>
+              <span class="checkout-option-copy"><strong>${label}</strong><small>${live ? 'Subject to stock and PIN confirmation. Delivery details may be shared with our fulfilment and courier partners.' : days+' business days'}</small></span>
               ${fee ? `<b>${money(fee)}</b>` : '<b class="checkout-free">Free</b>'}
             </button>`).join('')}
         </div>

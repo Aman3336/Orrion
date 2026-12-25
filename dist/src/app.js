@@ -1050,7 +1050,7 @@ async function completeOrder() {
   if (submittingOrder || !items.length || !checkoutDraft.address.name) return;
   if (checkoutDraft.payment === 'cod' ? !inCheckout() : !inPayment()) return;
   submittingOrder=true;
-  const payload={order_items:items.map(({id,quantity})=>({id,quantity})),delivery_address:{...checkoutDraft.address},
+  const payload={order_items:items.map(({id,quantity,color})=>({id,quantity,variant:color ?? null})),delivery_address:{...checkoutDraft.address},
     payment_type:checkoutDraft.payment,delivery_type:checkoutDraft.delivery,promo_code:checkoutPromo()};
   const signature=JSON.stringify(payload);
   if(checkoutRequest?.signature!==signature) checkoutRequest={signature,id:crypto.randomUUID()};
@@ -1234,7 +1234,7 @@ document.addEventListener('submit', event => {
     const valid = /^[1-9][0-9]{5}$/.test(pin.value.trim());
     pin.setAttribute('aria-invalid', String(!valid));
     message.textContent = valid
-      ? 'Standard delivery takes an estimated 3–5 business days after dispatch.'
+      ? live ? 'PIN format valid. Contact weorrion@proton.me to confirm delivery coverage.' : 'Standard delivery takes an estimated 3–5 business days after dispatch.'
       : 'Enter a valid 6-digit Indian PIN code.';
     if (!valid) pin.focus();
     else if (shopMotion()) message.animate([{opacity:0,translate:'0 3px'},{opacity:1,translate:'none'}],{duration:220,easing:'ease-out'});

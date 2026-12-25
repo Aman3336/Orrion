@@ -1,3 +1,5 @@
+import { getShopClient } from './shop-data.js';
+import { dispatchBrief, dispatchIssue } from './fulfilment.js';
 import { revealPageContent } from './page-motion.js';
 import { inventoryController } from './admin-inventory.js';
 import { loadCatalogue } from './catalogue-live.js';
@@ -91,8 +93,17 @@ function productList(query='') {
 }
 const statusText=(message='')=>{notice.textContent=message;};
 async function request(action,body={}) {
-  const response=await fetch('/api/orrion-admin',{
-    method:'POST',headers:{'Content-Type':'application/json'},
+  const client=await getShopClient();
+  const token=(await client?.auth.getSession())?.data.session?.access_token;
+  if(!token) {
+    unlocked=false;
+    orders=[]; users=[];
+    if(dialog.open)dialog.close();
+    lockView();
+    throw Error('Sign in with your ORRION admin account first.');
+  }
+  const response=await fetch('/api/orrion-admin/',{
+    method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
     body:JSON.stringify({action,...body}),
   });
   const result=await response.json().catch(()=>({}));
@@ -114,7 +125,7 @@ function lockView() {
   root.innerHTML=`<section class="admin-access">
     <div class="admin-lock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/></svg></div>
     <h1>Enter passcode</h1>
-    <p id="pin-hint">Enter all six digits, then tap Unlock.</p>
+    <p id="pin-hint"><a href="/account/">Sign in with your admin account</a>, then return here and enter your six-digit passcode.</p>
     <form data-form="unlock">
       <label class="admin-pin-field">
         <span class="admin-visually-hidden">Six-digit passcode</span>
@@ -148,7 +159,7 @@ function updatePin(input) {
   input.form.querySelector('.admin-unlock').disabled=input.value.length!==6;
   statusText();
 }
-const orderList=entries=>entries.length?`<div class="admin-list">${entries.map(o=>`<button type="button" data-action="order" data-id="${o.id}"><strong>${orderCode(o.id)}</strong><small>${esc(date(o.created_at))} · ${esc(o.status)}</small><b>${money(o.total)}</b></button>`).join('')}</div>`:'<p>No synced orders yet.</p>';
+const orderList=entries=>entries.length?`<div class="admin-list">${entries.map(o=>`<button type="button" data-action="order" data-id="${o.id}"><strong>${orderCode(o.id)}</strong><small>${esc(date(o.created_at))} · ${esc(o.status)} · ${esc(o.payment.toUpperCase())}</small>${o.status==='Order placed' ? `<small>${dispatchIssue(o)||'Confirm stock and customer'}</small>` : ''}<b>${money(o.total)}</b></button>`).join('')}</div>`:'<p>No synced orders yet.</p>';
 function userList(query='') {
   const term=query.trim().toLowerCase();
   const list=users.filter(user=>[user.name,user.email,user.phone].some(value=>String(value??'').toLowerCase().includes(term)));
@@ -254,7 +265,11 @@ async function render() {
     }
     if(route==='orders') {
       orders=(await request('orders')).orders;
-      if(id===renderId)root.innerHTML=title('Orders')+orderList(orders);
+      if(id===renderId)root.innerHTML=title('Orders')+`<section class="admin-page-group">
+        <h2>Dispatch queue</h2>
+        <p>Confirm stock, PIN coverage and the customer’s order before sharing delivery details. Check your dispatch log for duplicates.</p>
+        ${orderList(orders.filter(o=>o.status==='Order placed' && o.payment==='cod'))}
+        </section><h2>Other orders</h2>`+orderList(orders.filter(o=>o.status!=='Order placed'||o.payment!=='cod'));
       return;
     }
     root.innerHTML=dashboard();
@@ -270,10 +285,17 @@ function showOrder(id) {
   const address=order.address;
   dialog.innerHTML=`<button type="button" data-action="close" aria-label="Close">×</button>
     <h2>${orderCode(order.id)}</h2><p>${date(order.created_at)} · ${esc(order.status)}</p>
-    <div class="admin-list">${order.items.map(item=>`<article>${cleanMedia(item.image)?`<img src="${esc(item.image)}" alt="">`:''}<span>${esc(item.name)} · ×${Number(item.quantity)}</span><b>${money(item.price)}</b></article>`).join('')}</div>
-    <h3>Customer details</h3><dl class="admin-info">${field('Account holder',customer?.name||address.name)}${field('Mobile number',address.phone||customer?.phone)}
+    <div class="admin-list">${order.items.map(item=>`<article>${cleanMedia(item.image)?`<img src="${esc(item.image)}" alt="">`:''}<span>${esc(item.name)} · ${esc(item.id)} · ${esc(item.variant || (Object.hasOwn(item,'variant')?'Standard':'Verify variant'))} · ×${Number(item.quantity)}</span><b>${money(item.price)}</b></article>`).join('')}</div>
+    <h3>Customer details</h3><dl class="admin-info">${field('Recipient',address.name)}${field('Delivery mobile',address.phone)}${field('Delivery',address.delivery)}${field('Order total',money(order.total))}
     ${field('Email',customer?.email)}${field('Delivery address',[address.street,address.city,address.pin].join(', '))}
-    ${field('Payment type',({cashfree:'Paid via Cashfree',cod:'Cash on delivery',card:'Card (demo)',upi:'UPI (demo)',wallet:'Wallet (demo)'})[order.payment])}${order.payment==='cashfree'?field('Payment link ID',address.link)+field('Delivery',address.delivery):''}</dl>
+    ${field('Payment type',({cashfree:'Paid via Cashfree',cod:'Cash on delivery',card:'Card (demo)',upi:'UPI (demo)',wallet:'Wallet (demo)'})[order.payment])}${order.payment==='cashfree'?field('Payment link ID',address.link):''}</dl>
+    ${dispatchIssue(order) ? `<p>${dispatchIssue(order)}</p>` : `<details class="dispatch-panel">
+      <summary>Prepare supplier handoff</summary>
+      <p>For one supplier shipping the entire order. Never send this full COD amount to multiple suppliers.</p>
+      <label><input type="checkbox" id="dispatch-confirm"> I confirmed the customer, stock, variants, PIN, COD amount and supplier. This order has not been sent.</label>
+      <button type="button" data-action="dispatch-copy">Copy delivery details</button>
+      <p role="status" id="dispatch-result"></p>
+    </details>`}
     <form data-form="status"><label>Order status<select name="status" required><option value="">Choose status</option>
     ${statuses.map(value=>`<option ${value===order.status?'selected':''}>${value}</option>`).join('')}</select></label><button type="submit">Save</button><p data-dialog-status role="status"></p></form>`;
   if(!dialog.open)dialog.showModal();
@@ -318,6 +340,37 @@ document.addEventListener('click',async event=>{
     return;
   }
   if(action==='close')dialog.close();
+  if(action==='dispatch-copy' && unlocked) {
+    const result=dialog.querySelector('#dispatch-result');
+    if(!dialog.querySelector('#dispatch-confirm').checked) {
+      result.textContent='Complete the checks first.';
+      return;
+    }
+    button.disabled=true;
+    try {
+      const fresh=(await request('orders')).orders.find(o=>o.id===activeOrder);
+      const previous=orders.find(o=>o.id===activeOrder);
+      if(!fresh || !previous || !dispatchBrief(fresh) || dispatchBrief(fresh)!==dispatchBrief(previous)) {
+        result.textContent='Order changed. Reopen Orders before dispatch.';
+        return;
+      }
+      if(!dialog.open || !unlocked || !result.isConnected)return;
+      const brief=dispatchBrief(fresh);
+      try {
+        await navigator.clipboard.writeText(brief);
+        result.textContent='Copied only. Send securely to the agreed supplier and record the handoff in your log.';
+      } catch {
+        const area=document.createElement('textarea');
+        area.readOnly=true;
+        area.value=brief;
+        area.setAttribute('aria-label','Delivery details to copy');
+        result.replaceChildren(area);
+        area.select();
+      }
+    } catch(error) {result.textContent=error.message;}
+    finally {button.disabled=false;}
+    return;
+  }
   if(action==='add-block') {
     const blocks=document.querySelector('#admin-blocks');
     if(blocks.children.length>=30){statusText('A page can have up to 30 additional sections.');return;}

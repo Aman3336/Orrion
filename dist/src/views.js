@@ -536,7 +536,7 @@ const deliveryNotes = [
 ];
 const productQuestions = [
   ['Is Cash on Delivery available?', codOnly ? 'Yes. Sign in to order and pay on delivery.' : live ? 'Choose COD at checkout, or pay online through Cashfree.' : 'Cash on Delivery is shown as a payment option in the demo checkout.'],
-  ['How long does delivery take?', 'Allow 3–5 business days for standard delivery or 1–2 for express after dispatch, subject to your location.'],
+  ['How long does delivery take?', live ? 'Email weorrion@proton.me with your PIN code to confirm coverage and timing before ordering.' : 'Allow 3–5 business days for standard delivery or 1–2 for express after dispatch, subject to your location.'],
   ['Can I return it?', live ? 'Email weorrion@proton.me within 7 days of delivery to request a return. See our refund policy for details.' : 'The demo store shows a 7-day return window after delivery.'],
   ['Can I cancel my order?', live ? 'Contact support with your order ID to request cancellation before dispatch.' : 'A real order can be cancelled before dispatch if the store supports it. Orders placed here are demos.'],
 ];

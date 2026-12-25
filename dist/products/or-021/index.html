@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://xuddwqumwgxffjmdxkqs.supabase.co" crossorigin>
 <link rel="modulepreload" href="/src/catalogue-live.js?v=231">
 <link rel="modulepreload" href="/src/views.js?v=235">
-<link rel="modulepreload" href="/src/app.js?v=9665de6b932e">
+<link rel="modulepreload" href="/src/app.js?v=b88f68a0d945">
 <script>
 // The static storefront may be usable before live inventory resolves.
 // Retain only cart interactions and replay against the current product controls.
@@ -62,13 +62,13 @@
     }
   };
 })();
-window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=9665de6b932e',location.origin)})).catch(()=>null);
+window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=>mod.loadCatalogue({deferInventory:!location.hash && !/^\/products\/[^/]/.test(location.pathname),url:new URL('/data/products.json?v=b88f68a0d945',location.origin)})).catch(()=>null);
 </script>
 <link rel="icon" href="/assets/orrion-icon.svg">
-<link rel="stylesheet" href="./src/styles.css?v=9665de6b932e">
+<link rel="stylesheet" href="./src/styles.css?v=b88f68a0d945">
 <link rel="stylesheet" href="./src/cart.css">
 <link rel="stylesheet" href="./src/checkout.css">
-<link rel="stylesheet" href="/src/footer.css?v=9665de6b932e">
+<link rel="stylesheet" href="/src/footer.css?v=b88f68a0d945">
 </head>
 <body>
 
@@ -349,6 +349,6 @@ window.__orrionInitialCatalogue=import('/src/catalogue-live.js?v=231').then(mod=
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="./vendor/gsap.min.js"></script>
 <script type="module" src="./src/intro.js?v=230"></script>
-<script type="module" src="./src/app.js?v=9665de6b932e"></script>
+<script type="module" src="./src/app.js?v=b88f68a0d945"></script>
 </body>
 </html>
